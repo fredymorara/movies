@@ -15,21 +15,20 @@ export const ContinueWatchingRow: React.FC = () => {
   }
 
   return (
-    <div className="py-8">
-      <h2 className="text-xl md:text-2xl font-outfit font-bold text-white mb-6 pl-4 md:pl-8 border-l-4 border-accent-green">
+    <div className="py-8 group relative">
+      <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-8 pl-6 md:pl-12 tracking-tight">
         Continue Watching
       </h2>
       
-      <div className="flex overflow-x-auto gap-4 md:gap-6 px-4 md:px-8 pb-4 scroll-smooth snap-x snap-mandatory no-scrollbar">
+      <div className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-8 pt-4 scroll-smooth snap-x snap-mandatory no-scrollbar">
         {watchHistory.map((item) => {
           const href = `/${item.mediaType}/${item.id}`;
-          // Use backdrop if available (wider), otherwise poster
           const imageUrl = item.backdropPath 
             ? getBackdropUrl(item.backdropPath, 'w780')
             : getImageUrl(item.posterPath, 'w500');
             
           return (
-            <div key={`${item.mediaType}-${item.id}`} className="flex-shrink-0 snap-start w-[240px] md:w-[280px] lg:w-[320px] group relative">
+            <div key={`${item.mediaType}-${item.id}`} className="flex-shrink-0 snap-start w-[260px] md:w-[320px] lg:w-[360px] group/item relative outline-none">
               
               {/* Delete Button */}
               <button 
@@ -38,48 +37,57 @@ export const ContinueWatchingRow: React.FC = () => {
                   e.stopPropagation();
                   removeFromHistory(item.id, item.mediaType);
                 }}
-                className="absolute -top-3 -right-3 z-20 w-8 h-8 bg-bg-tertiary hover:bg-accent-red text-zinc-400 hover:text-white rounded-full flex items-center justify-center shadow-lg border border-border transition-colors opacity-0 group-hover:opacity-100"
+                className="absolute -top-3 -right-3 z-30 w-8 h-8 bg-black/80 backdrop-blur-md hover:bg-white text-zinc-400 hover:text-black rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-white/10 transition-all duration-300 ease-[var(--ease-spring)] opacity-0 group-hover/item:opacity-100 hover:scale-110 active:scale-90"
                 aria-label="Remove from history"
               >
-                <X size={16} />
+                <X size={16} strokeWidth={2.5} />
               </button>
 
-              <Link href={href} className="block relative w-full aspect-video rounded-lg overflow-hidden bg-bg-secondary cursor-pointer border border-border group-hover:border-zinc-500 transition-colors">
-                {imageUrl ? (
-                  <Image
-                    src={imageUrl}
-                    alt={item.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-zinc-500">
-                    No Image
-                  </div>
-                )}
-                
-                {/* Play Overlay */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm border border-white/40 flex items-center justify-center pl-1 text-white">
-                    <Play fill="currentColor" size={24} />
-                  </div>
-                </div>
+              <Link href={href} className="block relative w-full outline-none">
+                {/* Outer Shell (Double-Bezel) */}
+                <div className="bg-white/5 p-1.5 rounded-[2rem] border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)] transition-all duration-700 ease-[var(--ease-spring)] group-hover/item:-translate-y-2 group-hover/item:shadow-[0_20px_40px_rgba(0,0,0,0.5),_0_0_20px_rgba(255,255,255,0.05)] group-active/item:scale-[0.98] group-active/item:translate-y-0">
+                  
+                  {/* Inner Core */}
+                  <div className="relative w-full aspect-video rounded-[calc(2rem-0.375rem)] overflow-hidden bg-bg-secondary shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                    {imageUrl ? (
+                      <Image
+                        src={imageUrl}
+                        alt={item.title}
+                        fill
+                        className="object-cover transition-transform duration-700 ease-[var(--ease-spring)] group-hover/item:scale-105 opacity-80 group-hover/item:opacity-100"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-zinc-600 font-medium">
+                        No Image
+                      </div>
+                    )}
+                    
+                    {/* Play Overlay */}
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 ease-[var(--ease-spring)]">
+                      <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center pl-1 text-white shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-transform duration-500 ease-[var(--ease-spring)] group-hover/item:scale-110">
+                        <Play fill="currentColor" size={24} />
+                      </div>
+                    </div>
 
-                {/* Progress Bar Container */}
-                <div className="absolute bottom-0 left-0 w-full h-1.5 bg-black/60">
-                  <div 
-                    className="h-full bg-accent-green glow-green"
-                    style={{ width: `${Math.max(5, item.progress)}%` }}
-                  />
+                    {/* Glowing Hairline Progress Bar */}
+                    <div className="absolute bottom-0 left-0 w-full h-[2px] bg-black/60 backdrop-blur-sm z-20">
+                      <div 
+                        className="h-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] relative"
+                        style={{ width: `${Math.max(2, item.progress)}%` }}
+                      >
+                        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[4px] h-[4px] bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,1)]" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </Link>
               
               {/* Info Text */}
-              <div className="mt-3">
-                <h3 className="text-white font-medium text-sm line-clamp-1 group-hover:text-accent-green transition-colors">
+              <div className="mt-4 px-2">
+                <h3 className="text-white font-bold text-base line-clamp-1 group-hover/item:text-white/80 transition-colors tracking-tight">
                   {item.title}
                 </h3>
-                <p className="text-zinc-400 text-xs mt-1">
+                <p className="text-zinc-400 text-xs mt-1.5 font-medium tabular-nums uppercase tracking-wider">
                   {item.mediaType === 'tv' && item.season && item.episode
                     ? `S${item.season} E${item.episode} ${item.episodeTitle ? `· ${item.episodeTitle}` : ''}`
                     : 'Movie'}

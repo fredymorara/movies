@@ -1,6 +1,6 @@
 import type { WatchProgress } from './tmdb-types';
 
-const STORAGE_KEY = 'streamvault_watch_history';
+const STORAGE_KEY = 'flic_movies_watch_history';
 
 // ---------------------------------------------------------------------------
 // Helpers

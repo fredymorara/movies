@@ -29,8 +29,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const href = `/${mediaType}/${id}`;
 
   return (
-    <div className="relative w-full h-[70vh] min-h-[500px] max-h-[800px] flex items-center animate-fade-in bg-bg-primary">
-      {/* Background Image */}
+    <div className="relative w-full h-[85vh] min-h-[600px] max-h-[1000px] flex items-center animate-fade-in bg-[#050505] overflow-hidden">
+      {/* Background Image with Ethereal Mask */}
       {backdropPath && (
         <div className="absolute inset-0 z-0">
           <Image
@@ -38,61 +38,63 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             alt={title}
             fill
             priority
-            className="object-cover object-top"
+            className="object-cover object-top opacity-50"
           />
+          {/* Radial Mesh Gradients replacing linear ones */}
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent-red/20 via-[#050505]/80 to-[#050505]" />
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#050505]/40 via-[#050505]/95 to-[#050505]" />
         </div>
       )}
 
-      {/* Gradients */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-bg-primary via-bg-primary/50 to-transparent" />
-      <div className="absolute inset-0 z-0 bg-gradient-to-r from-bg-primary via-bg-primary/80 to-transparent" />
-
       {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 mt-16 md:mt-24">
-        <div className="max-w-2xl animate-slide-up">
-          {/* Badges Row */}
-          <div className="flex items-center gap-3 mb-4 flex-wrap">
-            {voteAverage > 0 && (
-              <RatingBadge rating={voteAverage} showRing={true} size="sm" />
-            )}
-            <span className="capitalize px-2 py-1 bg-white/10 backdrop-blur-md rounded text-xs font-bold text-white tracking-wider border border-white/20">
-              {mediaType}
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 mt-20">
+        <div className="max-w-3xl animate-slide-up" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>
+          
+          {/* Eyebrow Tag */}
+          <div className="flex items-center gap-3 mb-6 flex-wrap">
+            <span className="px-3 py-1 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
+              Trending {mediaType === 'movie' ? 'Film' : 'Series'}
             </span>
-            {genreNames.slice(0, 3).map((genre) => (
-              <span key={genre} className="px-2 py-1 bg-accent-red/10 text-accent-red rounded text-xs font-medium border border-accent-red/30">
-                {genre}
-              </span>
-            ))}
+            {voteAverage > 0 && (
+              <div className="scale-90 origin-left">
+                <RatingBadge rating={voteAverage} showRing={true} size="sm" />
+              </div>
+            )}
           </div>
 
           {/* Title */}
-          <h1 className="font-outfit text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-4 drop-shadow-lg">
+          <h1 className="font-outfit text-5xl md:text-7xl lg:text-[5.5rem] tracking-[-0.03em] font-black text-white leading-[1.05] mb-8 drop-shadow-2xl">
             {title}
           </h1>
 
           {/* Overview */}
-          <p className="text-zinc-300 text-sm md:text-base lg:text-lg mb-8 line-clamp-3 drop-shadow-md md:max-w-xl leading-relaxed">
+          <p className="text-zinc-400 text-base md:text-lg lg:text-xl mb-10 line-clamp-3 md:max-w-2xl leading-relaxed font-medium">
             {overview}
           </p>
 
-          {/* Buttons */}
-          <div className="flex items-center gap-4">
+          {/* Island Buttons */}
+          <div className="flex flex-wrap items-center gap-4">
             <Link 
               href={href}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-accent-red hover:bg-accent-red-dark text-white rounded font-bold transition-all glow-red hover:scale-105"
+              className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-500 ease-[var(--ease-spring)] active:scale-[0.98] shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)]"
             >
-              <Play fill="currentColor" size={20} />
-              <span>Watch Now</span>
+              <span className="text-sm uppercase tracking-wide">Watch Now</span>
+              <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center transition-transform duration-500 ease-[var(--ease-spring)] group-hover:bg-black/20 group-hover:translate-x-1 group-hover:scale-105">
+                <Play fill="currentColor" size={18} className="ml-0.5" />
+              </div>
             </Link>
             
             <Link 
               href={href}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white rounded font-bold transition-all border border-white/20 hover:border-white border-solid"
+              className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white/5 backdrop-blur-xl text-white rounded-full font-bold transition-all duration-500 ease-[var(--ease-spring)] border border-white/10 active:scale-[0.98] hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
             >
-              <Info size={20} />
-              <span>More Info</span>
+              <span className="text-sm uppercase tracking-wide">Details</span>
+              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center transition-transform duration-500 ease-[var(--ease-spring)] group-hover:bg-white/20 group-hover:translate-x-1 group-hover:scale-105">
+                <Info size={18} />
+              </div>
             </Link>
           </div>
+
         </div>
       </div>
     </div>

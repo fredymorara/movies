@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import type { WatchProgress as ContinueWatchingItem } from './tmdb-types';
 
-const STORAGE_KEY = 'streamvault_continue_watching';
+const STORAGE_KEY = 'flic_movies_continue_watching';
 const MAX_ITEMS = 20;
 
 interface ContinueWatchingContextValue {

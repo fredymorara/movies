@@ -58,37 +58,40 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   // If we haven't clicked play yet, or it's a placeholder
   if (!isPlaying || isPlaceholder) {
     return (
-      <div className="w-full max-w-6xl mx-auto px-4 md:px-8 mb-12">
-        <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-bg-secondary border border-border flex flex-col items-center justify-center group shadow-2xl">
-          
-          {/* Subtle background glow */}
-          <div className="absolute inset-0 bg-gradient-to-br from-bg-tertiary to-bg-primary opacity-50"></div>
-          
-          {/* Central Play Button Area */}
-          <div className="relative z-10 flex flex-col items-center">
-            <button 
-              onClick={() => setIsPlaying(true)}
-              className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border-2 border-accent-red/30 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 transition-all duration-300 animate-pulse-glow"
-            >
-              <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-accent-red text-white flex items-center justify-center pl-1 shadow-[0_0_30px_rgba(239,68,68,0.6)]">
-                <Play fill="currentColor" size={32} />
-              </div>
-            </button>
+      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 mb-20">
+        <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-[2rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-[var(--ease-spring)] group hover:-translate-y-2">
+          <div className="relative w-full aspect-video rounded-[calc(2rem-0.5rem)] overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center">
             
-            {isPlaceholder ? (
-              <div className="text-center px-4">
-                <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
-                  Player Unavailable
-                </h3>
-                <p className="text-zinc-400 text-sm md:text-base max-w-md mx-auto">
-                  StreamVault is currently using a placeholder player adapter. Configure a video source in <code className="bg-bg-tertiary px-1 py-0.5 rounded text-accent-red">src/lib/player-adapters.ts</code> to enable playback.
+            {/* Subtle background glow */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(239,68,68,0.1)_0%,_#0a0a0a_70%)] opacity-50"></div>
+            
+            {/* Central Play Button Area */}
+            <div className="relative z-10 flex flex-col items-center">
+              <button 
+                onClick={() => setIsPlaying(true)}
+                className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border border-accent-red/30 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 transition-all duration-700 ease-[var(--ease-spring)] relative"
+              >
+                <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl"></div>
+                <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-accent-red text-white flex items-center justify-center pl-1 shadow-[0_0_30px_rgba(239,68,68,0.6)]">
+                  <Play fill="currentColor" size={32} />
+                </div>
+              </button>
+              
+              {isPlaceholder ? (
+                <div className="text-center px-4 animate-slide-up" style={{ animationDelay: '100ms' }}>
+                  <h3 className="text-2xl md:text-3xl font-black text-white mb-3 tracking-tight">
+                    Player Unavailable
+                  </h3>
+                  <p className="text-zinc-400 text-sm md:text-base max-w-md mx-auto font-medium">
+                  Flic Movies is currently using a placeholder player adapter. Configure a video source in <code className="bg-white/10 px-2 py-1 rounded-md text-accent-red font-mono text-xs">src/lib/player-adapters.ts</code> to enable playback.
                 </p>
-              </div>
-            ) : (
-              <h3 className="text-xl md:text-2xl font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
-                Play {title || (mediaType === 'movie' ? 'Movie' : 'Episode')}
-              </h3>
-            )}
+                </div>
+              ) : (
+                <h3 className="text-2xl md:text-3xl font-black text-white opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform translate-y-4 group-hover:translate-y-0 ease-[var(--ease-spring)]">
+                  Play {title || (mediaType === 'movie' ? 'Movie' : 'Episode')}
+                </h3>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -97,17 +100,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   // Active Player Iframe
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 md:px-8 mb-12 animate-fade-in">
-      <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-zinc-800 shadow-2xl">
-        <iframe
-          src={embedUrl}
-          title={title || "Video Player"}
-          width="100%"
-          height="100%"
-          className="absolute inset-0 w-full h-full border-0"
-          allowFullScreen
-          allow="autoplay; fullscreen; encrypted-media"
-        ></iframe>
+    <div className="w-full max-w-7xl mx-auto px-6 md:px-12 mb-20 animate-fade-in">
+      <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-[2rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-[var(--ease-spring)]">
+        <div className="relative w-full aspect-video rounded-[calc(2rem-0.5rem)] overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+          <iframe
+            src={embedUrl}
+            title={title || "Video Player"}
+            width="100%"
+            height="100%"
+            className="absolute inset-0 w-full h-full border-0"
+            allowFullScreen
+            allow="autoplay; fullscreen; encrypted-media"
+          ></iframe>
+        </div>
       </div>
     </div>
   );

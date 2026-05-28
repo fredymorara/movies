@@ -63,8 +63,8 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   };
 
   return (
-    <div className="relative w-full min-h-[60vh] flex items-center pt-24 pb-12">
-      {/* Background */}
+    <div className="relative w-full min-h-[60vh] flex items-center pt-32 pb-16 overflow-hidden bg-[#050505]">
+      {/* Background Image with Ethereal Mask */}
       {backdropPath && (
         <div className="absolute inset-0 z-0">
           <Image
@@ -72,63 +72,69 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             alt={title}
             fill
             priority
-            className="object-cover object-center"
+            className="object-cover object-top opacity-30"
           />
+          {/* Radial Mesh Gradients replacing linear ones */}
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent-red/20 via-[#050505]/80 to-[#050505]" />
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#050505]/40 via-[#050505]/95 to-[#050505]" />
         </div>
       )}
-      
-      {/* Gradients */}
-      <div className="absolute inset-0 z-0 bg-bg-primary/80 backdrop-blur-sm" />
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-bg-primary via-bg-primary/90 to-transparent" />
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex flex-col md:flex-row gap-8 items-center md:items-start animate-fade-in">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex flex-col md:flex-row gap-10 lg:gap-16 items-center md:items-start animate-slide-up" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>
           
-          {/* Poster */}
-          <div className="flex-shrink-0 w-[200px] md:w-[300px] aspect-[2/3] relative rounded-xl overflow-hidden shadow-2xl border border-border">
-            {posterPath ? (
-              <Image
-                src={getImageUrl(posterPath, 'w500')}
-                alt={title}
-                fill
-                priority
-                className="object-cover"
-              />
-            ) : (
-              <div className="w-full h-full bg-bg-tertiary flex items-center justify-center text-zinc-500">
-                No Poster
+          {/* Poster (Double-Bezel) */}
+          <div className="flex-shrink-0 w-[220px] md:w-[320px] relative outline-none perspective-1000">
+            <div className="bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5),_0_0_20px_rgba(255,255,255,0.05)] transform transition-transform duration-700 hover:rotate-y-6 hover:-translate-y-2 ease-[var(--ease-spring)]">
+              <div className="relative w-full aspect-[2/3] rounded-[calc(2rem-0.5rem)] overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                {posterPath ? (
+                  <Image
+                    src={getImageUrl(posterPath, 'w500')}
+                    alt={title}
+                    fill
+                    priority
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-[#0a0a0a] flex items-center justify-center text-zinc-500 font-medium">
+                    No Poster
+                  </div>
+                )}
               </div>
-            )}
+            </div>
           </div>
 
           {/* Details */}
-          <div className="flex flex-col flex-1 max-w-3xl text-center md:text-left pt-4">
-            <h1 className="font-outfit text-3xl md:text-5xl font-extrabold text-white mb-2">
-              {title} <span className="font-normal text-zinc-400">({year})</span>
+          <div className="flex flex-col flex-1 max-w-3xl text-center md:text-left pt-6">
+            <h1 className="font-outfit text-4xl md:text-6xl lg:text-[4rem] font-black text-white tracking-[-0.03em] leading-[1.05] mb-4 drop-shadow-2xl">
+              {title} <span className="font-normal text-zinc-400 tracking-normal">({year})</span>
             </h1>
             
             {tagline && (
-              <p className="text-zinc-400 italic text-lg mb-6">{tagline}</p>
+              <p className="text-zinc-400 text-xl font-medium italic mb-8">{tagline}</p>
             )}
 
             {/* Meta Row */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-8">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-10">
               {voteAverage > 0 && (
-                <RatingBadge rating={voteAverage} showRing={true} size="md" />
+                <div className="scale-90 origin-left">
+                  <RatingBadge rating={voteAverage} showRing={true} size="md" />
+                </div>
               )}
               
-              <div className="flex flex-col md:flex-row gap-2 md:gap-4 text-sm font-medium">
-                <div className="flex items-center gap-2 text-zinc-300">
-                  <span className="capitalize px-1.5 py-0.5 bg-bg-tertiary border border-border rounded text-xs text-white">
+              <div className="flex flex-col md:flex-row gap-3 md:gap-5 text-sm font-medium">
+                <div className="flex items-center justify-center gap-3 text-zinc-300">
+                  <span className="capitalize px-2 py-0.5 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
                     {mediaType}
                   </span>
                   {runtime && <span>• {formatRuntime(runtime)}</span>}
                 </div>
                 
-                <div className="flex flex-wrap justify-center md:justify-start gap-2">
+                <div className="flex flex-wrap justify-center md:justify-start gap-3 items-center">
+                  <span className="hidden md:inline text-zinc-600">•</span>
                   {genres.map((g) => (
-                    <span key={g.id} className="text-zinc-300 hover:text-white transition-colors cursor-pointer">
+                    <span key={g.id} className="text-zinc-300 hover:text-white transition-colors cursor-pointer tracking-wide">
                       {g.name}
                     </span>
                   ))}
@@ -136,33 +142,39 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
               </div>
             </div>
 
-            {/* Actions */}
-            <div className="flex items-center justify-center md:justify-start gap-4 mb-8">
+            {/* Island Actions */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-12">
               <button 
                 onClick={onPlay}
-                className="flex items-center gap-2 px-8 py-4 bg-accent-red hover:bg-accent-red-dark text-white rounded font-bold transition-all glow-red hover:scale-105"
+                className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-500 ease-[var(--ease-spring)] active:scale-[0.98] shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)]"
               >
-                <Play fill="currentColor" size={20} />
-                <span>Play Now</span>
+                <span className="text-sm uppercase tracking-wide">Play Now</span>
+                <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center transition-transform duration-500 ease-[var(--ease-spring)] group-hover:bg-black/20 group-hover:translate-x-1 group-hover:scale-105">
+                  <Play fill="currentColor" size={18} className="ml-0.5" />
+                </div>
               </button>
               
               <button 
                 onClick={handleListToggle}
-                className={`flex items-center gap-2 p-4 rounded-full transition-all border
+                className={`group flex items-center gap-4 pl-6 pr-2 py-2 rounded-full font-bold transition-all duration-500 ease-[var(--ease-spring)] border active:scale-[0.98]
                   ${isSaved 
-                    ? 'bg-accent-green/20 border-accent-green/50 text-accent-green hover:bg-accent-green/30' 
-                    : 'bg-bg-tertiary border-border text-white hover:bg-bg-hover hover:border-zinc-500'
+                    ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20' 
+                    : 'bg-white/5 backdrop-blur-xl text-white border-white/10 hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]'
                   }`}
                 title={isSaved ? "Remove from List" : "Add to List"}
               >
-                {isSaved ? <Check size={20} /> : <Plus size={20} />}
+                <span className="text-sm uppercase tracking-wide">{isSaved ? 'Saved' : 'My List'}</span>
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1 group-hover:scale-105
+                  ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/30' : 'bg-white/10 group-hover:bg-white/20'}`}>
+                  {isSaved ? <Check size={18} /> : <Plus size={18} />}
+                </div>
               </button>
             </div>
 
             {/* Overview */}
             <div className="mb-4">
-              <h3 className="text-xl font-bold text-white mb-2">Overview</h3>
-              <p className="text-zinc-300 leading-relaxed text-sm md:text-base">
+              <h3 className="text-lg font-bold text-white mb-3 tracking-wide">Overview</h3>
+              <p className="text-zinc-400 leading-relaxed text-base font-medium max-w-3xl">
                 {overview || "No overview available."}
               </p>
             </div>

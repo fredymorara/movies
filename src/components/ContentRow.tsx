@@ -36,8 +36,8 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
   };
 
   return (
-    <div className="py-6 group relative">
-      <h2 className="text-xl md:text-2xl font-outfit font-bold text-white mb-4 pl-4 md:pl-8 border-l-4 border-accent-red">
+    <div className="py-8 group relative">
+      <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-8 pl-6 md:pl-12 tracking-tight">
         {title}
       </h2>
       
@@ -46,12 +46,10 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         {showLeftArrow && (
           <button 
             onClick={() => scroll('left')}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 h-full w-12 bg-gradient-to-r from-bg-primary via-bg-primary/80 to-transparent flex items-center justify-start pl-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 ease-[var(--ease-spring)] hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
             aria-label="Scroll left"
           >
-            <div className="bg-bg-secondary/80 backdrop-blur-sm p-2 rounded-full border border-border hover:border-accent-red hover:bg-accent-red hover:text-white text-zinc-300 transition-colors glow-red">
-              <ChevronLeft size={24} />
-            </div>
+            <ChevronLeft size={28} className="text-white pr-1" />
           </button>
         )}
 
@@ -59,10 +57,10 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         <div 
           ref={rowRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto gap-4 px-4 md:px-8 pb-4 scroll-smooth snap-x snap-mandatory no-scrollbar"
+          className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-8 pt-4 scroll-smooth snap-x snap-mandatory no-scrollbar"
         >
           {React.Children.map(children, (child) => (
-            <div className="flex-shrink-0 snap-start w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px]">
+            <div className="flex-shrink-0 snap-start w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
               {child}
             </div>
           ))}
@@ -72,12 +70,10 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         {showRightArrow && (
           <button 
             onClick={() => scroll('right')}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 h-full w-12 bg-gradient-to-l from-bg-primary via-bg-primary/80 to-transparent flex items-center justify-end pr-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 ease-[var(--ease-spring)] hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
             aria-label="Scroll right"
           >
-            <div className="bg-bg-secondary/80 backdrop-blur-sm p-2 rounded-full border border-border hover:border-accent-red hover:bg-accent-red hover:text-white text-zinc-300 transition-colors glow-red">
-              <ChevronRight size={24} />
-            </div>
+            <ChevronRight size={28} className="text-white pl-1" />
           </button>
         )}
       </div>

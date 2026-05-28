@@ -18,32 +18,32 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
   const topCast = cast.slice(0, 20);
 
   return (
-    <div className="py-6">
-      <h2 className="text-xl md:text-2xl font-outfit font-bold text-white mb-6 pl-4 md:pl-8 border-l-4 border-accent-red">
+    <div className="py-8">
+      <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-8 pl-6 md:pl-12 tracking-tight">
         Top Cast
       </h2>
       
-      <div className="flex overflow-x-auto gap-4 md:gap-6 px-4 md:px-8 pb-4 scroll-smooth no-scrollbar">
+      <div className="flex overflow-x-auto gap-6 md:gap-8 px-6 md:px-12 pb-8 scroll-smooth no-scrollbar snap-x">
         {topCast.map((person) => (
-          <div key={person.id} className="flex-shrink-0 w-[100px] md:w-[120px] flex flex-col items-center group">
-            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden bg-bg-tertiary mb-3 border-2 border-transparent group-hover:border-zinc-500 transition-colors relative">
+          <div key={person.id} className="flex-shrink-0 w-[110px] md:w-[130px] flex flex-col items-center group snap-start">
+            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden bg-[#0a0a0a] mb-4 border border-white/10 group-hover:border-white/30 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-500 ease-[var(--ease-spring)] group-hover:-translate-y-2 group-active:scale-95 relative">
               {person.profile_path ? (
                 <Image
                   src={getImageUrl(person.profile_path, 'w185')}
                   alt={person.name}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 ease-[var(--ease-spring)] group-hover:scale-110"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-zinc-500">
+                <div className="w-full h-full flex items-center justify-center text-zinc-600 bg-white/5">
                   <User size={40} />
                 </div>
               )}
             </div>
-            <span className="text-white font-medium text-sm text-center leading-tight mb-1">
+            <span className="text-white font-bold text-sm text-center leading-tight mb-1 group-hover:text-white/80 transition-colors">
               {person.name}
             </span>
-            <span className="text-zinc-400 text-xs text-center leading-tight">
+            <span className="text-zinc-400 text-xs text-center leading-tight font-medium">
               {person.character}
             </span>
           </div>

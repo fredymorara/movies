@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "StreamVault";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "Flic Movies";
 
 export const metadata: Metadata = {
   title: {
@@ -31,7 +31,7 @@ export default function RootLayout({
         <QueryProvider>
           <ContinueWatchingProvider>
             <Navbar />
-            <main className="flex-1 w-full pb-16">
+            <main className="flex-1 w-full pb-32">
               {children}
             </main>
             <Footer />

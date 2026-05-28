@@ -65,48 +65,60 @@ export default function Home() {
         />
       ) : null}
 
-      <div className="mt-8 space-y-2">
-        <ContinueWatchingRow />
+      <div className="mt-8 space-y-12 md:space-y-16">
+        <div className="animate-slide-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
+          <ContinueWatchingRow />
+        </div>
 
         {/* Content Rows */}
         {isLoadingTrending ? (
-          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Trending This Week</h2><SkeletonRow /></div>
+          <div className="py-6 animate-slide-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Trending This Week</h2><SkeletonRow /></div>
         ) : trendingWeek?.results && (
-          <ContentRow title="Trending This Week">
-            {renderMediaCards(trendingWeek.results)}
-          </ContentRow>
+          <div className="animate-slide-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
+            <ContentRow title="Trending This Week">
+              {renderMediaCards(trendingWeek.results)}
+            </ContentRow>
+          </div>
         )}
 
         {isLoadingPopMovies ? (
-          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Popular Movies</h2><SkeletonRow /></div>
+          <div className="py-6 animate-slide-up" style={{ animationDelay: '500ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Popular Movies</h2><SkeletonRow /></div>
         ) : popularMovies?.results && (
-          <ContentRow title="Popular Movies">
-            {renderMediaCards(popularMovies.results, 'movie')}
-          </ContentRow>
+          <div className="animate-slide-up" style={{ animationDelay: '500ms', animationFillMode: 'both' }}>
+            <ContentRow title="Popular Movies">
+              {renderMediaCards(popularMovies.results, 'movie')}
+            </ContentRow>
+          </div>
         )}
 
         {isLoadingPopTv ? (
-          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Popular TV Shows</h2><SkeletonRow /></div>
+          <div className="py-6 animate-slide-up" style={{ animationDelay: '600ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Popular TV Shows</h2><SkeletonRow /></div>
         ) : popularTv?.results && (
-          <ContentRow title="Popular TV Shows">
-            {renderMediaCards(popularTv.results, 'tv')}
-          </ContentRow>
+          <div className="animate-slide-up" style={{ animationDelay: '600ms', animationFillMode: 'both' }}>
+            <ContentRow title="Popular TV Shows">
+              {renderMediaCards(popularTv.results, 'tv')}
+            </ContentRow>
+          </div>
         )}
 
         {isLoadingTopMovies ? (
-          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Top Rated Movies</h2><SkeletonRow /></div>
+          <div className="py-6 animate-slide-up" style={{ animationDelay: '700ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Top Rated Movies</h2><SkeletonRow /></div>
         ) : topRatedMovies?.results && (
-          <ContentRow title="Top Rated Movies">
-            {renderMediaCards(topRatedMovies.results, 'movie')}
-          </ContentRow>
+          <div className="animate-slide-up" style={{ animationDelay: '700ms', animationFillMode: 'both' }}>
+            <ContentRow title="Top Rated Movies">
+              {renderMediaCards(topRatedMovies.results, 'movie')}
+            </ContentRow>
+          </div>
         )}
 
         {isLoadingTopTv ? (
-          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Top Rated TV Shows</h2><SkeletonRow /></div>
+          <div className="py-6 animate-slide-up" style={{ animationDelay: '800ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Top Rated TV Shows</h2><SkeletonRow /></div>
         ) : topRatedTv?.results && (
-          <ContentRow title="Top Rated TV Shows">
-            {renderMediaCards(topRatedTv.results, 'tv')}
-          </ContentRow>
+          <div className="animate-slide-up" style={{ animationDelay: '800ms', animationFillMode: 'both' }}>
+            <ContentRow title="Top Rated TV Shows">
+              {renderMediaCards(topRatedTv.results, 'tv')}
+            </ContentRow>
+          </div>
         )}
       </div>
     </div>

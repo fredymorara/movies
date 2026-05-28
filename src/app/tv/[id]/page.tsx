@@ -87,19 +87,6 @@ export default function TVPage() {
         onPlay={handleMainPlay}
       />
 
-      <div className="w-full bg-bg-secondary sticky top-[72px] md:top-[88px] z-30 shadow-md">
-        {tvShow.seasons && (
-          <SeasonSelector 
-            seasons={tvShow.seasons} 
-            selectedSeason={selectedSeason} 
-            onSelectSeason={(num) => {
-              setSelectedSeason(num);
-              setActiveEpisode(undefined); // Reset active episode when changing seasons
-            }} 
-          />
-        )}
-      </div>
-
       <div className="max-w-7xl mx-auto mt-8 space-y-12">
         <div ref={playerRef} className={activeEpisode ? "block" : "hidden md:block opacity-50 pointer-events-none"}>
           <VideoPlayer
@@ -116,6 +103,17 @@ export default function TVPage() {
           <div className="md:hidden text-center text-zinc-400 py-4 italic">
             Select an episode below to start watching
           </div>
+        )}
+
+        {tvShow.seasons && (
+          <SeasonSelector 
+            seasons={tvShow.seasons} 
+            selectedSeason={selectedSeason} 
+            onSelectSeason={(num) => {
+              setSelectedSeason(num);
+              setActiveEpisode(undefined); // Reset active episode when changing seasons
+            }} 
+          />
         )}
 
         {isLoadingSeason ? (
