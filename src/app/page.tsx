@@ -1,65 +1,114 @@
-import Image from "next/image";
+'use client';
+
+import React from 'react';
+import { 
+  useTrending, 
+  usePopular, 
+  useTopRated 
+} from '@/hooks/useTMDB';
+import { HeroSection } from '@/components/HeroSection';
+import { ContentRow } from '@/components/ContentRow';
+import { MediaCard } from '@/components/MediaCard';
+import { ContinueWatchingRow } from '@/components/ContinueWatchingRow';
+import { SkeletonHero, SkeletonRow } from '@/components/SkeletonLoader';
+import { MediaItem } from '@/lib/tmdb-types';
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+  // Fetch data
+  const { data: trendingDay, isLoading: isLoadingHero } = useTrending('all', 'day');
+  const { data: trendingWeek, isLoading: isLoadingTrending } = useTrending('all', 'week');
+  const { data: popularMovies, isLoading: isLoadingPopMovies } = usePopular('movie');
+  const { data: popularTv, isLoading: isLoadingPopTv } = usePopular('tv');
+  const { data: topRatedMovies, isLoading: isLoadingTopMovies } = useTopRated('movie');
+  const { data: topRatedTv, isLoading: isLoadingTopTv } = useTopRated('tv');
+
+  // Select hero item (random from top 5 trending)
+  const heroItem = React.useMemo(() => {
+    if (!trendingDay?.results?.length) return null;
+    const top5 = trendingDay.results.slice(0, 5);
+    return top5[Math.floor(Math.random() * top5.length)] as MediaItem;
+  }, [trendingDay]);
+
+  const renderMediaCards = (items?: MediaItem[], defaultMediaType?: 'movie' | 'tv') => {
+    if (!items) return null;
+    return items.map((item) => {
+      const type = item.media_type || defaultMediaType;
+      if (!type || type === 'person') return null;
+      
+      return (
+        <MediaCard
+          key={`${type}-${item.id}`}
+          id={item.id}
+          title={type === 'movie' ? (item.title || '') : (item.name || '')}
+          posterPath={item.poster_path}
+          voteAverage={item.vote_average}
+          releaseDate={type === 'movie' ? item.release_date : item.first_air_date}
+          mediaType={type}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      );
+    });
+  };
+
+  return (
+    <div className="w-full pb-10">
+      {/* Hero Section */}
+      {isLoadingHero ? (
+        <SkeletonHero />
+      ) : heroItem ? (
+        <HeroSection
+          id={heroItem.id}
+          title={heroItem.media_type === 'movie' ? (heroItem.title || '') : (heroItem.name || '')}
+          overview={heroItem.overview}
+          backdropPath={heroItem.backdrop_path}
+          voteAverage={heroItem.vote_average}
+          mediaType={heroItem.media_type as 'movie' | 'tv'}
+        />
+      ) : null}
+
+      <div className="mt-8 space-y-2">
+        <ContinueWatchingRow />
+
+        {/* Content Rows */}
+        {isLoadingTrending ? (
+          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Trending This Week</h2><SkeletonRow /></div>
+        ) : trendingWeek?.results && (
+          <ContentRow title="Trending This Week">
+            {renderMediaCards(trendingWeek.results)}
+          </ContentRow>
+        )}
+
+        {isLoadingPopMovies ? (
+          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Popular Movies</h2><SkeletonRow /></div>
+        ) : popularMovies?.results && (
+          <ContentRow title="Popular Movies">
+            {renderMediaCards(popularMovies.results, 'movie')}
+          </ContentRow>
+        )}
+
+        {isLoadingPopTv ? (
+          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Popular TV Shows</h2><SkeletonRow /></div>
+        ) : popularTv?.results && (
+          <ContentRow title="Popular TV Shows">
+            {renderMediaCards(popularTv.results, 'tv')}
+          </ContentRow>
+        )}
+
+        {isLoadingTopMovies ? (
+          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Top Rated Movies</h2><SkeletonRow /></div>
+        ) : topRatedMovies?.results && (
+          <ContentRow title="Top Rated Movies">
+            {renderMediaCards(topRatedMovies.results, 'movie')}
+          </ContentRow>
+        )}
+
+        {isLoadingTopTv ? (
+          <div className="py-6"><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Top Rated TV Shows</h2><SkeletonRow /></div>
+        ) : topRatedTv?.results && (
+          <ContentRow title="Top Rated TV Shows">
+            {renderMediaCards(topRatedTv.results, 'tv')}
+          </ContentRow>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,138 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import { Play, ChevronDown, ChevronUp } from 'lucide-react';
+import { getImageUrl } from '@/lib/tmdb';
+import { RatingBadge } from './RatingBadge';
+
+interface EpisodeListProps {
+  episodes: {
+    id: number;
+    name: string;
+    overview: string;
+    episode_number: number;
+    still_path: string | null;
+    air_date: string | null;
+    runtime: number | null;
+    vote_average: number;
+  }[];
+  tvId: number;
+  seasonNumber: number;
+  onPlayEpisode?: (episodeNumber: number) => void;
+  activeEpisode?: number;
+}
+
+export const EpisodeList: React.FC<EpisodeListProps> = ({
+  episodes,
+  tvId,
+  seasonNumber,
+  onPlayEpisode,
+  activeEpisode,
+}) => {
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+
+  if (!episodes || episodes.length === 0) {
+    return <div className="p-8 text-center text-zinc-500">No episodes available.</div>;
+  }
+
+  const formatRuntime = (minutes: number) => {
+    return minutes ? `${minutes}m` : '';
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">
+      <h2 className="text-xl md:text-2xl font-outfit font-bold text-white mb-6 pl-4 border-l-4 border-accent-red">
+        Episodes
+      </h2>
+      
+      <div className="flex flex-col gap-4">
+        {episodes.map((episode) => {
+          const isExpanded = expandedId === episode.id;
+          const isActive = activeEpisode === episode.episode_number;
+          
+          return (
+            <div 
+              key={episode.id}
+              className={`flex flex-col md:flex-row gap-4 p-4 rounded-lg border transition-all
+                ${isActive 
+                  ? 'bg-bg-tertiary border-accent-red/50 shadow-[0_0_15px_rgba(239,68,68,0.1)]' 
+                  : 'bg-bg-secondary border-border hover:border-zinc-700'
+                }`}
+            >
+              {/* Still Image */}
+              <div 
+                className="relative flex-shrink-0 w-full md:w-[240px] lg:w-[280px] aspect-video rounded-md overflow-hidden bg-bg-tertiary group cursor-pointer"
+                onClick={() => onPlayEpisode && onPlayEpisode(episode.episode_number)}
+              >
+                {episode.still_path ? (
+                  <Image
+                    src={getImageUrl(episode.still_path, 'w300')}
+                    alt={episode.name}
+                    fill
+                    className={`object-cover transition-transform duration-500 group-hover:scale-105 ${isActive ? 'opacity-80' : ''}`}
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-zinc-600">
+                    No Image
+                  </div>
+                )}
+                
+                {/* Play Overlay */}
+                <div className={`absolute inset-0 flex items-center justify-center bg-black/40 transition-opacity duration-300
+                  ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                >
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center pl-1 border-2 transition-transform
+                    ${isActive ? 'border-accent-red bg-accent-red text-white glow-red scale-110' : 'border-white text-white hover:scale-110'}`}
+                  >
+                    <Play fill="currentColor" size={24} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Info */}
+              <div className="flex flex-col flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-4 mb-2">
+                  <div>
+                    <h3 className={`text-lg font-bold flex items-center gap-2
+                      ${isActive ? 'text-accent-red' : 'text-white'}`}
+                    >
+                      <span className="text-zinc-500 font-normal">{episode.episode_number}.</span>
+                      {episode.name}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-400 mt-1">
+                      <span>{episode.air_date}</span>
+                      {episode.runtime && <span>{formatRuntime(episode.runtime)}</span>}
+                    </div>
+                  </div>
+                  
+                  {episode.vote_average > 0 && (
+                    <RatingBadge rating={episode.vote_average} size="sm" />
+                  )}
+                </div>
+
+                <div 
+                  className="mt-2 text-zinc-300 text-sm cursor-pointer hover:text-white transition-colors flex flex-col items-start"
+                  onClick={() => setExpandedId(isExpanded ? null : episode.id)}
+                >
+                  <p className={`leading-relaxed ${isExpanded ? '' : 'line-clamp-2'}`}>
+                    {episode.overview || "No overview available."}
+                  </p>
+                  {episode.overview && episode.overview.length > 100 && (
+                    <button className="flex items-center gap-1 text-accent-red text-xs font-medium mt-2">
+                      {isExpanded ? (
+                        <>Show less <ChevronUp size={14} /></>
+                      ) : (
+                        <>Read more <ChevronDown size={14} /></>
+                      )}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
