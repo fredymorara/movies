@@ -117,20 +117,29 @@ export interface SeasonDetail {
   overview: string;
 }
 
-export interface SearchResult {
+export interface TMDBPaginatedResponse<T> {
   page: number;
   total_pages: number;
   total_results: number;
-  results: MediaItem[];
+  results: T[];
 }
 
-export interface ContinueWatchingItem {
+export type Movie = MediaItem;
+export type TVShow = MediaItem;
+export type MovieDetails = MovieDetail;
+export type TVShowDetails = TVDetail;
+export type SeasonDetails = SeasonDetail;
+export type SearchResult = TMDBPaginatedResponse<MediaItem>;
+
+export interface WatchProgress {
   id: number;
   title: string;
   posterPath: string | null;
+  backdropPath?: string | null;
   mediaType: 'movie' | 'tv';
   progress: number; // 0-100
   season?: number;
   episode?: number;
-  updatedAt: number;
+  episodeTitle?: string;
+  lastWatched: string;
 }

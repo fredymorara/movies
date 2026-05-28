@@ -104,7 +104,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
                     {item.poster_path ? (
                       <Image
                         src={getImageUrl(item.poster_path, 'w92')}
-                        alt={item.media_type === 'movie' ? item.title : item.name}
+                        alt={(item.media_type === 'movie' ? item.title : item.name) || 'Media poster'}
                         width={48}
                         height={72}
                         className="object-cover w-full h-full"

@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
-import type { ContinueWatchingItem } from './tmdb-types';
+import type { WatchProgress as ContinueWatchingItem } from './tmdb-types';
 
 const STORAGE_KEY = 'streamvault_continue_watching';
 const MAX_ITEMS = 20;
@@ -46,7 +46,7 @@ export function ContinueWatchingProvider({ children }: { children: ReactNode }) 
       const filtered = prev.filter(
         (i) => !(i.id === item.id && i.mediaType === item.mediaType)
       );
-      const updated = [{ ...item, updatedAt: Date.now() }, ...filtered].slice(0, MAX_ITEMS);
+      const updated = [{ ...item, lastWatched: new Date().toISOString() }, ...filtered].slice(0, MAX_ITEMS);
       saveItems(updated);
       return updated;
     });
