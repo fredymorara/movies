@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { useDiscoverInfinite, useGenres, useTrending, usePopular, useTopRated } from '@/hooks/useTMDB';
+import { useDiscoverPaginated, useGenres } from '@/hooks/useTMDB';
 import { MediaCard } from '@/components/MediaCard';
 import { SkeletonCard } from '@/components/SkeletonLoader';
+import { Pagination } from '@/components/Pagination';
 
 export default function GenreCategoryPage() {
   const params = useParams();
@@ -21,37 +22,20 @@ export default function GenreCategoryPage() {
     : genresData?.genres?.find(g => g.id === genreId)?.name || 'Loading...';
 
   const [sortBy, setSortBy] = useState('popularity.desc');
+  const [page, setPage] = useState(1);
 
-  // Handle the "all" view vs specific genre view
-  // Note: the hooks fetch data, we need to handle "all" correctly.
-  // For 'all', discover with no genre filter usually works, but if we want "trending/popular" we can use standard endpoints
-  // But discover works fine without genre filter too (we'd just omit with_genres)
-  
+  // Reset page when sorting changes
+  useEffect(() => {
+    setPage(1);
+  }, [sortBy]);
+
   const {
     data,
     isLoading,
-    isFetchingNextPage,
-    fetchNextPage,
-    hasNextPage
-  } = useDiscoverInfinite(type, genreId, sortBy);
+    isFetching,
+  } = useDiscoverPaginated(type, genreId, page, sortBy);
 
-  // Load more sentinel ref
-  const observerRef = React.useRef<IntersectionObserver | null>(null);
-  const loadMoreRef = React.useCallback((node: HTMLDivElement | null) => {
-    if (isLoading) return;
-    if (observerRef.current) observerRef.current.disconnect();
-    
-    observerRef.current = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting && hasNextPage) {
-        fetchNextPage();
-      }
-    });
-    
-    if (node) observerRef.current.observe(node);
-  }, [isLoading, hasNextPage, fetchNextPage]);
-
-  // Extract all results from infinite pages
-  const results = data?.pages.flatMap(page => page.results) || [];
+  const results = data?.results || [];
 
   return (
     <div className="min-h-screen pt-24 pb-12 max-w-7xl mx-auto px-4 md:px-8">
@@ -94,28 +78,39 @@ export default function GenreCategoryPage() {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
-        {results.map((item, index) => (
-          <MediaCard
-            key={`${item.id}-${index}`} // Index fallback for duplicate IDs in TMDB pagination
-            id={item.id}
-            title={type === 'movie' ? (item.title || '') : (item.name || '')}
-            posterPath={item.poster_path}
-            voteAverage={item.vote_average}
-            releaseDate={type === 'movie' ? item.release_date : item.first_air_date}
-            mediaType={type}
-          />
-        ))}
-        
-        {/* Loading Skeletons */}
-        {(isLoading || isFetchingNextPage) && (
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 animate-fade-in">
+        {isLoading ? (
           <>
-            {[...Array(6)].map((_, i) => (
+            {[...Array(12)].map((_, i) => (
               <SkeletonCard key={`skeleton-${i}`} />
             ))}
           </>
+        ) : (
+          results.map((item, index) => (
+            <MediaCard
+              key={`${item.id}-${index}`}
+              id={item.id}
+              title={type === 'movie' ? (item.title || '') : (item.name || '')}
+              posterPath={item.poster_path}
+              voteAverage={item.vote_average}
+              releaseDate={type === 'movie' ? item.release_date : item.first_air_date}
+              mediaType={type}
+            />
+          ))
         )}
       </div>
+
+      {/* Pagination */}
+      {!isLoading && data && data.total_pages > 1 && (
+        <Pagination
+          currentPage={data.page}
+          totalPages={data.total_pages}
+          onPageChange={(p) => {
+            setPage(p);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      )}
 
       {/* Empty State */}
       {!isLoading && results.length === 0 && (
@@ -124,9 +119,6 @@ export default function GenreCategoryPage() {
           <p className="text-zinc-600">Try changing your sort criteria or check back later.</p>
         </div>
       )}
-
-      {/* Intersection Observer Target for Infinite Scroll */}
-      <div ref={loadMoreRef} className="h-10 mt-8" />
     </div>
   );
 }

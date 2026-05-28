@@ -5,23 +5,45 @@ import { Logo } from './Logo';
 const Footer = () => {
   const appName = process.env.NEXT_PUBLIC_APP_NAME || 'Flic Movies';
 
+  const footerLinks = [
+    { name: 'Home', href: '/' },
+    { name: 'Movies', href: '/genre/movie/all' },
+    { name: 'TV Shows', href: '/genre/tv/all' },
+    { name: 'Genres', href: '/genres' },
+    { name: 'Sports', href: 'https://mpira.vercel.app' },
+  ];
+
   return (
     <footer className="w-full bg-bg-primary border-t border-border mt-auto">
-      <div className="max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex flex-col items-center md:items-start gap-2">
-          <Link href="/" className="transition-transform hover:scale-105 duration-500 ease-[var(--ease-spring)]">
-            <Logo showText={true} />
-          </Link>
-          <p className="text-text-muted text-sm text-center md:text-left max-w-md">
-            This product uses the TMDB API but is not endorsed or certified by TMDB.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col items-center gap-8 text-center">
+        <Link href="/" className="transition-transform hover:scale-105 duration-500 ease-[var(--ease-spring)]">
+          <Logo showText={true} />
+        </Link>
         
-        <div className="flex items-center gap-2">
-          <span className="text-text-muted text-sm">Powered by</span>
-          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" className="opacity-70 hover:opacity-100 transition-opacity">
-            <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB Logo" className="h-4" />
-          </a>
+        <div className="flex flex-wrap items-center justify-center gap-6">
+          {footerLinks.map((link) => {
+            const isExternal = link.href.startsWith('http');
+            return (
+              <Link 
+                key={link.name} 
+                href={link.href}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                className="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-300"
+              >
+                {link.name}
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="max-w-3xl space-y-4 border-t border-white/5 pt-8">
+          <p className="text-text-muted text-sm leading-relaxed">
+            Free movies online, here you can watch movies online in high quality for free without annoying of advertising, just come and enjoy your movies online.
+          </p>
+          <p className="text-zinc-500 text-xs leading-relaxed">
+            Disclaimer: This site does not store any files on its server. All contents are provided by non-affiliated third parties.
+          </p>
         </div>
       </div>
     </footer>

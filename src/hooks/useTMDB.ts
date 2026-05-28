@@ -111,25 +111,23 @@ export function useGenres(mediaType: 'movie' | 'tv') {
   });
 }
 
-export function useDiscoverInfinite(
+export function useDiscoverPaginated(
   mediaType: 'movie' | 'tv',
   genreId: number,
+  page: number = 1,
   sortBy: string = 'popularity.desc'
 ) {
-  return useInfiniteQuery<TMDBPaginatedResponse<Movie | TVShow>>({
-    queryKey: ['discover', mediaType, genreId, sortBy],
-    queryFn: ({ pageParam }) => {
+  return useQuery<TMDBPaginatedResponse<Movie | TVShow>>({
+    queryKey: ['discover', mediaType, genreId, page, sortBy],
+    queryFn: () => {
       const params: Record<string, string> = {
         sort_by: sortBy,
-        page: String(pageParam),
+        page: String(page),
       };
       if (genreId > 0) {
         params.with_genres = String(genreId);
       }
       return fetchFromAPI(`/discover/${mediaType}`, params);
     },
-    initialPageParam: 1,
-    getNextPageParam: (lastPage) =>
-      lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined,
   });
 }

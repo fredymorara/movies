@@ -11,13 +11,32 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 const appName = process.env.NEXT_PUBLIC_APP_NAME || "Flic Movies";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+const seoTitle = `${appName} — Watch Free Movies Online`;
+const seoDescription = "Free movies online, here you can watch movies online in high quality for free without annoying of advertising, just come and enjoy your movies online.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${appName} — Stream Movies & TV Shows`,
+    default: seoTitle,
     template: `%s | ${appName}`,
   },
-  description: `${appName} is your premium destination for streaming movies and TV shows. Browse trending content, discover new favorites, and enjoy unlimited entertainment.`,
-  keywords: ["streaming", "movies", "tv shows", "watch online", "entertainment"],
+  description: seoDescription,
+  keywords: ["free movies online", "watch movies online", "high quality", "free movies without advertising", "stream tv shows", "free streaming"],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    title: seoTitle,
+    description: seoDescription,
+    siteName: appName,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seoTitle,
+    description: seoDescription,
+  },
 };
 
 export default function RootLayout({
