@@ -23,8 +23,21 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   posterPath = null,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const { addToHistory } = useContinueWatching();
-  const embedUrl = activeAdapter.getEmbedUrl({ mediaType, tmdbId, season, episode });
+  const { addToHistory, updateProgress, watchHistory } = useContinueWatching();
+  
+  // Find if we have previous progress for this item
+  const previousProgress = watchHistory.find(
+    (i) => i.id === tmdbId && i.mediaType === mediaType
+  );
+  const startTimestamp = previousProgress?.timestamp;
+
+  const embedUrl = activeAdapter.getEmbedUrl({ 
+    mediaType, 
+    tmdbId, 
+    season, 
+    episode,
+    timestamp: startTimestamp 
+  });
   
   const isPlaceholder = !embedUrl || activeAdapter.name === 'placeholder';
 
@@ -34,17 +47,35 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     const handleMessage = (event: MessageEvent) => {
       try {
         const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        
+        // VIDEASY sends progress updates
         if (data && typeof data.progress === 'number') {
-          addToHistory({
-            id: tmdbId,
-            mediaType,
-            title: title || 'Unknown Title',
-            posterPath: posterPath,
-            progress: data.progress,
-            season: season,
-            episode: episode,
-            lastWatched: new Date().toISOString(),
-          } as any);
+          // If we haven't added it to history yet, add it
+          const exists = watchHistory.some((i) => i.id === tmdbId && i.mediaType === mediaType);
+          
+          if (!exists) {
+            addToHistory({
+              id: tmdbId,
+              mediaType,
+              title: title || 'Unknown Title',
+              posterPath: posterPath,
+              progress: data.progress,
+              timestamp: data.timestamp,
+              duration: data.duration,
+              season: season,
+              episode: episode,
+              lastWatched: new Date().toISOString(),
+            } as any);
+          } else {
+            // Update existing progress
+            updateProgress(
+              tmdbId, 
+              mediaType, 
+              data.progress, 
+              data.timestamp, 
+              data.duration
+            );
+          }
         }
       } catch (err) {
         // Ignore parsing errors for other messages
@@ -53,12 +84,12 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [isPlaying, isPlaceholder, addToHistory, tmdbId, mediaType, title, posterPath, season, episode]);
+  }, [isPlaying, isPlaceholder, addToHistory, updateProgress, watchHistory, tmdbId, mediaType, title, posterPath, season, episode]);
 
   // If we haven't clicked play yet, or it's a placeholder
   if (!isPlaying || isPlaceholder) {
     return (
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 mb-20">
+      <div className="w-full">
         <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-[2rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-[var(--ease-spring)] group hover:-translate-y-2">
           <div className="relative w-full aspect-video rounded-[calc(2rem-0.5rem)] overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center">
             
@@ -100,7 +131,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   // Active Player Iframe
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 md:px-12 mb-20 animate-fade-in">
+    <div className="w-full animate-fade-in">
       <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-[2rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-[var(--ease-spring)]">
         <div className="relative w-full aspect-video rounded-[calc(2rem-0.5rem)] overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
           <iframe

@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { useTVDetails, useTVSeasonDetails } from '@/hooks/useTMDB';
 import { DetailHero } from '@/components/DetailHero';
 import { VideoPlayer } from '@/components/VideoPlayer';
+import { CommentsSection } from '@/components/CommentsSection';
 import { SeasonSelector } from '@/components/SeasonSelector';
 import { EpisodeList } from '@/components/EpisodeList';
 import { CastCarousel } from '@/components/CastCarousel';
@@ -17,7 +18,7 @@ export default function TVPage() {
   const params = useParams();
   const id = Number(params.id);
   const [selectedSeason, setSelectedSeason] = useState<number>(1);
-  const [activeEpisode, setActiveEpisode] = useState<number | undefined>(undefined);
+  const [activeEpisode, setActiveEpisode] = useState<number>(1);
   const playerRef = useRef<HTMLDivElement>(null);
 
   const { data: tvShow, isLoading: isLoadingTV, error: errorTV } = useTVDetails(id);
@@ -87,53 +88,87 @@ export default function TVPage() {
         onPlay={handleMainPlay}
       />
 
-      <div className="max-w-7xl mx-auto mt-8 space-y-12">
-        <div ref={playerRef} className={activeEpisode ? "block" : "hidden md:block opacity-50 pointer-events-none"}>
-          <VideoPlayer
-            mediaType="tv"
-            tmdbId={tvShow.id}
-            season={selectedSeason}
-            episode={activeEpisode || 1}
-            title={`${tvShow.name} - S${selectedSeason} E${activeEpisode || 1}`}
-            posterPath={tvShow.poster_path}
-          />
+      <div className="max-w-[1400px] mx-auto mt-8 px-4 md:px-8 space-y-12">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
+          
+          {/* Left Column: Player & Comments */}
+          <div className="xl:col-span-2 space-y-8">
+            <div ref={playerRef}>
+              <VideoPlayer
+                mediaType="tv"
+                tmdbId={tvShow.id}
+                season={selectedSeason}
+                episode={activeEpisode}
+                title={`${tvShow.name} - S${selectedSeason} E${activeEpisode}`}
+                posterPath={tvShow.poster_path}
+              />
+            </div>
+
+            {/* Comments on Desktop */}
+            <div className="hidden xl:block">
+              <CommentsSection
+                tmdbId={tvShow.id}
+                mediaType="tv"
+                season={selectedSeason}
+                episode={activeEpisode}
+              />
+            </div>
+          </div>
+
+          {/* Right Column (Desktop) / Middle Column (Mobile): Playlist UI */}
+          <div className="xl:col-span-1">
+            <div className="bg-[#111] border border-white/5 rounded-2xl flex flex-col overflow-hidden shadow-xl">
+              {/* Season Selector Header */}
+              <div className="p-4 border-b border-white/5 bg-[#0a0a0a]">
+                {tvShow.seasons && (
+                  <SeasonSelector 
+                    seasons={tvShow.seasons} 
+                    selectedSeason={selectedSeason} 
+                    onSelectSeason={(num) => {
+                      setSelectedSeason(num);
+                      setActiveEpisode(1);
+                    }} 
+                  />
+                )}
+              </div>
+
+              {/* Episode List Body */}
+              <div className="p-4 max-h-[700px] overflow-y-auto custom-scrollbar">
+                {isLoadingSeason ? (
+                  <div className="space-y-4">
+                    <h2 className="text-xl font-outfit font-bold text-white mb-6 pl-4 border-l-4 border-accent-red">
+                      Episodes
+                    </h2>
+                    <SkeletonEpisode />
+                    <SkeletonEpisode />
+                    <SkeletonEpisode />
+                  </div>
+                ) : seasonData?.episodes ? (
+                  <EpisodeList 
+                    episodes={seasonData.episodes} 
+                    tvId={tvShow.id} 
+                    seasonNumber={selectedSeason}
+                    onPlayEpisode={handlePlayEpisode}
+                    activeEpisode={activeEpisode}
+                  />
+                ) : (
+                  <div className="text-center text-zinc-500 py-8">No episodes found.</div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Comments on Mobile/Tablet (Rendered below Episodes) */}
+          <div className="xl:hidden">
+            <CommentsSection
+              tmdbId={tvShow.id}
+              mediaType="tv"
+              season={selectedSeason}
+              episode={activeEpisode}
+            />
+          </div>
+
         </div>
-        
-        {!activeEpisode && (
-          <div className="md:hidden text-center text-zinc-400 py-4 italic">
-            Select an episode below to start watching
-          </div>
-        )}
-
-        {tvShow.seasons && (
-          <SeasonSelector 
-            seasons={tvShow.seasons} 
-            selectedSeason={selectedSeason} 
-            onSelectSeason={(num) => {
-              setSelectedSeason(num);
-              setActiveEpisode(undefined); // Reset active episode when changing seasons
-            }} 
-          />
-        )}
-
-        {isLoadingSeason ? (
-          <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 space-y-4">
-            <h2 className="text-xl md:text-2xl font-outfit font-bold text-white mb-6 pl-4 border-l-4 border-accent-red">
-              Episodes
-            </h2>
-            <SkeletonEpisode />
-            <SkeletonEpisode />
-            <SkeletonEpisode />
-          </div>
-        ) : seasonData?.episodes ? (
-          <EpisodeList 
-            episodes={seasonData.episodes} 
-            tvId={tvShow.id} 
-            seasonNumber={selectedSeason}
-            onPlayEpisode={handlePlayEpisode}
-            activeEpisode={activeEpisode}
-          />
-        ) : null}
 
         {tvShow.credits?.cast && tvShow.credits.cast.length > 0 && (
           <CastCarousel cast={tvShow.credits.cast} />

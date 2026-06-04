@@ -1,0 +1,72 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String          @id @default(uuid())
+  email         String          @unique
+  passwordHash  String          // Required for Email login
+  googleId      String?         @unique // Prepared for later
+  name          String
+  avatarUrl     String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  watchlist     WatchlistItem[]
+  progress      WatchProgress[]
+  comments      Comment[]
+}
+
+model WatchlistItem {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tmdbId     Int
+  mediaType  String   // "movie" or "tv"
+  title      String
+  posterPath String?
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, tmdbId, mediaType])
+  @@index([userId]) // Optimize user watchlist lookups
+}
+
+model WatchProgress {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tmdbId        Int
+  mediaType     String   // "movie" or "tv"
+  title         String
+  posterPath    String?
+  progress      Float    // Percentage (0-100)
+  timestamp     Float    // Precise position in seconds
+  duration      Float    // Total video duration in seconds
+  season        Int?     // For TV shows
+  episode       Int?     // For TV shows
+  episodeTitle  String?  // For TV shows
+  lastWatched   DateTime @default(now()) @updatedAt
+
+  @@unique([userId, tmdbId])
+  @@index([userId, lastWatched(sort: Desc)]) // Optimize continue watching feed
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tmdbId     Int
+  mediaType  String   // "movie" or "tv"
+  season     Int?     // Specific to a season
+  episode    Int?     // Specific to an episode
+  content    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Composite index to heavily optimize querying comments for a specific video
+  @@index([mediaType, tmdbId, season, episode, createdAt(sort: Desc)])
+}

@@ -5,6 +5,7 @@ export interface PlayerAdapter {
     tmdbId: number;
     season?: number;
     episode?: number;
+    timestamp?: number;
   }): string;
 }
 
@@ -13,9 +14,13 @@ export interface PlayerAdapter {
 // ---------------------------------------------------------------------------
 export const videasyAdapter: PlayerAdapter = {
   name: 'videasy',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
     // We append the color EF4444 (Matte Red theme), nextEpisode, episodeSelector, overlay
-    const baseParams = '?color=EF4444&overlay=true';
+    let baseParams = '?color=EF4444&overlay=true';
+    if (timestamp) {
+      baseParams += `&time=${Math.floor(timestamp)}`;
+    }
+    
     if (mediaType === 'tv' && season && episode) {
       return `https://player.videasy.net/tv/${tmdbId}/${season}/${episode}${baseParams}&nextEpisode=true&episodeSelector=true`;
     }

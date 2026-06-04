@@ -138,6 +138,8 @@ export interface WatchProgress {
   backdropPath?: string | null;
   mediaType: 'movie' | 'tv';
   progress: number; // 0-100
+  timestamp?: number; // precise seconds
+  duration?: number; // total seconds
   season?: number;
   episode?: number;
   episodeTitle?: string;

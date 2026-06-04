@@ -1,6 +1,5 @@
-'use client';
-
-import React from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface SeasonSelectorProps {
   seasons: {
@@ -20,30 +19,85 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
   selectedSeason,
   onSelectSeason,
 }) => {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [showLeft, setShowLeft] = useState(false);
+  const [showRight, setShowRight] = useState(false);
+
   // Filter out specials (season 0) by default unless it's the only season
   const validSeasons = seasons.filter(s => s.season_number > 0 || seasons.length === 1);
+
+  const handleScroll = () => {
+    if (scrollContainerRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
+      setShowLeft(scrollLeft > 0);
+      setShowRight(scrollLeft < scrollWidth - clientWidth - 1); // -1 for sub-pixel rounding
+    }
+  };
+
+  useEffect(() => {
+    handleScroll();
+    window.addEventListener('resize', handleScroll);
+    return () => window.removeEventListener('resize', handleScroll);
+  }, [validSeasons]);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 200;
+      scrollContainerRef.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   if (validSeasons.length === 0) return null;
 
   return (
-    <div className="py-4 border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex overflow-x-auto no-scrollbar gap-2">
-          {validSeasons.map((season) => (
-            <button
-              key={season.id}
-              onClick={() => onSelectSeason(season.season_number)}
-              className={`flex-shrink-0 px-6 py-3 rounded-full font-medium transition-colors text-sm whitespace-nowrap border
-                ${selectedSeason === season.season_number
-                  ? 'bg-accent-red text-white border-accent-red glow-red'
-                  : 'bg-bg-secondary text-zinc-300 border-border hover:bg-bg-tertiary hover:border-zinc-500 hover:text-white'
-                }`}
-            >
-              {season.name} <span className="ml-2 opacity-70">({season.episode_count})</span>
-            </button>
-          ))}
+    <div className="relative w-full group">
+      {/* Left Scroll Indicator & Button */}
+      {showLeft && (
+        <div className="absolute left-0 top-0 bottom-2 w-16 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 flex items-center justify-start pointer-events-none">
+          <button 
+            onClick={() => scroll('left')}
+            className="w-8 h-8 rounded-full bg-[#1a1a1a] border border-white/10 text-white flex items-center justify-center pointer-events-auto hover:bg-white/20 transition-colors shadow-lg"
+          >
+            <ChevronLeft size={16} />
+          </button>
         </div>
+      )}
+
+      {/* Horizontally Scrolling List */}
+      <div 
+        ref={scrollContainerRef}
+        onScroll={handleScroll}
+        className="flex overflow-x-auto no-scrollbar gap-2 pb-2 relative scroll-smooth"
+      >
+        {validSeasons.map((season) => (
+          <button
+            key={season.id}
+            onClick={() => onSelectSeason(season.season_number)}
+            className={`flex-shrink-0 px-5 py-2.5 rounded-full font-medium transition-colors text-sm whitespace-nowrap border
+              ${selectedSeason === season.season_number
+                ? 'bg-accent-red text-white border-accent-red glow-red'
+                : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10 hover:border-zinc-500 hover:text-white'
+              }`}
+          >
+            {season.name} <span className="ml-2 opacity-70">({season.episode_count})</span>
+          </button>
+        ))}
       </div>
+
+      {/* Right Scroll Indicator & Button */}
+      {showRight && (
+        <div className="absolute right-0 top-0 bottom-2 w-16 bg-gradient-to-l from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 flex items-center justify-end pointer-events-none">
+          <button 
+            onClick={() => scroll('right')}
+            className="w-8 h-8 rounded-full bg-[#1a1a1a] border border-white/10 text-white flex items-center justify-center pointer-events-auto hover:bg-white/20 transition-colors shadow-lg"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      )}
     </div>
   );
 };

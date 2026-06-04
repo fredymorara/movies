@@ -3,6 +3,7 @@ import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import QueryProvider from "@/providers/QueryProvider";
 import { ContinueWatchingProvider } from "@/contexts/ContinueWatchingContext";
+import { AuthProvider } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -48,13 +49,15 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
       <body className="min-h-screen bg-bg-primary text-white font-sans antialiased flex flex-col">
         <QueryProvider>
-          <ContinueWatchingProvider>
-            <Navbar />
-            <main className="flex-1 w-full pb-32">
-              {children}
-            </main>
-            <Footer />
-          </ContinueWatchingProvider>
+          <AuthProvider>
+            <ContinueWatchingProvider>
+              <Navbar />
+              <main className="flex-1 w-full pb-32">
+                {children}
+              </main>
+              <Footer />
+            </ContinueWatchingProvider>
+          </AuthProvider>
         </QueryProvider>
       </body>
     </html>

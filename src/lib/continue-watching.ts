@@ -56,7 +56,9 @@ export function addToWatchHistory(item: WatchProgress): void {
 export function updateWatchProgress(
   id: number,
   mediaType: string,
-  progress: number
+  progress: number,
+  timestamp?: number,
+  duration?: number
 ): void {
   const items = readStorage();
   const index = items.findIndex(
@@ -64,11 +66,12 @@ export function updateWatchProgress(
   );
   if (index !== -1) {
     items[index].progress = progress;
+    if (timestamp !== undefined) items[index].timestamp = timestamp;
+    if (duration !== undefined) items[index].duration = duration;
     items[index].lastWatched = new Date().toISOString();
     writeStorage(items);
   }
 }
-
 /** Remove an item from the watch history. */
 export function removeFromWatchHistory(id: number, mediaType: string): void {
   const items = readStorage();

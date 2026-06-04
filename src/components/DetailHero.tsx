@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Play, Plus, Check } from 'lucide-react';
 import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
-import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
+import { useWatchlist } from '@/hooks/useWatchlist';
 
 interface DetailHeroProps {
   id: number;
@@ -37,8 +37,8 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   onPlay,
 }) => {
   const year = releaseDate ? releaseDate.substring(0, 4) : '';
-  const { isInHistory, addToHistory, removeFromHistory } = useContinueWatching();
-  const isSaved = isInHistory(id, mediaType);
+  const { isInWatchlist, toggleWatchlist } = useWatchlist();
+  const isSaved = isInWatchlist(id, mediaType);
 
   const formatRuntime = (minutes: number) => {
     const h = Math.floor(minutes / 60);
@@ -46,19 +46,15 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
     return h > 0 ? `${h}h ${m}m` : `${m}m`;
   };
 
-  const handleListToggle = () => {
-    if (isSaved) {
-      removeFromHistory(id, mediaType);
-    } else {
-      addToHistory({
-        id,
-        mediaType,
-        title,
-        posterPath,
-        backdropPath,
-        progress: 0,
-        lastWatched: new Date().toISOString(),
-      });
+  const handleListToggle = async () => {
+    const res = await toggleWatchlist({
+      tmdbId: id,
+      mediaType,
+      title,
+      posterPath,
+    });
+    if (res?.error === 'unauthorized') {
+      alert("Please sign in to add items to your watchlist.");
     }
   };
 

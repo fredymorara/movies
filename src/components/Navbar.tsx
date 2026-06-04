@@ -4,15 +4,20 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search as SearchIcon } from 'lucide-react';
+import { Menu, X, Search as SearchIcon, Settings, Bookmark, LogOut } from 'lucide-react';
 import { SearchBar } from './SearchBar';
 import { Logo } from './Logo';
+import { useAuth } from '@/contexts/AuthContext';
+import { AuthModal } from './AuthModal';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const pathname = usePathname();
+  const { user, logout } = useAuth();
   const appName = process.env.NEXT_PUBLIC_APP_NAME || 'Flic Movies';
 
   useEffect(() => {
@@ -23,10 +28,11 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
+  // Close menus on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
+    setUserMenuOpen(false);
   }, [pathname]);
 
   const navLinks = [
@@ -66,12 +72,57 @@ export const Navbar = () => {
               ))}
             </div>
 
-            {/* Right Side: Search & Mobile Toggle */}
+            {/* Right Side: Search, User Menu & Mobile Toggle */}
             <div className="flex items-center gap-2 md:gap-4 shrink-0">
               <div className={`hidden md:block transition-all duration-500 ease-[var(--ease-spring)] ${isScrolled ? 'w-48 lg:w-64' : 'w-64'}`}>
                 <SearchBar variant="navbar" />
               </div>
               
+              {/* User Menu Desktop */}
+              <div className="hidden md:block relative">
+                {user ? (
+                  <button 
+                    onClick={() => setUserMenuOpen(!userMenuOpen)}
+                    className="w-10 h-10 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center overflow-hidden hover:border-white/30 transition-colors shadow-inner"
+                  >
+                    {user.avatarUrl ? (
+                      <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="font-bold text-white text-sm">{user.name.charAt(0).toUpperCase()}</span>
+                    )}
+                  </button>
+                ) : (
+                  <button 
+                    onClick={() => setIsAuthModalOpen(true)}
+                    className="px-5 py-2 bg-accent-red hover:bg-accent-red/80 text-white text-sm font-bold rounded-full transition-colors shadow-[0_0_15px_rgba(239,68,68,0.3)] whitespace-nowrap"
+                  >
+                    Sign In
+                  </button>
+                )}
+                
+                {/* Dropdown Menu */}
+                {user && userMenuOpen && (
+                  <>
+                    <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)}></div>
+                    <div className="absolute right-0 mt-4 w-56 bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] py-2 z-50 animate-fade-in origin-top-right">
+                      <div className="px-4 py-3 border-b border-white/5 mb-2">
+                        <p className="text-white font-bold truncate">{user.name}</p>
+                        <p className="text-zinc-500 text-xs truncate">{user.email}</p>
+                      </div>
+                      <Link href="/profile" className="flex items-center gap-3 px-4 py-2.5 text-zinc-300 hover:text-white hover:bg-white/5 transition-colors" onClick={() => setUserMenuOpen(false)}>
+                        <Settings size={16} /> Account Settings
+                      </Link>
+                      <Link href="/profile?tab=watchlist" className="flex items-center gap-3 px-4 py-2.5 text-zinc-300 hover:text-white hover:bg-white/5 transition-colors" onClick={() => setUserMenuOpen(false)}>
+                        <Bookmark size={16} /> My Watchlist
+                      </Link>
+                      <button onClick={() => { logout(); setUserMenuOpen(false); }} className="w-full flex items-center gap-3 px-4 py-2.5 text-accent-red hover:bg-accent-red/10 transition-colors mt-2 border-t border-white/5 pt-3">
+                        <LogOut size={16} /> Sign Out
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+
               <button 
                 className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
                 onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
@@ -104,11 +155,11 @@ export const Navbar = () => {
 
       {/* Mobile Menu Fullscreen Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-black/90 backdrop-blur-3xl z-40 flex flex-col pt-32 px-8 animate-fade-in">
-          <div className="mb-12 animate-slide-up" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
+        <div className="fixed inset-0 bg-black/95 backdrop-blur-3xl z-40 flex flex-col pt-32 px-8 animate-fade-in overflow-y-auto pb-12">
+          <div className="mb-10 animate-slide-up" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
             <SearchBar variant="page" onClose={() => setMobileMenuOpen(false)} />
           </div>
-          <div className="flex flex-col space-y-6">
+          <div className="flex flex-col space-y-6 flex-1">
             {navLinks.map((link, index) => (
               <Link 
                 key={link.name} 
@@ -125,8 +176,41 @@ export const Navbar = () => {
               </Link>
             ))}
           </div>
+
+          {/* Mobile User Section */}
+          <div className="mt-8 pt-8 border-t border-white/10 animate-slide-up" style={{ animationDelay: '350ms', animationFillMode: 'both' }}>
+            {user ? (
+              <div className="flex flex-col space-y-6">
+                <div className="flex items-center gap-4 mb-2">
+                  <div className="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden border border-white/10 shrink-0">
+                    {user.avatarUrl ? (
+                      <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="font-bold text-white text-xl">{user.name.charAt(0).toUpperCase()}</span>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-white font-bold text-lg truncate">{user.name}</p>
+                    <p className="text-zinc-500 text-sm truncate">{user.email}</p>
+                  </div>
+                </div>
+                <Link href="/profile" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>Account Settings</Link>
+                <Link href="/profile?tab=watchlist" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>My Watchlist</Link>
+                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="text-2xl font-outfit font-bold text-accent-red text-left mt-4">Sign Out</button>
+              </div>
+            ) : (
+              <button 
+                onClick={() => { setMobileMenuOpen(false); setIsAuthModalOpen(true); }} 
+                className="w-full py-4 bg-accent-red hover:bg-accent-red/80 text-white text-xl font-bold rounded-2xl transition-colors shadow-[0_0_20px_rgba(239,68,68,0.3)]"
+              >
+                Sign In / Sign Up
+              </button>
+            )}
+          </div>
         </div>
       )}
+
+      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
     </>
   );
 };
