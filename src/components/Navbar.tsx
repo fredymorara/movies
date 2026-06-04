@@ -47,7 +47,7 @@ export const Navbar = () => {
       <div className="fixed top-0 w-full z-50 flex justify-center pt-6 px-4 transition-all duration-700 ease-[var(--ease-spring)] pointer-events-none">
         <nav 
           className={`pointer-events-auto transition-all duration-700 ease-[var(--ease-spring)] rounded-full ${
-            isScrolled ? 'bg-black/60 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-white/10 py-3 px-6' : 'bg-transparent py-4 px-6 w-full max-w-7xl'
+            isScrolled ? 'glass-navbar py-3 px-6' : 'bg-transparent py-4 px-6 w-full max-w-7xl'
           }`}
           style={{ width: isScrolled ? 'max-content' : '100%' }}
         >
@@ -104,7 +104,7 @@ export const Navbar = () => {
                 {user && userMenuOpen && (
                   <>
                     <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)}></div>
-                    <div className="absolute right-0 mt-4 w-56 bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] py-2 z-50 animate-fade-in origin-top-right">
+                    <div className="absolute right-0 mt-4 w-56 glass-panel rounded-2xl py-2 z-50 animate-fade-in origin-top-right">
                       <div className="px-4 py-3 border-b border-white/5 mb-2">
                         <p className="text-white font-bold truncate">{user.name}</p>
                         <p className="text-zinc-500 text-xs truncate">{user.email}</p>
@@ -155,7 +155,7 @@ export const Navbar = () => {
 
       {/* Mobile Menu Fullscreen Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-black/95 backdrop-blur-3xl z-40 flex flex-col pt-32 px-8 animate-fade-in overflow-y-auto pb-12">
+        <div className="fixed inset-0 bg-bg-primary/95 backdrop-blur-3xl z-40 flex flex-col pt-32 px-8 animate-fade-in overflow-y-auto pb-12">
           <div className="mb-10 animate-slide-up" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
             <SearchBar variant="page" onClose={() => setMobileMenuOpen(false)} />
           </div>
