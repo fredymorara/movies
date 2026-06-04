@@ -38,6 +38,9 @@ export const metadata: Metadata = {
     title: seoTitle,
     description: seoDescription,
   },
+  verification: {
+    google: "W7CtRpyrDI4SkKHUB-oR7zo7KD0Oa4-WPCu-F5hbOl0",
+  },
 };
 
 export default function RootLayout({
