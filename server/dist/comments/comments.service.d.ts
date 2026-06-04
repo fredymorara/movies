@@ -5,38 +5,38 @@ export declare class CommentsService {
     getComments(query: any): Promise<{
         comments: ({
             user: {
-                name: string;
                 id: string;
+                name: string;
                 avatarUrl: string | null;
             };
         } & {
             id: string;
-            createdAt: Date;
-            updatedAt: Date;
+            userId: string;
             tmdbId: number;
             mediaType: string;
             season: number | null;
             episode: number | null;
-            userId: string;
             content: string;
+            createdAt: Date;
+            updatedAt: Date;
         })[];
         nextCursor: string | null;
     }>;
     addComment(userId: string, data: any): Promise<{
         user: {
-            name: string;
             id: string;
+            name: string;
             avatarUrl: string | null;
         };
     } & {
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
+        userId: string;
         tmdbId: number;
         mediaType: string;
         season: number | null;
         episode: number | null;
-        userId: string;
         content: string;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
 }

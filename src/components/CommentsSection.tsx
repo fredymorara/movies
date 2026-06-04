@@ -38,11 +38,12 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
 
   const fetchComments = useCallback(
     async (cursor?: string) => {
       try {
-        let url = `${API_URL}/comments?tmdbId=${tmdbId}&mediaType=${mediaType}`;
+        let url = `${API_URL}/comments?tmdbId=${tmdbId}&mediaType=${mediaType}&sort=${sortOrder}`;
         if (season !== undefined) url += `&season=${season}`;
         if (episode !== undefined) url += `&episode=${episode}`;
         if (cursor) url += `&cursor=${cursor}`;
@@ -63,12 +64,16 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
         setLoading(false);
       }
     },
-    [tmdbId, mediaType, season, episode]
+    [tmdbId, mediaType, season, episode, sortOrder]
   );
 
   useEffect(() => {
+    // When sortOrder changes, reset comments array
+    setComments([]);
+    setNextCursor(null);
+    setLoading(true);
     fetchComments();
-  }, [fetchComments]);
+  }, [fetchComments, sortOrder]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -126,11 +131,22 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
 
   return (
     <div className="w-full mt-8">
-      <div className="flex items-center gap-3 mb-8">
-        <MessageSquare className="text-accent-red" size={28} />
-        <h2 className="text-2xl md:text-3xl font-outfit font-bold text-white">
-          Comments <span className="text-zinc-500 font-normal text-xl ml-2">({comments.length})</span>
-        </h2>
+      <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center gap-3">
+          <MessageSquare className="text-accent-red" size={28} />
+          <h2 className="text-2xl md:text-3xl font-outfit font-bold text-white">
+            Comments <span className="text-zinc-500 font-normal text-xl ml-2">({comments.length})</span>
+          </h2>
+        </div>
+        
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value as 'desc' | 'asc')}
+          className="bg-[#111111] border border-white/10 text-zinc-300 text-sm rounded-lg focus:ring-accent-red focus:border-accent-red block px-3 py-2 cursor-pointer outline-none"
+        >
+          <option value="desc">Newest First</option>
+          <option value="asc">Oldest First</option>
+        </select>
       </div>
 
       {/* Comment Input Box */}
@@ -179,7 +195,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
       </div>
 
       {/* Comments List */}
-      <div className="space-y-6">
+      <div className="space-y-6 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
         {loading ? (
           <div className="flex justify-center py-12">
             <Loader2 className="animate-spin text-accent-red" size={32} />

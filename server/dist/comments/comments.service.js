@@ -18,7 +18,7 @@ let CommentsService = class CommentsService {
         this.prisma = prisma;
     }
     async getComments(query) {
-        const { tmdbId, mediaType, season, episode, cursor, limit = 20 } = query;
+        const { tmdbId, mediaType, season, episode, cursor, limit = 20, sort = 'desc' } = query;
         const whereClause = {
             tmdbId: Number(tmdbId),
             mediaType,
@@ -31,7 +31,7 @@ let CommentsService = class CommentsService {
             where: whereClause,
             take: Number(limit) + 1,
             cursor: cursor ? { id: cursor } : undefined,
-            orderBy: { createdAt: 'desc' },
+            orderBy: { createdAt: sort === 'asc' ? 'asc' : 'desc' },
             include: {
                 user: {
                     select: { id: true, name: true, avatarUrl: true },

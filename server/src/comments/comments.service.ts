@@ -6,7 +6,7 @@ export class CommentsService {
   constructor(private prisma: PrismaService) {}
 
   async getComments(query: any) {
-    const { tmdbId, mediaType, season, episode, cursor, limit = 20 } = query;
+    const { tmdbId, mediaType, season, episode, cursor, limit = 20, sort = 'desc' } = query;
 
     const whereClause: any = {
       tmdbId: Number(tmdbId),
@@ -20,7 +20,7 @@ export class CommentsService {
       where: whereClause,
       take: Number(limit) + 1, // Fetch one extra to check if there are more
       cursor: cursor ? { id: cursor } : undefined,
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: sort === 'asc' ? 'asc' : 'desc' },
       include: {
         user: {
           select: { id: true, name: true, avatarUrl: true },
