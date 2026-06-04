@@ -81,7 +81,7 @@ export default function MoviePage() {
                   <line x1="12" y1="17" x2="12.01" y2="17"></line>
                 </svg>
                 <p className="text-sm">
-                  <strong>Notice:</strong> We couldn't confirm a digital release date for this movie. The stream might be unavailable, but feel free to test it out!
+                  <strong>Notice:</strong> Digital release unconfirmed. Stream may be unavailable or not yet in HD quality.
                 </p>
               </div>
             </div>
