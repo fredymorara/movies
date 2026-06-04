@@ -55,6 +55,7 @@ export const WatchlistGrid = () => {
               title={item.title}
               posterPath={item.posterPath}
               mediaType={item.mediaType}
+              voteAverage={0}
             />
             {/* Quick Remove Button Overlay */}
             <button

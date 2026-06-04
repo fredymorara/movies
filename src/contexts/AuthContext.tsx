@@ -15,7 +15,7 @@ interface AuthContextType {
   loading: boolean;
   login: (token: string, user: User) => void;
   logout: () => void;
-  checkAuth: () => Promise<void>;
+  checkAuth: (token: string) => Promise<void>;
   updateProfile: (data: Partial<User> & { password?: string }) => Promise<{success: boolean, error?: string}>;
 }
 
@@ -25,7 +25,7 @@ const AuthContext = createContext<AuthContextType>({
   loading: true,
   login: () => {},
   logout: () => {},
-  checkAuth: async () => {},
+  checkAuth: async (token: string) => {},
   updateProfile: async () => ({ success: false }),
 });
 
