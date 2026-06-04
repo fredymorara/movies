@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { getTrending } from '@/lib/tmdb';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://flicmovies.me'; // Fallback to a production-like URL
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.flicmovies.me'; // Fallback to a production-like URL
 
   const routes: MetadataRoute.Sitemap = [
     { url: siteUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
