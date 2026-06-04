@@ -61,10 +61,10 @@ function ProfileDashboard() {
               <p className="text-zinc-500 text-sm truncate w-full">{user.email}</p>
             </div>
 
-            <nav className="flex flex-row md:flex-col overflow-x-auto md:overflow-visible gap-2 pb-2 md:pb-0 no-scrollbar">
+            <nav className="flex flex-col gap-2 pb-2 md:pb-0">
               <button 
                 onClick={() => handleTabChange('settings')}
-                className={`flex items-center gap-3 px-5 py-3 rounded-xl font-medium transition-colors whitespace-nowrap
+                className={`flex items-center gap-3 px-5 py-3 rounded-xl font-medium transition-colors w-full
                   ${activeTab === 'settings' 
                     ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(239,68,68,0.2)]' 
                     : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
@@ -73,7 +73,7 @@ function ProfileDashboard() {
               </button>
               <button 
                 onClick={() => handleTabChange('watchlist')}
-                className={`flex items-center gap-3 px-5 py-3 rounded-xl font-medium transition-colors whitespace-nowrap
+                className={`flex items-center gap-3 px-5 py-3 rounded-xl font-medium transition-colors w-full
                   ${activeTab === 'watchlist' 
                     ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(239,68,68,0.2)]' 
                     : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
@@ -81,11 +81,11 @@ function ProfileDashboard() {
                 <Bookmark size={20} /> My Watchlist
               </button>
               
-              <div className="hidden md:block h-px w-full bg-white/10 my-2"></div>
+              <div className="h-px w-full bg-white/10 my-2"></div>
               
               <button 
                 onClick={() => { logout(); router.push('/'); }}
-                className="flex items-center gap-3 px-5 py-3 rounded-xl font-medium text-red-400 hover:bg-red-500/10 transition-colors whitespace-nowrap"
+                className="flex items-center gap-3 px-5 py-3 rounded-xl font-medium text-red-400 hover:bg-red-500/10 transition-colors w-full"
               >
                 <LogOut size={20} /> Sign Out
               </button>
