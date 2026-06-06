@@ -5,9 +5,9 @@ export const SkeletonCard = () => (
 );
 
 export const SkeletonRow = () => (
-  <div className="flex gap-4 overflow-hidden">
+  <div className="flex gap-6 overflow-hidden px-6 md:px-12">
     {[1, 2, 3, 4, 5, 6].map((i) => (
-      <div key={i} className="flex-shrink-0 w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px]">
+      <div key={i} className="flex-shrink-0 w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
         <SkeletonCard />
       </div>
     ))}
@@ -15,7 +15,7 @@ export const SkeletonRow = () => (
 );
 
 export const SkeletonHero = () => (
-  <div className="w-full h-[70vh] min-h-[500px] skeleton-shimmer"></div>
+  <div className="w-full h-[85vh] min-h-[600px] max-h-[1000px] skeleton-shimmer"></div>
 );
 
 export const SkeletonDetail = () => (

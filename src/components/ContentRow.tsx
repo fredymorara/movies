@@ -53,6 +53,9 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
           </button>
         )}
 
+        {/* Left Fade Mask */}
+        <div className={`absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-r from-[#030305] to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showLeftArrow ? 'opacity-100' : 'opacity-0'}`} />
+
         {/* Scroll Container */}
         <div 
           ref={rowRef}
@@ -65,6 +68,9 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
             </div>
           ))}
         </div>
+
+        {/* Right Fade Mask */}
+        <div className={`absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-l from-[#030305] to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showRightArrow ? 'opacity-100' : 'opacity-0'}`} />
 
         {/* Right Arrow */}
         {showRightArrow && (

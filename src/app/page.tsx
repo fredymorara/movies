@@ -50,7 +50,7 @@ export default function Home() {
   };
 
   return (
-    <div className="w-full pb-10">
+    <div className="w-full pb-16">
       {/* Hero Section */}
       {isLoadingHero ? (
         <SkeletonHero />
@@ -72,7 +72,7 @@ export default function Home() {
 
         {/* Content Rows */}
         {isLoadingTrending ? (
-          <div className="py-2 animate-slide-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Trending This Week</h2><SkeletonRow /></div>
+          <div className="py-2 animate-slide-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-6 md:pl-12">Trending This Week</h2><SkeletonRow /></div>
         ) : trendingWeek?.results && (
           <div className="animate-slide-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
             <ContentRow title="Trending This Week">
@@ -82,7 +82,7 @@ export default function Home() {
         )}
 
         {isLoadingPopMovies ? (
-          <div className="py-2 animate-slide-up" style={{ animationDelay: '500ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Popular Movies</h2><SkeletonRow /></div>
+          <div className="py-2 animate-slide-up" style={{ animationDelay: '500ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-6 md:pl-12">Popular Movies</h2><SkeletonRow /></div>
         ) : popularMovies?.results && (
           <div className="animate-slide-up" style={{ animationDelay: '500ms', animationFillMode: 'both' }}>
             <ContentRow title="Popular Movies">
@@ -92,7 +92,7 @@ export default function Home() {
         )}
 
         {isLoadingPopTv ? (
-          <div className="py-2 animate-slide-up" style={{ animationDelay: '600ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Popular TV Shows</h2><SkeletonRow /></div>
+          <div className="py-2 animate-slide-up" style={{ animationDelay: '600ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-6 md:pl-12">Popular TV Shows</h2><SkeletonRow /></div>
         ) : popularTv?.results && (
           <div className="animate-slide-up" style={{ animationDelay: '600ms', animationFillMode: 'both' }}>
             <ContentRow title="Popular TV Shows">
@@ -102,7 +102,7 @@ export default function Home() {
         )}
 
         {isLoadingTopMovies ? (
-          <div className="py-2 animate-slide-up" style={{ animationDelay: '700ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Top Rated Movies</h2><SkeletonRow /></div>
+          <div className="py-2 animate-slide-up" style={{ animationDelay: '700ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-6 md:pl-12">Top Rated Movies</h2><SkeletonRow /></div>
         ) : topRatedMovies?.results && (
           <div className="animate-slide-up" style={{ animationDelay: '700ms', animationFillMode: 'both' }}>
             <ContentRow title="Top Rated Movies">
@@ -112,7 +112,7 @@ export default function Home() {
         )}
 
         {isLoadingTopTv ? (
-          <div className="py-2 animate-slide-up" style={{ animationDelay: '800ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-8">Top Rated TV Shows</h2><SkeletonRow /></div>
+          <div className="py-2 animate-slide-up" style={{ animationDelay: '800ms', animationFillMode: 'both' }}><h2 className="text-2xl font-outfit font-bold mb-4 pl-6 md:pl-12">Top Rated TV Shows</h2><SkeletonRow /></div>
         ) : topRatedTv?.results && (
           <div className="animate-slide-up" style={{ animationDelay: '800ms', animationFillMode: 'both' }}>
             <ContentRow title="Top Rated TV Shows">
