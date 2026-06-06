@@ -29,15 +29,25 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const previousProgress = watchHistory.find(
     (i) => i.id === tmdbId && i.mediaType === mediaType
   );
-  const startTimestamp = previousProgress?.timestamp;
+  
+  // Store the initial timestamp to prevent the embedUrl from changing during playback
+  const initialTimestampRef = React.useRef(previousProgress?.timestamp);
+  
+  // Update the initial timestamp if watchHistory loads asynchronously, but ONLY if we haven't started playing
+  if (!isPlaying && previousProgress?.timestamp !== undefined) {
+    initialTimestampRef.current = previousProgress.timestamp;
+  }
 
-  const embedUrl = activeAdapter.getEmbedUrl({ 
-    mediaType, 
-    tmdbId, 
-    season, 
-    episode,
-    timestamp: startTimestamp 
-  });
+  // Calculate the embed URL using the stable timestamp
+  const embedUrl = React.useMemo(() => {
+    return activeAdapter.getEmbedUrl({ 
+      mediaType, 
+      tmdbId, 
+      season, 
+      episode,
+      timestamp: initialTimestampRef.current 
+    });
+  }, [mediaType, tmdbId, season, episode]);
   
   const isPlaceholder = !embedUrl || activeAdapter.name === 'placeholder';
 
