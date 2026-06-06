@@ -15,12 +15,12 @@ export const ContinueWatchingRow: React.FC = () => {
   }
 
   return (
-    <div className="py-8 group relative">
-      <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-8 pl-6 md:pl-12 tracking-tight">
+    <div className="py-2 group relative">
+      <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">
         Continue Watching
       </h2>
       
-      <div className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-8 pt-4 scroll-smooth snap-x snap-mandatory no-scrollbar">
+      <div className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar">
         {watchHistory.map((item) => {
           const href = `/${item.mediaType}/${item.id}`;
           const imageUrl = item.backdropPath 

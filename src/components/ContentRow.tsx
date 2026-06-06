@@ -36,8 +36,8 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
   };
 
   return (
-    <div className="py-8 group relative">
-      <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-8 pl-6 md:pl-12 tracking-tight">
+    <div className="py-2 group relative">
+      <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">
         {title}
       </h2>
       
@@ -57,7 +57,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         <div 
           ref={rowRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-8 pt-4 scroll-smooth snap-x snap-mandatory no-scrollbar"
+          className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar"
         >
           {React.Children.map(children, (child) => (
             <div className="flex-shrink-0 snap-start w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
