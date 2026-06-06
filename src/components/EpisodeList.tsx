@@ -50,7 +50,7 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
           return (
             <div 
               key={episode.id}
-              className={`flex flex-col md:flex-row gap-4 p-2 md:p-3 rounded-2xl border transition-all duration-700 ease-[var(--ease-spring)]
+              className={`flex flex-row gap-3 md:gap-4 p-2 rounded-xl md:rounded-2xl border transition-all duration-700 ease-[var(--ease-spring)]
                 ${isActive 
                   ? 'bg-accent-red/5 border-accent-red/30 shadow-[0_0_20px_rgba(239,68,68,0.1)]' 
                   : 'bg-white/5 border-white/10 hover:border-white/20 hover:bg-white/10 hover:-translate-y-1'
@@ -58,7 +58,7 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
             >
               {/* Still Image */}
               <div 
-                className="relative flex-shrink-0 w-full md:w-[140px] lg:w-[160px] aspect-video rounded-xl overflow-hidden bg-[#0a0a0a] group cursor-pointer shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
+                className="relative flex-shrink-0 w-[110px] sm:w-[130px] md:w-[160px] aspect-video rounded-lg md:rounded-xl overflow-hidden bg-[#0a0a0a] group cursor-pointer shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
                 onClick={() => onPlayEpisode && onPlayEpisode(episode.episode_number)}
               >
                 {episode.still_path ? (
@@ -87,25 +87,25 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
               </div>
 
               {/* Info */}
-              <div className="flex flex-col flex-1 min-w-0 py-1 pr-2">
-                <div className="flex flex-col mb-1">
-                  <h3 className={`text-sm md:text-base font-bold flex items-center gap-2 tracking-tight line-clamp-2
+              <div className="flex flex-col flex-1 min-w-0 py-0.5 md:py-1 pr-1 md:pr-2">
+                <div className="flex flex-col mb-0.5 md:mb-1">
+                  <h3 className={`text-sm md:text-base font-bold flex items-center gap-2 tracking-tight line-clamp-2 leading-tight md:leading-normal
                     ${isActive ? 'text-accent-red' : 'text-white'}`}
                   >
-                    <span className="text-zinc-500 font-medium bg-black/40 px-1.5 py-0.5 rounded text-xs">{episode.episode_number}</span>
+                    <span className="text-zinc-500 font-medium bg-black/40 px-1 md:px-1.5 py-0.5 rounded text-[10px] md:text-xs">{episode.episode_number}</span>
                     {episode.name}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-x-2 text-xs text-zinc-400 mt-1 font-medium">
+                  <div className="flex flex-wrap items-center gap-x-2 text-[10px] md:text-xs text-zinc-400 mt-1 font-medium">
                     <span>{episode.air_date}</span>
                     {episode.runtime && <span className="flex items-center gap-1"><span className="w-1 h-1 rounded-full bg-zinc-700" />{formatRuntime(episode.runtime)}</span>}
                   </div>
                 </div>
 
                 <div 
-                  className="mt-1 text-zinc-400 text-xs cursor-pointer hover:text-white transition-colors flex flex-col items-start font-medium"
+                  className="mt-0.5 md:mt-1 text-zinc-400 text-[10px] md:text-xs cursor-pointer hover:text-white transition-colors flex flex-col items-start font-medium"
                   onClick={() => setExpandedId(isExpanded ? null : episode.id)}
                 >
-                  <p className={`leading-relaxed ${isExpanded ? '' : 'line-clamp-2'}`}>
+                  <p className={`leading-relaxed ${isExpanded ? '' : 'line-clamp-1 md:line-clamp-2'}`}>
                     {episode.overview || "No overview available."}
                   </p>
                   {episode.overview && episode.overview.length > 80 && (
