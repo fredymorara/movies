@@ -2,18 +2,24 @@
 
 import React from 'react';
 import { useWatchlist } from '@/hooks/useWatchlist';
+import Link from 'next/link';
 import { MediaCard } from './MediaCard';
 import { Loader2, Bookmark, X } from 'lucide-react';
-import Link from 'next/link';
+import { SkeletonGrid } from './SkeletonLoader';
 
 export const WatchlistGrid = () => {
   const { watchlist, loading, toggleWatchlist } = useWatchlist();
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-accent-red">
-        <Loader2 className="w-10 h-10 animate-spin mb-4" />
-        <p className="text-white font-medium">Loading your watchlist...</p>
+      <div className="animate-fade-in">
+        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
+          <div>
+            <h2 className="text-2xl font-outfit font-bold text-white mb-1">My Watchlist</h2>
+            <div className="h-4 w-48 bg-white/10 rounded animate-pulse"></div>
+          </div>
+        </div>
+        <SkeletonGrid />
       </div>
     );
   }

@@ -7,8 +7,21 @@ import { X, Play } from 'lucide-react';
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
 import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 
+import { SkeletonRow } from './SkeletonLoader';
+
 export const ContinueWatchingRow: React.FC = () => {
-  const { watchHistory, removeFromHistory } = useContinueWatching();
+  const { watchHistory, loading, removeFromHistory } = useContinueWatching();
+
+  if (loading) {
+    return (
+      <div className="py-2">
+        <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">
+          Continue Watching
+        </h2>
+        <SkeletonRow />
+      </div>
+    );
+  }
 
   if (!watchHistory || watchHistory.length === 0) {
     return null;

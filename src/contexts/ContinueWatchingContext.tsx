@@ -20,6 +20,7 @@ import { config } from '@/lib/config';
 
 interface ContinueWatchingContextValue {
   watchHistory: WatchProgress[];
+  loading: boolean;
   addToHistory: (item: Omit<WatchProgress, 'lastWatched'> & { lastWatched?: string }) => void;
   updateProgress: (id: number, mediaType: string, progress: number, timestamp?: number, duration?: number) => void;
   removeFromHistory: (id: number, mediaType: string) => void;
@@ -32,18 +33,21 @@ const API_URL = config.apiUrl;
 
 export function ContinueWatchingProvider({ children }: { children: React.ReactNode }) {
   const [watchHistory, setWatchHistory] = useState<WatchProgress[]>([]);
+  const [loading, setLoading] = useState(true);
   const { token, user } = useAuth();
 
   const fetchBackendHistory = useCallback(async () => {
     if (!token) return;
+    setLoading(true);
     try {
       const res = await fetch(`${API_URL}/progress`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
         const data = await res.json();
+        const historyData = data.items || data;
         // Map backend schema to frontend WatchProgress
-        const mappedHistory = data.map((item: any) => ({
+        const mappedHistory = historyData.map((item: any) => ({
           id: item.tmdbId,
           title: item.title,
           posterPath: item.posterPath,
@@ -60,6 +64,8 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
       }
     } catch (e) {
       console.error('Failed to fetch backend watch history', e);
+    } finally {
+      setLoading(false);
     }
   }, [token]);
 
@@ -68,6 +74,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
       fetchBackendHistory();
     } else {
       setWatchHistory(getLocalWatchHistory());
+      setLoading(false);
     }
   }, [token, fetchBackendHistory]);
 
@@ -166,6 +173,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
     <ContinueWatchingContext.Provider
       value={{
         watchHistory,
+        loading,
         addToHistory,
         updateProgress,
         removeFromHistory,

@@ -14,6 +14,16 @@ export const SkeletonRow = () => (
   </div>
 );
 
+export const SkeletonGrid = () => (
+  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
+      <div key={i} className="relative group">
+        <SkeletonCard />
+      </div>
+    ))}
+  </div>
+);
+
 export const SkeletonHero = () => (
   <div className="w-full h-[85vh] min-h-[600px] max-h-[1000px] skeleton-shimmer"></div>
 );

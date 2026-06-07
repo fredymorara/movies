@@ -52,12 +52,22 @@ export class ProgressService {
     });
   }
 
-  async getContinueWatching(userId: string) {
-    return this.prisma.watchProgress.findMany({
+  async getContinueWatching(userId: string, cursor?: string, limitStr?: string) {
+    const limit = limitStr ? parseInt(limitStr, 10) : 20;
+    const items = await this.prisma.watchProgress.findMany({
       where: { userId },
       orderBy: { lastWatched: 'desc' },
-      take: 20, // Limit the feed to recent items
+      take: limit + 1,
+      cursor: cursor ? { id: cursor } : undefined,
     });
+
+    let nextCursor = null;
+    if (items.length > limit) {
+      const nextItem = items.pop();
+      nextCursor = nextItem?.id || null;
+    }
+
+    return { items, nextCursor };
   }
 
   async getProgress(userId: string, tmdbId: number) {

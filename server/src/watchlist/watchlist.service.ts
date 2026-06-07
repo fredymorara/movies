@@ -6,11 +6,22 @@ import { AddToWatchlistDto } from './dto/add-watchlist.dto';
 export class WatchlistService {
   constructor(private prisma: PrismaService) {}
 
-  async getWatchlist(userId: string) {
-    return this.prisma.watchlistItem.findMany({
+  async getWatchlist(userId: string, cursor?: string, limitStr?: string) {
+    const limit = limitStr ? parseInt(limitStr, 10) : 20;
+    const items = await this.prisma.watchlistItem.findMany({
       where: { userId },
       orderBy: { createdAt: 'desc' },
+      take: limit + 1,
+      cursor: cursor ? { id: cursor } : undefined,
     });
+
+    let nextCursor = null;
+    if (items.length > limit) {
+      const nextItem = items.pop();
+      nextCursor = nextItem?.id || null;
+    }
+
+    return { items, nextCursor };
   }
 
   async addToWatchlist(userId: string, data: AddToWatchlistDto) {

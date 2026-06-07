@@ -31,7 +31,7 @@ export function useWatchlist() {
       });
       if (res.ok) {
         const data = await res.json();
-        setWatchlist(data);
+        setWatchlist(data.items || data); // Fallback to `data` array if backend isn't updated yet
       }
     } catch (error) {
       console.error('Failed to fetch watchlist:', error);
