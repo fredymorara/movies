@@ -7,6 +7,9 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
+  // Required for Rate Limiting & secure cookies behind a reverse proxy (e.g. Render, Heroku)
+  app.getHttpAdapter().getInstance().set('trust proxy', 1);
+  
   app.setGlobalPrefix('api');
   app.use(helmet());
   app.use(cookieParser());
