@@ -9,6 +9,7 @@ import { SearchBar } from './SearchBar';
 import { Logo } from './Logo';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from './AuthModal';
+import { motion } from 'framer-motion';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -93,7 +94,9 @@ export const Navbar = () => {
               {/* User Menu Desktop */}
               <div className="hidden md:block relative">
                 {user ? (
-                  <button 
+                  <motion.button 
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
                     className="w-10 h-10 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center overflow-hidden hover:border-white/30 transition-colors shadow-inner"
                   >
@@ -102,14 +105,16 @@ export const Navbar = () => {
                     ) : (
                       <span className="font-bold text-white text-sm">{user.name.charAt(0).toUpperCase()}</span>
                     )}
-                  </button>
+                  </motion.button>
                 ) : (
-                  <button 
+                  <motion.button 
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => setIsAuthModalOpen(true)}
                     className="px-5 py-2 bg-accent-red hover:bg-accent-red/80 text-white text-sm font-bold rounded-full transition-colors shadow-[0_0_15px_rgba(239,68,68,0.3)] whitespace-nowrap"
                   >
                     Sign In
-                  </button>
+                  </motion.button>
                 )}
                 
                 {/* Dropdown Menu */}

@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Play, Plus, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
 import { useWatchlist } from '@/hooks/useWatchlist';
@@ -144,31 +145,35 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
 
             {/* Island Actions */}
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-12">
-              <button 
+              <motion.button 
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={onPlay}
-                className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-500 ease-[var(--ease-spring)] active:scale-[0.98] shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100"
+                className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-shadow duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100"
               >
-                <span className="text-sm uppercase tracking-wide">Play Now</span>
-                <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-500 ease-[var(--ease-spring)] group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
+                <span className="text-sm uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Play Now</span>
+                <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-300 group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
                   <Play fill="currentColor" size={18} className="ml-0.5" />
                 </div>
-              </button>
+              </motion.button>
               
-              <button 
+              <motion.button 
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={handleListToggle}
-                className={`group flex items-center gap-4 pl-6 pr-2 py-2 rounded-full font-bold transition-all duration-500 ease-[var(--ease-spring)] border active:scale-[0.98]
+                className={`group flex items-center gap-4 pl-6 pr-2 py-2 rounded-full font-bold transition-all duration-300 border
                   ${isSaved 
-                    ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20' 
-                    : 'glass-panel text-white hover:bg-white/10'
+                    ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' 
+                    : 'glass-panel text-white hover:bg-white/10 hover:border-white/20'
                   }`}
                 title={isSaved ? "Remove from List" : "Add to List"}
               >
-                <span className="text-sm uppercase tracking-wide">{isSaved ? 'Saved' : 'My List'}</span>
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-500 ease-[var(--ease-spring)] group-hover:scale-105
-                  ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/30' : 'bg-white/5 group-hover:bg-white/10'}`}>
+                <span className="text-sm uppercase tracking-wide group-hover:text-white transition-colors duration-300">{isSaved ? 'Saved' : 'My List'}</span>
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300
+                  ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/40' : 'bg-white/5 group-hover:bg-white/20'}`}>
                   {isSaved ? <Check size={18} /> : <Plus size={18} />}
                 </div>
-              </button>
+              </motion.button>
             </div>
 
             {/* Overview */}
