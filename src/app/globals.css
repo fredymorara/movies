@@ -79,7 +79,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Fade in animation */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 .animate-fade-in {
   animation: fadeIn 0.8s cubic-bezier(0.32, 0.72, 0, 1) forwards;
@@ -88,7 +88,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Slide up animation */
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 .animate-slide-up {
   animation: slideUp 0.8s cubic-bezier(0.32, 0.72, 0, 1) forwards;

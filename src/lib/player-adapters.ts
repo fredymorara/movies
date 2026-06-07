@@ -18,7 +18,7 @@ export const videasyAdapter: PlayerAdapter = {
     // We append the color EF4444 (Matte Red theme), nextEpisode, episodeSelector, overlay
     let baseParams = '?color=EF4444&overlay=true';
     if (timestamp) {
-      baseParams += `&time=${Math.floor(timestamp)}`;
+      baseParams += `&progress=${Math.floor(timestamp)}`;
     }
     
     if (mediaType === 'tv' && season && episode) {

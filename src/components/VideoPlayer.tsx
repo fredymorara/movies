@@ -55,6 +55,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     if (!isPlaying || isPlaceholder) return;
 
     const handleMessage = (event: MessageEvent) => {
+      // Security Check: Only accept messages from the trusted player origin
+      if (event.origin !== 'https://player.videasy.net' && activeAdapter.name === 'videasy') {
+        return;
+      }
+      
       try {
         const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
         
@@ -147,11 +152,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           <iframe
             src={embedUrl}
             title={title || "Video Player"}
-            width="100%"
-            height="100%"
-            className="absolute inset-0 w-full h-full border-0"
+            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+            frameBorder="0"
             allowFullScreen
-            allow="autoplay; fullscreen; encrypted-media"
+            allow="encrypted-media"
           ></iframe>
         </div>
       </div>
