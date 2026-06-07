@@ -41,7 +41,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       const data = await res.json();
 
       if (res.ok) {
-        login(data.access_token, data.user);
+        login(data.user);
         onClose();
       } else {
         setError(data.message || 'Authentication failed');

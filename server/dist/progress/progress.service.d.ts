@@ -17,21 +17,24 @@ export declare class ProgressService {
         episodeTitle: string | null;
         lastWatched: Date;
     }>;
-    getContinueWatching(userId: string): Promise<{
-        id: string;
-        progress: number;
-        tmdbId: number;
-        mediaType: string;
-        season: number | null;
-        episode: number | null;
-        userId: string;
-        title: string;
-        posterPath: string | null;
-        timestamp: number;
-        duration: number;
-        episodeTitle: string | null;
-        lastWatched: Date;
-    }[]>;
+    getContinueWatching(userId: string, cursor?: string, limitStr?: string): Promise<{
+        items: {
+            id: string;
+            progress: number;
+            tmdbId: number;
+            mediaType: string;
+            season: number | null;
+            episode: number | null;
+            userId: string;
+            title: string;
+            posterPath: string | null;
+            timestamp: number;
+            duration: number;
+            episodeTitle: string | null;
+            lastWatched: Date;
+        }[];
+        nextCursor: string | null;
+    }>;
     getProgress(userId: string, tmdbId: number): Promise<{
         id: string;
         progress: number;

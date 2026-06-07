@@ -22,8 +22,8 @@ let WatchlistController = class WatchlistController {
     constructor(watchlistService) {
         this.watchlistService = watchlistService;
     }
-    async getWatchlist(req) {
-        return this.watchlistService.getWatchlist(req.user.userId);
+    async getWatchlist(req, cursor, limit) {
+        return this.watchlistService.getWatchlist(req.user.userId, cursor, limit);
     }
     async addToWatchlist(req, body) {
         return this.watchlistService.addToWatchlist(req.user.userId, body);
@@ -36,8 +36,10 @@ exports.WatchlistController = WatchlistController;
 __decorate([
     (0, common_1.Get)(),
     __param(0, (0, common_1.Request)()),
+    __param(1, (0, common_1.Query)('cursor')),
+    __param(2, (0, common_1.Query)('limit')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [Object, String, String]),
     __metadata("design:returntype", Promise)
 ], WatchlistController.prototype, "getWatchlist", null);
 __decorate([

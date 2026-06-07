@@ -34,14 +34,14 @@ const API_URL = config.apiUrl;
 export function ContinueWatchingProvider({ children }: { children: React.ReactNode }) {
   const [watchHistory, setWatchHistory] = useState<WatchProgress[]>([]);
   const [loading, setLoading] = useState(true);
-  const { token, user } = useAuth();
+  const { user } = useAuth();
 
   const fetchBackendHistory = useCallback(async () => {
-    if (!token) return;
+    if (!user) return;
     setLoading(true);
     try {
       const res = await fetch(`${API_URL}/progress`, {
-        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'include',
       });
       if (res.ok) {
         const data = await res.json();
@@ -67,26 +67,26 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [user]);
 
   useEffect(() => {
-    if (token) {
+    if (user) {
       fetchBackendHistory();
     } else {
       setWatchHistory(getLocalWatchHistory());
       setLoading(false);
     }
-  }, [token, fetchBackendHistory]);
+  }, [user, fetchBackendHistory]);
 
   const syncToBackend = async (item: WatchProgress) => {
-    if (!token) return;
+    if (!user) return;
     try {
       await fetch(`${API_URL}/progress`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
         },
+        credentials: 'include',
         body: JSON.stringify({
           tmdbId: item.id,
           mediaType: item.mediaType,
@@ -112,19 +112,19 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
         ...item,
         lastWatched: item.lastWatched || new Date().toISOString(),
       };
-      if (token) {
+      if (user) {
         syncToBackend(fullItem).then(fetchBackendHistory);
       } else {
         addToLocalWatchHistory(fullItem);
         setWatchHistory(getLocalWatchHistory());
       }
     },
-    [token, fetchBackendHistory]
+    [user, fetchBackendHistory]
   );
 
   const updateProgress = useCallback(
     (id: number, mediaType: string, progress: number, timestamp?: number, duration?: number) => {
-      if (token) {
+      if (user) {
         // Backend update via saveProgress (requires building the full item or doing a targeted update)
         // Since we upsert, we need the existing item context
         const existing = watchHistory.find((i) => i.id === id && i.mediaType === mediaType);
@@ -137,18 +137,16 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
         setWatchHistory(getLocalWatchHistory());
       }
     },
-    [token, watchHistory, fetchBackendHistory]
+    [user, watchHistory, fetchBackendHistory]
   );
 
   const removeFromHistory = useCallback(
     async (id: number, mediaType: string) => {
-      if (token) {
+      if (user) {
         try {
           await fetch(`${API_URL}/progress/${id}`, {
             method: 'DELETE',
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
+            credentials: 'include',
           });
           fetchBackendHistory();
         } catch (e) {
@@ -159,7 +157,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
         setWatchHistory(getLocalWatchHistory());
       }
     },
-    [token, fetchBackendHistory]
+    [user, fetchBackendHistory]
   );
 
   const isInHistory = useCallback(

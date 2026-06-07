@@ -17,11 +17,20 @@ let WatchlistService = class WatchlistService {
     constructor(prisma) {
         this.prisma = prisma;
     }
-    async getWatchlist(userId) {
-        return this.prisma.watchlistItem.findMany({
+    async getWatchlist(userId, cursor, limitStr) {
+        const limit = limitStr ? parseInt(limitStr, 10) : 20;
+        const items = await this.prisma.watchlistItem.findMany({
             where: { userId },
             orderBy: { createdAt: 'desc' },
+            take: limit + 1,
+            cursor: cursor ? { id: cursor } : undefined,
         });
+        let nextCursor = null;
+        if (items.length > limit) {
+            const nextItem = items.pop();
+            nextCursor = nextItem?.id || null;
+        }
+        return { items, nextCursor };
     }
     async addToWatchlist(userId, data) {
         const { tmdbId, mediaType, title, posterPath } = data;

@@ -32,7 +32,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
   season,
   episode,
 }) => {
-  const { user, token } = useAuth();
+  const { user } = useAuth();
   const [comments, setComments] = useState<Comment[]>([]);
   const [newComment, setNewComment] = useState('');
   const [loading, setLoading] = useState(true);
@@ -78,7 +78,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!token) {
+    if (!user) {
       setIsAuthModalOpen(true);
       return;
     }
@@ -90,8 +90,8 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
         },
+        credentials: 'include',
         body: JSON.stringify({
           tmdbId,
           mediaType,

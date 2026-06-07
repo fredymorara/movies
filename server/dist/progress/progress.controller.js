@@ -24,8 +24,8 @@ let ProgressController = class ProgressController {
     async saveProgress(req, body) {
         return this.progressService.saveProgress(req.user.userId, body);
     }
-    async getContinueWatching(req) {
-        return this.progressService.getContinueWatching(req.user.userId);
+    async getContinueWatching(req, cursor, limit) {
+        return this.progressService.getContinueWatching(req.user.userId, cursor, limit);
     }
     async getProgress(req, tmdbId) {
         return this.progressService.getProgress(req.user.userId, Number(tmdbId));
@@ -46,8 +46,10 @@ __decorate([
 __decorate([
     (0, common_1.Get)(),
     __param(0, (0, common_1.Request)()),
+    __param(1, (0, common_1.Query)('cursor')),
+    __param(2, (0, common_1.Query)('limit')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [Object, String, String]),
     __metadata("design:returntype", Promise)
 ], ProgressController.prototype, "getContinueWatching", null);
 __decorate([

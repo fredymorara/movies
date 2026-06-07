@@ -50,12 +50,20 @@ let ProgressService = class ProgressService {
             },
         });
     }
-    async getContinueWatching(userId) {
-        return this.prisma.watchProgress.findMany({
+    async getContinueWatching(userId, cursor, limitStr) {
+        const limit = limitStr ? parseInt(limitStr, 10) : 20;
+        const items = await this.prisma.watchProgress.findMany({
             where: { userId },
             orderBy: { lastWatched: 'desc' },
-            take: 20,
+            take: limit + 1,
+            cursor: cursor ? { id: cursor } : undefined,
         });
+        let nextCursor = null;
+        if (items.length > limit) {
+            const nextItem = items.pop();
+            nextCursor = nextItem?.id || null;
+        }
+        return { items, nextCursor };
     }
     async getProgress(userId, tmdbId) {
         return this.prisma.watchProgress.findUnique({

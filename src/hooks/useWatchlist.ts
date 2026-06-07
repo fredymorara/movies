@@ -14,12 +14,12 @@ export interface WatchlistItem {
 const API_URL = config.apiUrl;
 
 export function useWatchlist() {
-  const { token, user } = useAuth();
+  const { user } = useAuth();
   const [watchlist, setWatchlist] = useState<WatchlistItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchWatchlist = useCallback(async () => {
-    if (!token) {
+    if (!user) {
       setWatchlist([]);
       setLoading(false);
       return;
@@ -27,7 +27,7 @@ export function useWatchlist() {
 
     try {
       const res = await fetch(`${API_URL}/watchlist`, {
-        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'include',
       });
       if (res.ok) {
         const data = await res.json();
@@ -38,7 +38,7 @@ export function useWatchlist() {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [user]);
 
   useEffect(() => {
     fetchWatchlist();
@@ -49,7 +49,7 @@ export function useWatchlist() {
   }, [watchlist]);
 
   const toggleWatchlist = async (media: { tmdbId: number, mediaType: 'movie' | 'tv', title: string, posterPath: string | null }) => {
-    if (!token) return { success: false, error: 'unauthorized' };
+    if (!user) return { success: false, error: 'unauthorized' };
 
     const isSaved = isInWatchlist(media.tmdbId, media.mediaType);
 
@@ -68,15 +68,15 @@ export function useWatchlist() {
       if (isSaved) {
         await fetch(`${API_URL}/watchlist/${media.mediaType}/${media.tmdbId}`, {
           method: 'DELETE',
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
         });
       } else {
         await fetch(`${API_URL}/watchlist`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
           },
+          credentials: 'include',
           body: JSON.stringify(media)
         });
       }
