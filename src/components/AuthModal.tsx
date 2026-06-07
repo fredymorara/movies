@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { X, Loader2 } from 'lucide-react';
+import { config } from '@/lib/config';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -18,7 +19,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+  const API_URL = config.apiUrl;
 
   if (!isOpen) return null;
 
@@ -86,7 +87,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#1a1a1a] border border-white/5 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all"
+                className="w-full bg-[#1a1a1a] border border-white/5 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all"
                 placeholder="John Doe"
               />
             </div>
@@ -99,7 +100,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-[#1a1a1a] border border-white/5 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all"
+              className="w-full bg-[#1a1a1a] border border-white/5 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all"
               placeholder="you@example.com"
             />
           </div>
@@ -111,7 +112,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#1a1a1a] border border-white/5 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all"
+              className="w-full bg-[#1a1a1a] border border-white/5 rounded-2xl px-5 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all"
               placeholder="••••••••"
             />
           </div>

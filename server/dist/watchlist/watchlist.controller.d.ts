@@ -1,4 +1,5 @@
 import { WatchlistService } from './watchlist.service';
+import { AddToWatchlistDto } from './dto/add-watchlist.dto';
 export declare class WatchlistController {
     private readonly watchlistService;
     constructor(watchlistService: WatchlistService);
@@ -11,7 +12,7 @@ export declare class WatchlistController {
         title: string;
         posterPath: string | null;
     }[]>;
-    addToWatchlist(req: any, body: any): Promise<{
+    addToWatchlist(req: any, body: AddToWatchlistDto): Promise<{
         id: string;
         createdAt: Date;
         tmdbId: number;

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from './AuthModal';
 import { MessageSquare, Send, Loader2 } from 'lucide-react';
+import { config } from '@/lib/config';
 
 interface Comment {
   id: string;
@@ -23,7 +24,7 @@ interface CommentsSectionProps {
   episode?: number;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+const API_URL = config.apiUrl;
 
 export const CommentsSection: React.FC<CommentsSectionProps> = ({
   tmdbId,
@@ -142,7 +143,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
         <select
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value as 'desc' | 'asc')}
-          className="bg-[#111111] border border-white/10 text-zinc-300 text-sm rounded-lg focus:ring-accent-red focus:border-accent-red block px-3 py-2 cursor-pointer outline-none"
+          className="bg-[#111111] border border-white/10 text-zinc-300 text-sm rounded-lg focus-visible:ring-accent-red focus:border-accent-red block px-3 py-2 cursor-pointer outline-none"
         >
           <option value="desc">Newest First</option>
           <option value="asc">Oldest First</option>
@@ -168,7 +169,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder="Add a comment..."
-                className="w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-white placeholder-zinc-500 focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all min-h-[100px] resize-y"
+                className="w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-white placeholder-zinc-500 focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all min-h-[100px] resize-y"
               />
               <div className="absolute bottom-3 right-3">
                 <button

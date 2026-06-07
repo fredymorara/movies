@@ -1,8 +1,11 @@
 import { AuthService } from './auth.service';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);
-    register(body: any): Promise<{
+    register(body: RegisterDto): Promise<{
         access_token: string;
         user: {
             id: any;
@@ -11,7 +14,7 @@ export declare class AuthController {
             avatarUrl: any;
         };
     }>;
-    login(body: any): Promise<{
+    login(body: LoginDto): Promise<{
         access_token: string;
         user: {
             id: any;
@@ -21,7 +24,7 @@ export declare class AuthController {
         };
     }>;
     getProfile(req: any): any;
-    updateProfile(req: any, body: any): Promise<{
+    updateProfile(req: any, body: UpdateProfileDto): Promise<{
         access_token: string;
         user: {
             id: any;

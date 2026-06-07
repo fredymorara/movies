@@ -67,6 +67,16 @@ let ProgressService = class ProgressService {
             },
         });
     }
+    async removeProgress(userId, tmdbId) {
+        return this.prisma.watchProgress.delete({
+            where: {
+                userId_tmdbId: {
+                    userId,
+                    tmdbId: Number(tmdbId),
+                },
+            },
+        });
+    }
 };
 exports.ProgressService = ProgressService;
 exports.ProgressService = ProgressService = __decorate([

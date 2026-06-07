@@ -4,8 +4,10 @@ import React, { useRef } from 'react';
 import { useParams } from 'next/navigation';
 import { useMovieDetails } from '@/hooks/useTMDB';
 import { DetailHero } from '@/components/DetailHero';
-import { VideoPlayer } from '@/components/VideoPlayer';
-import { CommentsSection } from '@/components/CommentsSection';
+import dynamic from 'next/dynamic';
+
+const VideoPlayer = dynamic(() => import('@/components/VideoPlayer').then(mod => mod.VideoPlayer), { ssr: false });
+const CommentsSection = dynamic(() => import('@/components/CommentsSection').then(mod => mod.CommentsSection));
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';

@@ -54,12 +54,12 @@ export const MediaCard: React.FC<MediaCardProps> = ({
         
         {posterPath ? (
           <Image
-            src={getImageUrl(posterPath, 'w342')}
+            src={getImageUrl(posterPath, 'w500')}
             alt={title}
             fill
-            sizes="(max-width: 640px) 140px, (max-width: 768px) 160px, (max-width: 1024px) 180px, 200px"
-            className="object-cover transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover:scale-110"
-            loading="lazy"
+            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
+            className="object-cover transition-transform duration-700 ease-[var(--ease-spring)] group-hover:scale-110"
+            unoptimized={posterPath === null}
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-bg-tertiary">

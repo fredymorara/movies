@@ -1,4 +1,5 @@
 import { PrismaService } from '../prisma/prisma.service';
+import { AddToWatchlistDto } from './dto/add-watchlist.dto';
 export declare class WatchlistService {
     private prisma;
     constructor(prisma: PrismaService);
@@ -11,7 +12,7 @@ export declare class WatchlistService {
         title: string;
         posterPath: string | null;
     }[]>;
-    addToWatchlist(userId: string, data: any): Promise<{
+    addToWatchlist(userId: string, data: AddToWatchlistDto): Promise<{
         id: string;
         createdAt: Date;
         tmdbId: number;

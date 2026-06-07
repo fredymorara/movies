@@ -1,4 +1,4 @@
-const BASE_URL = 'https://api.themoviedb.org/3';
+import { tmdbFetch } from './tmdb';
 
 export interface ReleaseDate {
   certification: string;
@@ -22,36 +22,19 @@ export interface ReleaseDatesResponse {
 /**
  * Checks if a movie has been released digitally (type 4) or physically (type 5)
  * in the US (or globally if no US specific dates).
- * 
- * Release Type integers:
- * 1. Premiere
- * 2. Theatrical (limited)
- * 3. Theatrical
- * 4. Digital (PVOD, streaming)
- * 5. Physical (Blu-ray, DVD)
- * 6. TV
  */
 export async function checkMovieIsAvailableToStream(movieId: number): Promise<boolean> {
   try {
-    // If running in browser, proxy through our API. If server, hit TMDB directly.
     const isClient = typeof window !== 'undefined';
-    let url = '';
-    let headers: Record<string, string> = {};
+    let data: ReleaseDatesResponse;
 
     if (isClient) {
-      url = `/api/tmdb/movie/${movieId}/release_dates`;
+      const res = await fetch(`/api/tmdb/movie/${movieId}/release_dates`);
+      if (!res.ok) return true;
+      data = await res.json();
     } else {
-      url = `${BASE_URL}/movie/${movieId}/release_dates?language=en-US`;
-      headers = {
-        Authorization: `Bearer ${process.env.TMDB_API_KEY}`,
-        'Content-Type': 'application/json',
-      };
+      data = await tmdbFetch<ReleaseDatesResponse>(`/movie/${movieId}/release_dates`);
     }
-
-    const res = await fetch(url, { headers, next: { revalidate: 3600 } });
-    if (!res.ok) return true; // If API fails, default to showing the movie to prevent breaking
-
-    const data: ReleaseDatesResponse = await res.json();
     if (!data || !data.results) return true;
 
     // First try to find US release dates

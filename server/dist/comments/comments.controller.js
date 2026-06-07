@@ -16,6 +16,8 @@ exports.CommentsController = void 0;
 const common_1 = require("@nestjs/common");
 const comments_service_1 = require("./comments.service");
 const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
+const create_comment_dto_1 = require("./dto/create-comment.dto");
+const get_comments_dto_1 = require("./dto/get-comments.dto");
 let CommentsController = class CommentsController {
     commentsService;
     constructor(commentsService) {
@@ -33,7 +35,7 @@ __decorate([
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [get_comments_dto_1.GetCommentsDto]),
     __metadata("design:returntype", Promise)
 ], CommentsController.prototype, "getComments", null);
 __decorate([
@@ -42,7 +44,7 @@ __decorate([
     __param(0, (0, common_1.Request)()),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, create_comment_dto_1.CreateCommentDto]),
     __metadata("design:returntype", Promise)
 ], CommentsController.prototype, "addComment", null);
 exports.CommentsController = CommentsController = __decorate([

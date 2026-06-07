@@ -6,9 +6,10 @@ import { ContinueWatchingProvider } from "@/contexts/ContinueWatchingContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 
 const appName = process.env.NEXT_PUBLIC_APP_NAME || "Flic Movies";
 
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     description: seoDescription,
   },
   verification: {
-    google: "W7CtRpyrDI4SkKHUB-oR7zo7KD0Oa4-WPCu-F5hbOl0",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "W7CtRpyrDI4SkKHUB-oR7zo7KD0Oa4-WPCu-F5hbOl0",
   },
 };
 
@@ -56,7 +57,9 @@ export default function RootLayout({
             <ContinueWatchingProvider>
               <Navbar />
               <main className="flex-1 w-full pb-32">
-                {children}
+                <ErrorBoundary>
+                  {children}
+                </ErrorBoundary>
               </main>
               <Footer />
             </ContinueWatchingProvider>

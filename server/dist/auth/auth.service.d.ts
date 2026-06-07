@@ -1,10 +1,13 @@
 import { PrismaService } from '../prisma/prisma.service';
 import { JwtService } from '@nestjs/jwt';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 export declare class AuthService {
     private prisma;
     private jwtService;
     constructor(prisma: PrismaService, jwtService: JwtService);
-    register(data: any): Promise<{
+    register(data: RegisterDto): Promise<{
         access_token: string;
         user: {
             id: any;
@@ -13,7 +16,7 @@ export declare class AuthService {
             avatarUrl: any;
         };
     }>;
-    login(data: any): Promise<{
+    login(data: LoginDto): Promise<{
         access_token: string;
         user: {
             id: any;
@@ -22,7 +25,7 @@ export declare class AuthService {
             avatarUrl: any;
         };
     }>;
-    updateProfile(userId: string, data: any): Promise<{
+    updateProfile(userId: string, data: UpdateProfileDto): Promise<{
         access_token: string;
         user: {
             id: any;

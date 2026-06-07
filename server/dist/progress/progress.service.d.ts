@@ -47,4 +47,19 @@ export declare class ProgressService {
         episodeTitle: string | null;
         lastWatched: Date;
     } | null>;
+    removeProgress(userId: string, tmdbId: number): Promise<{
+        id: string;
+        progress: number;
+        tmdbId: number;
+        mediaType: string;
+        season: number | null;
+        episode: number | null;
+        userId: string;
+        title: string;
+        posterPath: string | null;
+        timestamp: number;
+        duration: number;
+        episodeTitle: string | null;
+        lastWatched: Date;
+    }>;
 }

@@ -16,18 +16,19 @@ import {
   isInWatchHistory as isInLocalWatchHistory,
 } from '@/lib/continue-watching';
 import { useAuth } from './AuthContext';
+import { config } from '@/lib/config';
 
 interface ContinueWatchingContextValue {
   watchHistory: WatchProgress[];
-  addToHistory: (item: WatchProgress) => void;
+  addToHistory: (item: Omit<WatchProgress, 'lastWatched'> & { lastWatched?: string }) => void;
   updateProgress: (id: number, mediaType: string, progress: number, timestamp?: number, duration?: number) => void;
   removeFromHistory: (id: number, mediaType: string) => void;
   isInHistory: (id: number, mediaType: string) => boolean;
 }
 
-const ContinueWatchingContext = createContext<ContinueWatchingContextValue | null>(null);
+const ContinueWatchingContext = createContext<ContinueWatchingContextValue | undefined>(undefined);
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+const API_URL = config.apiUrl;
 
 export function ContinueWatchingProvider({ children }: { children: React.ReactNode }) {
   const [watchHistory, setWatchHistory] = useState<WatchProgress[]>([]);
@@ -98,11 +99,16 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
   };
 
   const addToHistory = useCallback(
-    (item: WatchProgress) => {
+    (item: Omit<WatchProgress, 'lastWatched'> & { lastWatched?: string }) => {
+      // Ensure lastWatched is always a string when stored
+      const fullItem: WatchProgress = {
+        ...item,
+        lastWatched: item.lastWatched || new Date().toISOString(),
+      };
       if (token) {
-        syncToBackend(item).then(fetchBackendHistory);
+        syncToBackend(fullItem).then(fetchBackendHistory);
       } else {
-        addToLocalWatchHistory(item);
+        addToLocalWatchHistory(fullItem);
         setWatchHistory(getLocalWatchHistory());
       }
     },
@@ -128,18 +134,25 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
   );
 
   const removeFromHistory = useCallback(
-    (id: number, mediaType: string) => {
+    async (id: number, mediaType: string) => {
       if (token) {
-        // Note: ProgressModule currently does not have a DELETE route in the plan for progress.
-        // If we want to hide it, we might need a delete endpoint, but continue watching usually just holds recent.
-        // Let's implement local removal for now, and a future API route can be added if needed.
-        console.warn('Backend progress deletion not implemented in API yet.');
+        try {
+          await fetch(`${API_URL}/progress/${id}`, {
+            method: 'DELETE',
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+          fetchBackendHistory();
+        } catch (e) {
+          console.error('Failed to delete progress from backend', e);
+        }
       } else {
         removeFromLocalWatchHistory(id, mediaType);
         setWatchHistory(getLocalWatchHistory());
       }
     },
-    [token]
+    [token, fetchBackendHistory]
   );
 
   const isInHistory = useCallback(

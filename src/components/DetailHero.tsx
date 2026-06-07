@@ -6,6 +6,7 @@ import { Play, Plus, Check } from 'lucide-react';
 import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
 import { useWatchlist } from '@/hooks/useWatchlist';
+import { AuthModal } from './AuthModal';
 
 interface DetailHeroProps {
   id: number;
@@ -36,6 +37,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   mediaType,
   onPlay,
 }) => {
+  const [isAuthModalOpen, setIsAuthModalOpen] = React.useState(false);
   const year = releaseDate ? releaseDate.substring(0, 4) : '';
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const isSaved = isInWatchlist(id, mediaType);
@@ -54,7 +56,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
       posterPath,
     });
     if (res?.error === 'unauthorized') {
-      alert("Please sign in to add items to your watchlist.");
+      setIsAuthModalOpen(true);
     }
   };
 
@@ -68,7 +70,8 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             alt={title}
             fill
             priority
-            className="object-cover object-top opacity-30"
+            sizes="100vw"
+            className="object-cover object-top opacity-30 mix-blend-screen scale-105 group-hover:scale-110 transition-transform duration-1000 ease-[var(--ease-spring)]"
           />
           {/* Radial Mesh Gradients */}
           <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary" />
@@ -179,6 +182,8 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
           </div>
         </div>
       </div>
+      
+      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
     </div>
   );
 };

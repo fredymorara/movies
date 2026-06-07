@@ -8,6 +8,12 @@ export async function GET(
 ) {
   const { path } = await params;
   const tmdbPath = `/${path.join('/')}`;
+  
+  // Security: Only allow specific TMDB paths to be proxied
+  const ALLOWED_PREFIXES = ['/trending', '/movie', '/tv', '/search', '/discover', '/genre'];
+  if (!ALLOWED_PREFIXES.some(prefix => tmdbPath.startsWith(prefix))) {
+    return NextResponse.json({ error: 'Forbidden API path' }, { status: 403 });
+  }
 
   // Forward all query params from the incoming request
   const searchParams = request.nextUrl.searchParams;

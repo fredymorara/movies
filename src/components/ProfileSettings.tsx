@@ -87,7 +87,7 @@ export const ProfileSettings = () => {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
               />
             </div>
             
@@ -102,7 +102,7 @@ export const ProfileSettings = () => {
                 value={formData.avatarUrl}
                 onChange={handleChange}
                 placeholder="https://example.com/avatar.jpg"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
               />
             </div>
           </div>
@@ -119,7 +119,7 @@ export const ProfileSettings = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
             />
           </div>
         </div>
@@ -138,7 +138,7 @@ export const ProfileSettings = () => {
                 onChange={handleChange}
                 minLength={6}
                 placeholder="••••••"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
               />
             </div>
             
@@ -151,7 +151,7 @@ export const ProfileSettings = () => {
                 onChange={handleChange}
                 minLength={6}
                 placeholder="••••••"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
               />
             </div>
           </div>

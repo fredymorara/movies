@@ -2,6 +2,9 @@ import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/co
 import { PrismaService } from '../prisma/prisma.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 
 @Injectable()
 export class AuthService {
@@ -10,7 +13,7 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  async register(data: any) {
+  async register(data: RegisterDto) {
     const { email, password, name } = data;
 
     // Check if user exists
@@ -38,7 +41,7 @@ export class AuthService {
     return this.generateToken(user);
   }
 
-  async login(data: any) {
+  async login(data: LoginDto) {
     const { email, password } = data;
 
     // Find user
@@ -60,7 +63,7 @@ export class AuthService {
     return this.generateToken(user);
   }
 
-  async updateProfile(userId: string, data: any) {
+  async updateProfile(userId: string, data: UpdateProfileDto) {
     const { name, email, password, avatarUrl } = data;
     const updateData: any = {};
 

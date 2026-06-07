@@ -15,7 +15,7 @@ const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 // ---------------------------------------------------------------------------
 // Core fetch helper
 // ---------------------------------------------------------------------------
-async function tmdbFetch<T>(
+export async function tmdbFetch<T>(
   endpoint: string,
   params?: Record<string, string>
 ): Promise<T> {

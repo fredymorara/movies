@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Body, Param, UseGuards, Request } from '@nestjs/common';
+import { Controller, Post, Get, Delete, Body, Param, UseGuards, Request } from '@nestjs/common';
 import { ProgressService } from './progress.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
@@ -20,5 +20,10 @@ export class ProgressController {
   @Get(':tmdbId')
   async getProgress(@Request() req: any, @Param('tmdbId') tmdbId: string) {
     return this.progressService.getProgress(req.user.userId, Number(tmdbId));
+  }
+
+  @Delete(':tmdbId')
+  async removeProgress(@Request() req: any, @Param('tmdbId') tmdbId: string) {
+    return this.progressService.removeProgress(req.user.userId, Number(tmdbId));
   }
 }

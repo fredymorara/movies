@@ -32,11 +32,17 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   
   // Store the initial timestamp to prevent the embedUrl from changing during playback
   const initialTimestampRef = React.useRef(previousProgress?.timestamp);
+  const hasAddedRef = React.useRef(!!previousProgress);
   
-  // Update the initial timestamp if watchHistory loads asynchronously, but ONLY if we haven't started playing
-  if (!isPlaying && previousProgress?.timestamp !== undefined) {
-    initialTimestampRef.current = previousProgress.timestamp;
-  }
+  // Update the initial timestamp and hasAddedRef if watchHistory loads asynchronously, but ONLY if we haven't started playing
+  useEffect(() => {
+    if (!isPlaying) {
+      if (previousProgress?.timestamp !== undefined) {
+        initialTimestampRef.current = previousProgress.timestamp;
+      }
+      hasAddedRef.current = !!previousProgress;
+    }
+  }, [previousProgress, isPlaying]);
 
   // Calculate the embed URL using the stable timestamp
   const embedUrl = React.useMemo(() => {
@@ -65,10 +71,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         
         // VIDEASY sends progress updates
         if (data && typeof data.progress === 'number') {
-          // If we haven't added it to history yet, add it
-          const exists = watchHistory.some((i) => i.id === tmdbId && i.mediaType === mediaType);
-          
-          if (!exists) {
+          if (!hasAddedRef.current) {
             addToHistory({
               id: tmdbId,
               mediaType,
@@ -81,6 +84,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               episode: episode,
               lastWatched: new Date().toISOString(),
             } as any);
+            hasAddedRef.current = true;
           } else {
             // Update existing progress
             updateProgress(
@@ -99,7 +103,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [isPlaying, isPlaceholder, addToHistory, updateProgress, watchHistory, tmdbId, mediaType, title, posterPath, season, episode]);
+  }, [isPlaying, isPlaceholder, addToHistory, updateProgress, tmdbId, mediaType, title, posterPath, season, episode]);
 
   // If we haven't clicked play yet, or it's a placeholder
   if (!isPlaying || isPlaceholder) {

@@ -1,6 +1,7 @@
 import { Controller, Post, Get, Delete, Body, Param, UseGuards, Request } from '@nestjs/common';
 import { WatchlistService } from './watchlist.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { AddToWatchlistDto } from './dto/add-watchlist.dto';
 
 @UseGuards(JwtAuthGuard)
 @Controller('watchlist')
@@ -13,7 +14,7 @@ export class WatchlistController {
   }
 
   @Post()
-  async addToWatchlist(@Request() req: any, @Body() body: any) {
+  async addToWatchlist(@Request() req: any, @Body() body: AddToWatchlistDto) {
     return this.watchlistService.addToWatchlist(req.user.userId, body);
   }
 

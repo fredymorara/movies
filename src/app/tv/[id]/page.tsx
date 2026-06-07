@@ -4,8 +4,10 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useTVDetails, useTVSeasonDetails } from '@/hooks/useTMDB';
 import { DetailHero } from '@/components/DetailHero';
-import { VideoPlayer } from '@/components/VideoPlayer';
-import { CommentsSection } from '@/components/CommentsSection';
+import dynamic from 'next/dynamic';
+
+const VideoPlayer = dynamic(() => import('@/components/VideoPlayer').then(mod => mod.VideoPlayer), { ssr: false });
+const CommentsSection = dynamic(() => import('@/components/CommentsSection').then(mod => mod.CommentsSection));
 import { SeasonSelector } from '@/components/SeasonSelector';
 import { EpisodeList } from '@/components/EpisodeList';
 import { CastCarousel } from '@/components/CastCarousel';

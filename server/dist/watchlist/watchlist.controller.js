@@ -16,6 +16,7 @@ exports.WatchlistController = void 0;
 const common_1 = require("@nestjs/common");
 const watchlist_service_1 = require("./watchlist.service");
 const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
+const add_watchlist_dto_1 = require("./dto/add-watchlist.dto");
 let WatchlistController = class WatchlistController {
     watchlistService;
     constructor(watchlistService) {
@@ -44,7 +45,7 @@ __decorate([
     __param(0, (0, common_1.Request)()),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, add_watchlist_dto_1.AddToWatchlistDto]),
     __metadata("design:returntype", Promise)
 ], WatchlistController.prototype, "addToWatchlist", null);
 __decorate([

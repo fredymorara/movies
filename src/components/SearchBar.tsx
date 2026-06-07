@@ -79,7 +79,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
           }}
           onFocus={handleFocus}
           placeholder="Search movies, TV shows..."
-          className={`block w-full pl-10 pr-3 rounded-full bg-bg-tertiary border border-border focus:border-accent-red focus:ring-1 focus:ring-accent-red text-white placeholder-zinc-500 sm:text-sm transition-colors
+          className={`block w-full pl-10 pr-3 rounded-full bg-bg-tertiary border border-border focus:border-accent-red focus-visible:ring-1 focus-visible:ring-accent-red text-white placeholder-zinc-500 sm:text-sm transition-colors
             ${variant === 'page' ? 'py-4 text-lg' : 'py-2'}`}
         />
         {isLoading && query && (

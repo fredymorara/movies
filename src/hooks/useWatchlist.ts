@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { config } from '@/lib/config';
 
 export interface WatchlistItem {
   id: string;
@@ -10,7 +11,7 @@ export interface WatchlistItem {
   createdAt: string;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+const API_URL = config.apiUrl;
 
 export function useWatchlist() {
   const { token, user } = useAuth();

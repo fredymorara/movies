@@ -1,12 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { CreateCommentDto } from './dto/create-comment.dto';
+import { GetCommentsDto } from './dto/get-comments.dto';
 
 @Injectable()
 export class CommentsService {
   constructor(private prisma: PrismaService) {}
 
-  async getComments(query: any) {
-    const { tmdbId, mediaType, season, episode, cursor, limit = 20, sort = 'desc' } = query;
+  async getComments(query: GetCommentsDto) {
+    const { tmdbId, mediaType, season, episode, cursor, limit = '20', sort = 'desc' } = query;
 
     const whereClause: any = {
       tmdbId: Number(tmdbId),
@@ -40,7 +42,7 @@ export class CommentsService {
     };
   }
 
-  async addComment(userId: string, data: any) {
+  async addComment(userId: string, data: CreateCommentDto) {
     const { tmdbId, mediaType, season, episode, content } = data;
 
     return this.prisma.comment.create({

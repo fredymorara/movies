@@ -35,6 +35,14 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
     rowRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
   };
 
+  const memoizedChildren = React.useMemo(() => {
+    return React.Children.map(children, (child) => (
+      <div className="flex-shrink-0 snap-start w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
+        {child}
+      </div>
+    ));
+  }, [children]);
+
   return (
     <div className="py-2 group relative">
       <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">
@@ -62,11 +70,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
           onScroll={handleScroll}
           className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar"
         >
-          {React.Children.map(children, (child) => (
-            <div className="flex-shrink-0 snap-start w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
-              {child}
-            </div>
-          ))}
+          {memoizedChildren}
         </div>
 
         {/* Right Fade Mask */}

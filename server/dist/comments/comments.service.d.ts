@@ -1,13 +1,15 @@
 import { PrismaService } from '../prisma/prisma.service';
+import { CreateCommentDto } from './dto/create-comment.dto';
+import { GetCommentsDto } from './dto/get-comments.dto';
 export declare class CommentsService {
     private prisma;
     constructor(prisma: PrismaService);
-    getComments(query: any): Promise<{
+    getComments(query: GetCommentsDto): Promise<{
         comments: ({
             user: {
                 name: string;
-                id: string;
                 avatarUrl: string | null;
+                id: string;
             };
         } & {
             id: string;
@@ -17,16 +19,16 @@ export declare class CommentsService {
             mediaType: string;
             season: number | null;
             episode: number | null;
-            userId: string;
             content: string;
+            userId: string;
         })[];
         nextCursor: string | null;
     }>;
-    addComment(userId: string, data: any): Promise<{
+    addComment(userId: string, data: CreateCommentDto): Promise<{
         user: {
             name: string;
-            id: string;
             avatarUrl: string | null;
+            id: string;
         };
     } & {
         id: string;
@@ -36,7 +38,7 @@ export declare class CommentsService {
         mediaType: string;
         season: number | null;
         episode: number | null;
-        userId: string;
         content: string;
+        userId: string;
     }>;
 }

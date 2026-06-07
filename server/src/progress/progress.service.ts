@@ -70,4 +70,15 @@ export class ProgressService {
       },
     });
   }
+
+  async removeProgress(userId: string, tmdbId: number) {
+    return this.prisma.watchProgress.delete({
+      where: {
+        userId_tmdbId: {
+          userId,
+          tmdbId: Number(tmdbId),
+        },
+      },
+    });
+  }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { config } from '@/lib/config';
 
 interface User {
   id: string;

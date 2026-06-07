@@ -22,7 +22,11 @@ function readStorage(): WatchProgress[] {
 
 function writeStorage(items: WatchProgress[]): void {
   if (!isClient()) return;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  // Cap to 50 items to prevent infinite growth in local storage
+  const cappedItems = [...items]
+    .sort((a, b) => new Date(b.lastWatched).getTime() - new Date(a.lastWatched).getTime())
+    .slice(0, 50);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(cappedItems));
 }
 
 // ---------------------------------------------------------------------------

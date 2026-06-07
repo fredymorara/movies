@@ -1,5 +1,6 @@
 import { Injectable, ConflictException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { AddToWatchlistDto } from './dto/add-watchlist.dto';
 
 @Injectable()
 export class WatchlistService {
@@ -12,7 +13,7 @@ export class WatchlistService {
     });
   }
 
-  async addToWatchlist(userId: string, data: any) {
+  async addToWatchlist(userId: string, data: AddToWatchlistDto) {
     const { tmdbId, mediaType, title, posterPath } = data;
 
     const existing = await this.prisma.watchlistItem.findUnique({

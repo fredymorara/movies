@@ -38,7 +38,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             alt={title}
             fill
             priority
-            className="object-cover object-top opacity-40"
+            sizes="100vw"
+            className="object-cover opacity-60 mix-blend-screen transition-transform duration-1000 ease-[var(--ease-spring)] group-hover:scale-105"
           />
           {/* Radial Mesh Gradients */}
           <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary" />
