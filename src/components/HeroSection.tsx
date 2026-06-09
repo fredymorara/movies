@@ -34,7 +34,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {backdropPath && (
         <div className="absolute inset-0 z-0">
           <Image
-            src={getBackdropUrl(backdropPath, 'original')}
+            src={getBackdropUrl(backdropPath, 'w1280')}
             alt={title}
             fill
             priority
