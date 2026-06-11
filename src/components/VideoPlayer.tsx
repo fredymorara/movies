@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Play } from 'lucide-react';
-import { activeAdapter } from '@/lib/player-adapters';
+import { availableAdapters, activeAdapter as defaultAdapter } from '@/lib/player-adapters';
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
 
 interface VideoPlayerProps {
@@ -23,6 +23,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   posterPath = null,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [selectedAdapter, setSelectedAdapter] = useState(defaultAdapter);
   const { addToHistory, updateProgress, watchHistory } = useContinueWatching();
   
   // Find if we have previous progress for this item
@@ -46,69 +47,106 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   // Calculate the embed URL using the stable timestamp
   const embedUrl = React.useMemo(() => {
-    return activeAdapter.getEmbedUrl({ 
+    return selectedAdapter.getEmbedUrl({ 
       mediaType, 
       tmdbId, 
       season, 
       episode,
       timestamp: initialTimestampRef.current 
     });
-  }, [mediaType, tmdbId, season, episode]);
+  }, [mediaType, tmdbId, season, episode, selectedAdapter]);
   
-  const isPlaceholder = !embedUrl || activeAdapter.name === 'placeholder';
+  const isPlaceholder = !embedUrl || selectedAdapter.name === 'placeholder';
 
   useEffect(() => {
     if (!isPlaying || isPlaceholder) return;
 
     const handleMessage = (event: MessageEvent) => {
-      // Security Check: Only accept messages from the trusted player origin
-      if (event.origin !== 'https://player.videasy.net' && activeAdapter.name === 'videasy') {
-        return;
-      }
-      
       try {
         const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
         
-        // VIDEASY sends progress updates
-        if (data && typeof data.progress === 'number') {
-          if (!hasAddedRef.current) {
-            addToHistory({
-              id: tmdbId,
-              mediaType,
-              title: title || 'Unknown Title',
-              posterPath: posterPath,
-              progress: data.progress,
-              timestamp: data.timestamp,
-              duration: data.duration,
-              season: season,
-              episode: episode,
-              lastWatched: new Date().toISOString(),
-            } as any);
-            hasAddedRef.current = true;
-          } else {
-            // Update existing progress
-            updateProgress(
-              tmdbId, 
-              mediaType, 
-              data.progress, 
-              data.timestamp, 
-              data.duration
-            );
+        if (selectedAdapter.name === 'videasy') {
+          if (event.origin !== 'https://player.videasy.net') return;
+          
+          if (data && typeof data.progress === 'number') {
+            if (!hasAddedRef.current) {
+              addToHistory({
+                id: tmdbId,
+                mediaType,
+                title: title || 'Unknown Title',
+                posterPath: posterPath,
+                progress: data.progress,
+                timestamp: data.timestamp,
+                duration: data.duration,
+                season: season,
+                episode: episode,
+                lastWatched: new Date().toISOString(),
+              } as any);
+              hasAddedRef.current = true;
+            } else {
+              updateProgress(tmdbId, mediaType, data.progress, data.timestamp, data.duration);
+            }
+          }
+        } else if (selectedAdapter.name === 'vidnest') {
+          if (event.origin !== 'https://vidnest.fun') return;
+          
+          if (data?.type === 'PLAYER_EVENT') {
+            const { event: eventType, currentTime, duration } = data.data;
+            if ((eventType === 'timeupdate' || eventType === 'seeked' || eventType === 'pause') && currentTime && duration) {
+              const progressPct = (currentTime / duration) * 100;
+              
+              if (!hasAddedRef.current) {
+                addToHistory({
+                  id: tmdbId,
+                  mediaType,
+                  title: title || 'Unknown Title',
+                  posterPath: posterPath,
+                  progress: progressPct,
+                  timestamp: currentTime,
+                  duration: duration,
+                  season: season,
+                  episode: episode,
+                  lastWatched: new Date().toISOString(),
+                } as any);
+                hasAddedRef.current = true;
+              } else {
+                updateProgress(tmdbId, mediaType, progressPct, currentTime, duration);
+              }
+            }
           }
         }
       } catch (err) {
-        // Ignore parsing errors for other messages
+        // Ignore parsing errors
       }
     };
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [isPlaying, isPlaceholder, addToHistory, updateProgress, tmdbId, mediaType, title, posterPath, season, episode]);
+  }, [isPlaying, isPlaceholder, addToHistory, updateProgress, tmdbId, mediaType, title, posterPath, season, episode, selectedAdapter]);
+
+  const renderSourceSelector = () => (
+    <div className="flex justify-end gap-2 mb-3">
+      {availableAdapters.map((adapter) => (
+        <button
+          key={adapter.name}
+          onClick={() => setSelectedAdapter(adapter)}
+          className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors border ${
+            selectedAdapter.name === adapter.name
+              ? 'bg-accent-red text-white border-accent-red shadow-[0_0_15px_rgba(239,68,68,0.3)]'
+              : 'bg-white/5 text-zinc-400 border-white/10 hover:bg-white/10 hover:text-white'
+          }`}
+        >
+          {adapter.displayName || adapter.name}
+        </button>
+      ))}
+    </div>
+  );
 
   // If we haven't clicked play yet, or it's a placeholder
   if (!isPlaying || isPlaceholder) {
     return (
       <div className="w-full">
+        {renderSourceSelector()}
         <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-[2rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-[var(--ease-spring)] group hover:-translate-y-2">
           <div className="relative w-full aspect-video rounded-[calc(2rem-0.5rem)] overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center">
             
@@ -151,6 +189,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   // Active Player Iframe
   return (
     <div className="w-full animate-fade-in">
+      {renderSourceSelector()}
       <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-[2rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-[var(--ease-spring)]">
         <div className="relative w-full aspect-video rounded-[calc(2rem-0.5rem)] overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
           <iframe
