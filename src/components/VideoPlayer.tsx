@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Play } from 'lucide-react';
 import { availableAdapters, activeAdapter as defaultAdapter } from '@/lib/player-adapters';
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
@@ -25,6 +25,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [selectedAdapter, setSelectedAdapter] = useState(defaultAdapter);
   const { addToHistory, updateProgress, watchHistory } = useContinueWatching();
+  const containerRef = useRef<HTMLDivElement>(null);
   
   // Find if we have previous progress for this item
   const previousProgress = watchHistory.find(
@@ -86,7 +87,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     };
 
     const handleVidnestMessage = (data: { type?: string, data?: { event?: string, currentTime?: number, duration?: number } }) => {
-      if (data?.type !== 'PLAYER_EVENT') return;
+      if (data?.type !== 'PLAYER_EVENT' || !data.data) return;
       
       const { event: eventType, currentTime, duration } = data.data;
       const isProgressEvent = eventType === 'timeupdate' || eventType === 'seeked' || eventType === 'pause';
@@ -119,6 +120,23 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       try {
         const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
         
+        // Fullscreen capture for videasy and vidnest
+        if (
+          data === 'fullscreen' || 
+          data?.type === 'fullscreen' || 
+          data?.event === 'fullscreen' || 
+          data?.data?.event === 'fullscreen' ||
+          data?.action === 'fullscreen' ||
+          data?.name === 'fullscreen'
+        ) {
+          if (document.fullscreenElement) {
+            document.exitFullscreen?.().catch(console.error);
+          } else {
+            containerRef.current?.requestFullscreen?.().catch(console.error);
+          }
+          return;
+        }
+
         if (selectedAdapter.name === 'videasy' && event.origin === 'https://player.videasy.net') {
           handleVideasyMessage(data);
         } else if (selectedAdapter.name === 'vidnest' && event.origin === 'https://vidnest.fun') {
@@ -200,12 +218,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     <div className="w-full animate-fade-in">
       {renderSourceSelector()}
       <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring">
-        <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+        <div ref={containerRef} className="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
           <iframe
             src={embedUrl}
             title={title || "Video Player"}
             style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-            allowFullScreen
             allow="encrypted-media"
           ></iframe>
         </div>
