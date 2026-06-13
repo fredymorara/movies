@@ -25,7 +25,7 @@ export const ProfileSettings = () => {
     setStatus({ type: null, message: '' });
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     
     if (formData.password && formData.password !== formData.confirmPassword) {

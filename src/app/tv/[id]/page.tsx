@@ -155,8 +155,6 @@ export default function TVPage() {
                     return (
                       <EpisodeList 
                         episodes={seasonData.episodes} 
-                        tvId={tvShow.id} 
-                        seasonNumber={selectedSeason}
                         onPlayEpisode={handlePlayEpisode}
                         activeEpisode={activeEpisode}
                       />

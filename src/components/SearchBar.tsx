@@ -45,7 +45,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement>) => {
+  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (query.trim()) {
       setIsOpen(false);
