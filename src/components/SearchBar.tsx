@@ -45,7 +45,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (query.trim()) {
       setIsOpen(false);
@@ -100,7 +100,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
                   onClick={handleSuggestionClick}
                   className="flex items-center p-3 hover:bg-bg-hover transition-colors gap-3 border-b border-border last:border-0"
                 >
-                  <div className="flex-shrink-0 w-12 h-18 bg-bg-tertiary rounded overflow-hidden">
+                  <div className="shrink-0 w-12 h-18 bg-bg-tertiary rounded overflow-hidden">
                     {item.poster_path ? (
                       <Image
                         src={getImageUrl(item.poster_path, 'w92')}
@@ -132,12 +132,13 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
               </li>
             ))}
           </ul>
-          <div 
+          <button 
+            type="button"
             onClick={handleSubmit}
-            className="p-3 text-center text-sm text-accent-red hover:bg-bg-hover cursor-pointer border-t border-border font-medium"
+            className="w-full block p-3 text-center text-sm text-accent-red hover:bg-bg-hover cursor-pointer border-t border-border font-medium"
           >
-            See all results for "{query}"
-          </div>
+            See all results for &quot;{query}&quot;
+          </button>
         </div>
       )}
     </div>

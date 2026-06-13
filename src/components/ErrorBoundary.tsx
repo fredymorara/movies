@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <button
               onClick={() => {
                 this.setState({ hasError: false });
-                window.location.reload();
+                globalThis.window.location.reload();
               }}
               className="bg-white hover:bg-zinc-200 text-black px-6 py-3 rounded-full font-medium transition-colors inline-flex items-center gap-2"
             >

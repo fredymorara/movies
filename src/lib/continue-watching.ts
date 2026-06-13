@@ -6,7 +6,7 @@ const STORAGE_KEY = 'flic_movies_watch_history';
 // Helpers
 // ---------------------------------------------------------------------------
 function isClient(): boolean {
-  return typeof window !== 'undefined';
+  return globalThis.window !== undefined;
 }
 
 function readStorage(): WatchProgress[] {
@@ -48,10 +48,10 @@ export function addToWatchHistory(item: WatchProgress): void {
   const index = items.findIndex(
     (i) => i.id === item.id && i.mediaType === item.mediaType
   );
-  if (index !== -1) {
-    items[index] = { ...items[index], ...item };
-  } else {
+  if (index === -1) {
     items.push(item);
+  } else {
+    items[index] = { ...items[index], ...item };
   }
   writeStorage(items);
 }

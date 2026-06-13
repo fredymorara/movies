@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Logo } from './Logo';
 
 const Footer = () => {
-  const appName = process.env.NEXT_PUBLIC_APP_NAME || 'Flic Movies';
+
 
   const footerLinks = [
     { name: 'Home', href: '/' },
@@ -15,9 +15,9 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="w-full bg-bg-primary border-t border-border mt-auto">
+    <footer aria-label="Site Footer" className="w-full bg-bg-primary border-t border-border mt-auto">
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col items-center gap-8 text-center">
-        <Link href="/" className="transition-transform hover:scale-105 duration-500 ease-[var(--ease-spring)]">
+        <Link href="/" className="transition-transform hover:scale-105 duration-500 ease-spring">
           <Logo showText={true} />
         </Link>
         

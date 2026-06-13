@@ -1,10 +1,7 @@
 import { Metadata } from 'next';
 import { getTVDetails, getImageUrl } from '@/lib/tmdb';
 
-type Props = {
-  params: Promise<{ id: string }>;
-  children: React.ReactNode;
-};
+
 
 export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const params = await props.params;
@@ -44,7 +41,7 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
         images: [imageUrl],
       },
     };
-  } catch (error) {
+  } catch {
     return { title: 'TV Show Details' };
   }
 }

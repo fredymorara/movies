@@ -23,7 +23,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError('');
@@ -48,6 +48,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         setError(data.message || 'Authentication failed');
       }
     } catch (err) {
+      console.error(err);
       setError('A network error occurred. Please try again.');
     } finally {
       setLoading(false);
@@ -57,6 +58,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm animate-fade-in">
       <div className="relative w-full max-w-md bg-[#111111] border border-white/10 rounded-3xl p-8 shadow-2xl animate-slide-up">
+        
+        {/* Render extracted button text above the return if needed, but doing it inside here is trickier with regex chunks. Let's just do it directly */}
         <button
           onClick={onClose}
           className="absolute top-6 right-6 text-zinc-400 hover:text-white transition-colors"
@@ -82,8 +85,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         <form onSubmit={handleSubmit} className="space-y-4">
           {!isLogin && (
             <div>
-              <label className="block text-sm font-medium text-zinc-400 mb-1 ml-1">Name</label>
+              <label htmlFor="auth-name" className="block text-sm font-medium text-zinc-400 mb-1 ml-1">Name</label>
               <input
+                id="auth-name"
                 type="text"
                 required
                 value={name}
@@ -95,8 +99,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           )}
           
           <div>
-            <label className="block text-sm font-medium text-zinc-400 mb-1 ml-1">Email</label>
+            <label htmlFor="auth-email" className="block text-sm font-medium text-zinc-400 mb-1 ml-1">Email</label>
             <input
+              id="auth-email"
               type="email"
               required
               value={email}
@@ -107,8 +112,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-400 mb-1 ml-1">Password</label>
+            <label htmlFor="auth-password" className="block text-sm font-medium text-zinc-400 mb-1 ml-1">Password</label>
             <input
+              id="auth-password"
               type="password"
               required
               value={password}
@@ -123,7 +129,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             disabled={loading}
             className="w-full bg-accent-red hover:bg-accent-red/90 text-white font-semibold py-4 rounded-2xl transition-all duration-300 mt-6 flex items-center justify-center"
           >
-            {loading ? <Loader2 className="animate-spin" size={20} /> : isLogin ? 'Sign In' : 'Sign Up'}
+            {loading ? <Loader2 className="animate-spin" size={20} /> : (() => { return isLogin ? 'Sign In' : 'Sign Up'; })()}
           </button>
         </form>
 

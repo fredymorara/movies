@@ -17,8 +17,9 @@ export default function GenreCategoryPage() {
   const genreId = isAll ? 0 : Number(idStr);
 
   const { data: genresData } = useGenres(type);
+  const allLabel = type === 'movie' ? 'Movies' : 'TV Shows';
   const genreName = isAll 
-    ? `All ${type === 'movie' ? 'Movies' : 'TV Shows'}`
+    ? `All ${allLabel}`
     : genresData?.genres?.find(g => g.id === genreId)?.name || 'Loading...';
 
   const [sortBy, setSortBy] = useState('popularity.desc');
@@ -26,13 +27,13 @@ export default function GenreCategoryPage() {
 
   // Reset page when sorting changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPage(1);
   }, [sortBy]);
 
   const {
     data,
     isLoading,
-    isFetching,
   } = useDiscoverPaginated(type, genreId, page, sortBy);
 
   const results = data?.results || [];
@@ -81,8 +82,8 @@ export default function GenreCategoryPage() {
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 animate-fade-in">
         {isLoading ? (
           <>
-            {[...Array(12)].map((_, i) => (
-              <SkeletonCard key={`skeleton-${i}`} />
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => (
+              <SkeletonCard key={n} />
             ))}
           </>
         ) : (

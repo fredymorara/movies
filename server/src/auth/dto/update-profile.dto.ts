@@ -1,4 +1,12 @@
-import { IsEmail, IsOptional, IsString, IsUrl, MinLength, MaxLength, Matches } from 'class-validator';
+import {
+  IsEmail,
+  IsOptional,
+  IsString,
+  IsUrl,
+  MinLength,
+  MaxLength,
+  Matches,
+} from 'class-validator';
 
 export class UpdateProfileDto {
   @IsOptional()
@@ -15,12 +23,16 @@ export class UpdateProfileDto {
   @IsString()
   @MinLength(6, { message: 'Password must be at least 6 characters long' })
   @MaxLength(64, { message: 'Password is too long' })
-  @Matches(/((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/, {
-    message: 'Password must contain at least one uppercase letter, one lowercase letter, and one number or special character',
+  @Matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z]).+$/, {
+    message:
+      'Password must contain at least one uppercase letter, one lowercase letter, and one number or special character',
   })
   password?: string;
 
   @IsOptional()
-  @IsUrl({ protocols: ['https'], require_protocol: true }, { message: 'Avatar URL must be a valid HTTPS URL' })
+  @IsUrl(
+    { protocols: ['https'], require_protocol: true },
+    { message: 'Avatar URL must be a valid HTTPS URL' },
+  )
   avatarUrl?: string;
 }

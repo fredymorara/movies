@@ -41,7 +41,7 @@ export const ContinueWatchingRow: React.FC = () => {
             : getImageUrl(item.posterPath, 'w500');
             
           return (
-            <div key={`${item.mediaType}-${item.id}`} className="flex-shrink-0 snap-start w-[260px] md:w-[320px] lg:w-[360px] group/item relative outline-none">
+            <div key={`${item.mediaType}-${item.id}`} className="shrink-0 snap-start w-[260px] md:w-[320px] lg:w-[360px] group/item relative outline-none">
               
               {/* Delete Button */}
               <button 
@@ -50,7 +50,7 @@ export const ContinueWatchingRow: React.FC = () => {
                   e.stopPropagation();
                   removeFromHistory(item.id, item.mediaType);
                 }}
-                className="absolute -top-3 -right-3 z-30 w-8 h-8 bg-black/80 backdrop-blur-md hover:bg-white text-zinc-400 hover:text-black rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-white/10 transition-all duration-300 ease-[var(--ease-spring)] opacity-0 group-hover/item:opacity-100 hover:scale-110 active:scale-90"
+                className="absolute -top-3 -right-3 z-30 w-8 h-8 bg-black/80 backdrop-blur-md hover:bg-white text-zinc-400 hover:text-black rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-white/10 transition-all duration-300 ease-spring opacity-0 group-hover/item:opacity-100 hover:scale-110 active:scale-90"
                 aria-label="Remove from history"
               >
                 <X size={16} strokeWidth={2.5} />
@@ -58,16 +58,16 @@ export const ContinueWatchingRow: React.FC = () => {
 
               <Link href={href} className="block relative w-full outline-none">
                 {/* Outer Shell (Double-Bezel) */}
-                <div className="bg-white/5 p-1.5 rounded-[2rem] border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)] transition-all duration-700 ease-[var(--ease-spring)] group-hover/item:-translate-y-2 group-hover/item:shadow-[0_20px_40px_rgba(0,0,0,0.5),_0_0_20px_rgba(255,255,255,0.05)] group-active/item:scale-[0.98] group-active/item:translate-y-0">
+                <div className="bg-white/5 p-1.5 rounded-4xl border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)] transition-all duration-700 ease-spring group-hover/item:-translate-y-2 group-hover/item:shadow-[0_20px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.05)] group-active/item:scale-[0.98] group-active/item:translate-y-0">
                   
                   {/* Inner Core */}
-                  <div className="relative w-full aspect-video rounded-[calc(2rem-0.375rem)] overflow-hidden bg-bg-secondary shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+                  <div className="relative w-full aspect-video rounded-[1.625rem] overflow-hidden bg-bg-secondary shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
                     {imageUrl ? (
                       <Image
                         src={imageUrl}
                         alt={item.title}
                         fill
-                        className="object-cover transition-transform duration-700 ease-[var(--ease-spring)] group-hover/item:scale-105 opacity-80 group-hover/item:opacity-100"
+                        className="object-cover transition-transform duration-700 ease-spring group-hover/item:scale-105 opacity-80 group-hover/item:opacity-100"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-zinc-600 font-medium">
@@ -76,8 +76,8 @@ export const ContinueWatchingRow: React.FC = () => {
                     )}
                     
                     {/* Play Overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 ease-[var(--ease-spring)]">
-                      <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center pl-1 text-white shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-transform duration-500 ease-[var(--ease-spring)] group-hover/item:scale-110">
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 ease-spring">
+                      <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center pl-1 text-white shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-transform duration-500 ease-spring group-hover/item:scale-110">
                         <Play fill="currentColor" size={24} />
                       </div>
                     </div>
@@ -101,9 +101,13 @@ export const ContinueWatchingRow: React.FC = () => {
                   {item.title}
                 </h3>
                 <p className="text-zinc-400 text-xs mt-1.5 font-medium tabular-nums uppercase tracking-wider">
-                  {item.mediaType === 'tv' && item.season && item.episode
-                    ? `S${item.season} E${item.episode} ${item.episodeTitle ? `· ${item.episodeTitle}` : ''}`
-                    : 'Movie'}
+                  {(() => {
+                    if (item.mediaType === 'tv' && item.season && item.episode) {
+                      const titlePart = item.episodeTitle ? `· ${item.episodeTitle}` : '';
+                      return `S${item.season} E${item.episode} ${titlePart}`;
+                    }
+                    return 'Movie';
+                  })()}
                 </p>
               </div>
             </div>

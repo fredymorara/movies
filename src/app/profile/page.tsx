@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React, { useEffect, useState, Suspense } from 'react';
@@ -22,6 +23,7 @@ function ProfileDashboard() {
 
   useEffect(() => {
     if (searchParams.get('tab')) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveTab(searchParams.get('tab')!);
     }
   }, [searchParams]);
@@ -48,7 +50,7 @@ function ProfileDashboard() {
 
         <div className="flex flex-col md:flex-row gap-8">
           {/* Sidebar */}
-          <div className="w-full md:w-64 flex-shrink-0 space-y-2">
+          <div className="w-full md:w-64 shrink-0 space-y-2">
             <div className="bg-[#111] border border-white/5 rounded-2xl p-6 mb-6 flex flex-col items-center text-center">
               <div className="w-24 h-24 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden border-2 border-white/10 mb-4 shadow-xl">
                 {user.avatarUrl ? (

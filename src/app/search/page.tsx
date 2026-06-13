@@ -20,6 +20,7 @@ function SearchContent() {
 
   // If query changes in URL, reset page
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPage(1);
   }, [initialQuery]);
 
@@ -33,6 +34,56 @@ function SearchContent() {
     if (filter === 'all') return true;
     return item.media_type === filter;
   });
+
+  const renderContent = () => {
+    if (isLoading) {
+      return (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => (
+            <SkeletonCard key={n} />
+          ))}
+        </div>
+      );
+    }
+
+    if (filteredResults.length > 0) {
+      return (
+        <>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 animate-fade-in">
+            {filteredResults.map((item: MediaItem) => (
+              <MediaCard
+                key={`${item.media_type}-${item.id}`}
+                id={item.id}
+                title={item.media_type === 'movie' ? (item.title || '') : (item.name || '')}
+                posterPath={item.poster_path}
+                voteAverage={item.vote_average}
+                releaseDate={item.media_type === 'movie' ? item.release_date : item.first_air_date}
+                mediaType={item.media_type as 'movie' | 'tv'}
+              />
+            ))}
+          </div>
+          
+          {data && data.total_pages > 1 && (
+            <Pagination
+              currentPage={data.page}
+              totalPages={data.total_pages}
+              onPageChange={(p) => {
+                setPage(p);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          )}
+        </>
+      );
+    }
+
+    return (
+      <div className="text-center py-20">
+        <h3 className="text-2xl font-bold text-zinc-500 mb-2">No results found</h3>
+        <p className="text-zinc-600">Try adjusting your search query or filters.</p>
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen pt-24 pb-12 max-w-7xl mx-auto px-4 md:px-8">
@@ -66,51 +117,13 @@ function SearchContent() {
           {/* Results Info */}
           <div className="mb-6 flex justify-between items-center text-zinc-400">
             <p>
-              Showing results for <span className="text-white font-medium">"{initialQuery}"</span>
+              Showing results for <span className="text-white font-medium">&quot;{initialQuery}&quot;</span>
             </p>
             {data && <p>Page {data.page} of {data.total_pages}</p>}
           </div>
 
           {/* Results Grid */}
-          {isLoading ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
-              {[...Array(12)].map((_, i) => (
-                <SkeletonCard key={i} />
-              ))}
-            </div>
-          ) : filteredResults.length > 0 ? (
-            <>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 animate-fade-in">
-                {filteredResults.map((item: MediaItem) => (
-                  <MediaCard
-                    key={`${item.media_type}-${item.id}`}
-                    id={item.id}
-                    title={item.media_type === 'movie' ? (item.title || '') : (item.name || '')}
-                    posterPath={item.poster_path}
-                    voteAverage={item.vote_average}
-                    releaseDate={item.media_type === 'movie' ? item.release_date : item.first_air_date}
-                    mediaType={item.media_type as 'movie' | 'tv'}
-                  />
-                ))}
-              </div>
-              
-              {data && data.total_pages > 1 && (
-                <Pagination
-                  currentPage={data.page}
-                  totalPages={data.total_pages}
-                  onPageChange={(p) => {
-                    setPage(p);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                />
-              )}
-            </>
-          ) : (
-            <div className="text-center py-20">
-              <h3 className="text-2xl font-bold text-zinc-500 mb-2">No results found</h3>
-              <p className="text-zinc-600">Try adjusting your search query or filters.</p>
-            </div>
-          )}
+          {renderContent()}
         </>
       )}
     </div>

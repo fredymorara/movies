@@ -5,10 +5,18 @@ import { GetCommentsDto } from './dto/get-comments.dto';
 
 @Injectable()
 export class CommentsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async getComments(query: GetCommentsDto) {
-    const { tmdbId, mediaType, season, episode, cursor, limit = '20', sort = 'desc' } = query;
+    const {
+      tmdbId,
+      mediaType,
+      season,
+      episode,
+      cursor,
+      limit = '20',
+      sort = 'desc',
+    } = query;
 
     const whereClause: any = {
       tmdbId: Number(tmdbId),

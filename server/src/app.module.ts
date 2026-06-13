@@ -11,15 +11,17 @@ import { WatchlistModule } from './watchlist/watchlist.module';
 
 @Module({
   imports: [
-    ThrottlerModule.forRoot([{
-      ttl: 60000,
-      limit: 100,
-    }]),
-    PrismaModule, 
-    AuthModule, 
-    CommentsModule, 
-    ProgressModule, 
-    WatchlistModule
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 100,
+      },
+    ]),
+    PrismaModule,
+    AuthModule,
+    CommentsModule,
+    ProgressModule,
+    WatchlistModule,
   ],
   controllers: [AppController],
   providers: [

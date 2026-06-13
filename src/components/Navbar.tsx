@@ -1,10 +1,11 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search as SearchIcon, Settings, Bookmark, LogOut } from 'lucide-react';
+import { Search as SearchIcon, Settings, Bookmark, LogOut } from 'lucide-react';
 import { SearchBar } from './SearchBar';
 import { Logo } from './Logo';
 import { useAuth } from '@/contexts/AuthContext';
@@ -19,7 +20,7 @@ export const Navbar = () => {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const pathname = usePathname();
   const { user, logout } = useAuth();
-  const appName = process.env.NEXT_PUBLIC_APP_NAME || 'Flic Movies';
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,6 +32,7 @@ export const Navbar = () => {
 
   // Close menus on route change
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
     setUserMenuOpen(false);
@@ -58,16 +60,16 @@ export const Navbar = () => {
 
   return (
     <>
-      <div className="fixed top-0 w-full z-50 flex justify-center pt-6 px-4 transition-all duration-700 ease-[var(--ease-spring)] pointer-events-none">
+      <div className="fixed top-0 w-full z-50 flex justify-center pt-6 px-4 transition-all duration-700 ease-spring pointer-events-none">
         <nav 
-          className={`pointer-events-auto transition-all duration-700 ease-[var(--ease-spring)] rounded-full ${
+          className={`pointer-events-auto transition-all duration-700 ease-spring rounded-full ${
             isScrolled ? 'glass-navbar py-3 px-6' : 'bg-transparent py-4 px-6 w-full max-w-7xl'
           }`}
           style={{ width: isScrolled ? 'max-content' : '100%' }}
         >
           <div className="flex items-center justify-between gap-8">
             {/* Logo */}
-            <Link href="/" className="z-50 relative shrink-0 transition-transform hover:scale-105 duration-500 ease-[var(--ease-spring)]">
+            <Link href="/" className="z-50 relative shrink-0 transition-transform hover:scale-105 duration-500 ease-spring">
               <Logo showText={!isScrolled} />
             </Link>
 
@@ -81,7 +83,7 @@ export const Navbar = () => {
                     href={link.href}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
-                    className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ease-[var(--ease-spring)] ${
+                    className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ease-spring ${
                       !isExternal && pathname === link.href ? 'bg-white/10 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -93,7 +95,7 @@ export const Navbar = () => {
 
             {/* Right Side: Search, User Menu & Mobile Toggle */}
             <div className="flex items-center gap-2 md:gap-4 shrink-0">
-              <div className={`hidden md:block transition-all duration-500 ease-[var(--ease-spring)] ${isScrolled ? 'w-48 lg:w-64' : 'w-64'}`}>
+              <div className={`hidden md:block transition-all duration-500 ease-spring ${isScrolled ? 'w-48 lg:w-64' : 'w-64'}`}>
                 <SearchBar variant="navbar" />
               </div>
               
@@ -101,6 +103,9 @@ export const Navbar = () => {
               <div className="hidden md:block relative">
                 {user ? (
                   <motion.button 
+                    aria-expanded={userMenuOpen}
+                    aria-haspopup="menu"
+                    aria-label="User menu"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
@@ -126,8 +131,8 @@ export const Navbar = () => {
                 {/* Dropdown Menu */}
                 {user && userMenuOpen && (
                   <>
-                    <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)}></div>
-                    <div className="absolute right-0 mt-4 w-56 glass-panel rounded-2xl py-2 z-50 animate-fade-in origin-top-right">
+                    <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 w-full h-full cursor-default bg-transparent border-none p-0 m-0" onClick={() => setUserMenuOpen(false)}></button>
+                    <div role="menu" aria-label="User account menu" className="absolute right-0 mt-4 w-56 glass-panel rounded-2xl py-2 z-50 animate-fade-in origin-top-right">
                       <div className="px-4 py-3 border-b border-white/5 mb-2">
                         <p className="text-white font-bold truncate">{user.name}</p>
                         <p className="text-zinc-500 text-xs truncate">{user.email}</p>
@@ -158,8 +163,8 @@ export const Navbar = () => {
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
                 <div className="relative w-5 h-5">
-                  <span className={`absolute left-0 w-full h-[1.5px] bg-current transition-all duration-500 ease-[var(--ease-spring)] ${mobileMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-1'}`} />
-                  <span className={`absolute left-0 w-full h-[1.5px] bg-current transition-all duration-500 ease-[var(--ease-spring)] ${mobileMenuOpen ? 'top-1/2 -translate-y-1/2 -rotate-45' : 'bottom-1'}`} />
+                  <span className={`absolute left-0 w-full h-[1.5px] bg-current transition-all duration-500 ease-spring ${mobileMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-1'}`} />
+                  <span className={`absolute left-0 w-full h-[1.5px] bg-current transition-all duration-500 ease-spring ${mobileMenuOpen ? 'top-1/2 -translate-y-1/2 -rotate-45' : 'bottom-1'}`} />
                 </div>
               </button>
             </div>

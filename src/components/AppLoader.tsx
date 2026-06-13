@@ -3,8 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 
-const FlicWord = "Flic".split("");
-const MoviesWord = "Movies".split("");
+const FlicWord = "Flic".split("").map((l, i) => ({ letter: l, id: `f-${i}` }));
+const MoviesWord = "Movies".split("").map((l, i) => ({ letter: l, id: `m-${i}` }));
 
 export const AppLoader = () => {
   const [loading, setLoading] = useState(true);
@@ -54,7 +54,7 @@ export const AppLoader = () => {
             filter: 'blur(20px)',
             transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } 
           }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050505] overflow-hidden"
+          className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#050505] overflow-hidden"
         >
           {/* Animated Background Glow */}
           <motion.div 
@@ -70,7 +70,7 @@ export const AppLoader = () => {
               initial={{ scale: 0, rotate: -180, opacity: 0 }}
               animate={{ scale: 1, rotate: 0, opacity: 1 }}
               transition={{ duration: 1.2, type: "spring", bounce: 0.4 }}
-              className="relative flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-accent-red to-red-900 shadow-[0_0_40px_rgba(239,68,68,0.5)] border border-white/20 mb-10"
+              className="relative flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-linear-to-br from-accent-red to-red-900 shadow-[0_0_40px_rgba(239,68,68,0.5)] border border-white/20 mb-10"
             >
               <svg 
                 width="40" 
@@ -111,16 +111,16 @@ export const AppLoader = () => {
               className="flex items-center gap-3 md:gap-5 text-5xl md:text-7xl lg:text-[5.5rem] font-outfit font-black tracking-tighter"
             >
               <div className="flex text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
-                {FlicWord.map((letter, index) => (
-                  <motion.span key={index} variants={letterVariants} className="inline-block" style={{ transformStyle: 'preserve-3d' }}>
-                    {letter}
+                {FlicWord.map((item) => (
+                  <motion.span key={item.id} variants={letterVariants} className="inline-block" style={{ transformStyle: 'preserve-3d' }}>
+                    {item.letter}
                   </motion.span>
                 ))}
               </div>
               <div className="flex text-accent-red drop-shadow-[0_0_15px_rgba(239,68,68,0.4)]">
-                {MoviesWord.map((letter, index) => (
-                  <motion.span key={index} variants={letterVariants} className="inline-block" style={{ transformStyle: 'preserve-3d' }}>
-                    {letter}
+                {MoviesWord.map((item) => (
+                  <motion.span key={item.id} variants={letterVariants} className="inline-block" style={{ transformStyle: 'preserve-3d' }}>
+                    {item.letter}
                   </motion.span>
                 ))}
               </div>

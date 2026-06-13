@@ -3,7 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class ProgressService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async saveProgress(userId: string, data: any) {
     const {
@@ -52,8 +52,12 @@ export class ProgressService {
     });
   }
 
-  async getContinueWatching(userId: string, cursor?: string, limitStr?: string) {
-    const limit = limitStr ? parseInt(limitStr, 10) : 20;
+  async getContinueWatching(
+    userId: string,
+    cursor?: string,
+    limitStr?: string,
+  ) {
+    const limit = limitStr ? Number.parseInt(limitStr, 10) : 20;
     const items = await this.prisma.watchProgress.findMany({
       where: { userId },
       orderBy: { lastWatched: 'desc' },

@@ -1,13 +1,13 @@
 import React from 'react';
 
 export const SkeletonCard = () => (
-  <div className="w-full aspect-[2/3] rounded-lg skeleton-shimmer"></div>
+  <div className="w-full aspect-2/3 rounded-lg skeleton-shimmer"></div>
 );
 
 export const SkeletonRow = () => (
   <div className="flex gap-6 overflow-hidden px-6 md:px-12">
     {[1, 2, 3, 4, 5, 6].map((i) => (
-      <div key={i} className="flex-shrink-0 w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
+      <div key={i} className="shrink-0 w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
         <SkeletonCard />
       </div>
     ))}

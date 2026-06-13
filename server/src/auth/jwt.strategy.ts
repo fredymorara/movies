@@ -6,7 +6,7 @@ import { PrismaService } from '../prisma/prisma.service';
 
 const cookieExtractor = (req: Request) => {
   let token = null;
-  if (req && req.cookies) {
+  if (req?.cookies) {
     token = req.cookies['streamvault_token'];
   }
   return token;
@@ -14,9 +14,12 @@ const cookieExtractor = (req: Request) => {
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private prisma: PrismaService) {
+  constructor(private readonly prisma: PrismaService) {
     super({
-      jwtFromRequest: ExtractJwt.fromExtractors([cookieExtractor, ExtractJwt.fromAuthHeaderAsBearerToken()]),
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        cookieExtractor,
+        ExtractJwt.fromAuthHeaderAsBearerToken(),
+      ]),
       ignoreExpiration: false,
       secretOrKey: process.env.JWT_SECRET || 'super-secret-fallback-key',
     });
@@ -30,7 +33,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     if (!user) {
       throw new UnauthorizedException('User not found');
     }
-    
+
     // Passport attaches this return value to req.user
     return { userId: user.id, email: user.email, name: user.name };
   }

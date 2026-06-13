@@ -6,6 +6,6 @@ import { PrismaModule } from '../prisma/prisma.module';
 @Module({
   imports: [PrismaModule],
   controllers: [WatchlistController],
-  providers: [WatchlistService]
+  providers: [WatchlistService],
 })
 export class WatchlistModule {}

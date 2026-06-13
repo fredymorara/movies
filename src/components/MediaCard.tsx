@@ -50,7 +50,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
       onMouseEnter={handleMouseEnter}
     >
       {/* Sleek Glass Card */}
-      <div className="relative w-full aspect-[2/3] rounded-[1.5rem] overflow-hidden bg-bg-secondary border border-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-700 ease-[var(--ease-spring)] group-hover:-translate-y-2 group-hover:scale-[1.02] group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.03)] group-hover:border-white/10 group-active:scale-[0.98] group-active:translate-y-0">
+      <div className="relative w-full aspect-2/3 rounded-3xl overflow-hidden bg-bg-secondary border border-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-700 ease-spring group-hover:-translate-y-2 group-hover:scale-[1.02] group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.03)] group-hover:border-white/10 group-active:scale-[0.98] group-active:translate-y-0">
         
         {posterPath ? (
           <Image
@@ -58,7 +58,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
             alt={title}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
-            className="object-cover transition-transform duration-700 ease-[var(--ease-spring)] group-hover:scale-110"
+            className="object-cover transition-transform duration-700 ease-spring group-hover:scale-110"
             unoptimized={posterPath === null}
           />
         ) : (
@@ -68,8 +68,8 @@ export const MediaCard: React.FC<MediaCardProps> = ({
         )}
 
         {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-bg-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-[var(--ease-spring)] flex flex-col justify-end p-5">
-          <div className="transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-[50ms] ease-[var(--ease-spring)]">
+        <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-bg-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-spring flex flex-col justify-end p-5">
+          <div className="transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-50 ease-spring">
             <h3 className="text-white font-bold text-base md:text-lg line-clamp-2 leading-tight mb-2 tracking-tight">
               {title}
             </h3>
@@ -84,7 +84,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
 
         {/* Rating Badge (Always visible) */}
         {voteAverage > 0 && (
-          <div className="absolute top-3 right-3 shadow-2xl z-10 scale-90 origin-top-right transition-transform duration-500 ease-[var(--ease-spring)] group-hover:scale-100">
+          <div className="absolute top-3 right-3 shadow-2xl z-10 scale-90 origin-top-right transition-transform duration-500 ease-spring group-hover:scale-100">
             <RatingBadge rating={voteAverage} size="sm" />
           </div>
         )}

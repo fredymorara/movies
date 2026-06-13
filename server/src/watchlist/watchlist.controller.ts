@@ -1,4 +1,14 @@
-import { Controller, Post, Get, Delete, Body, Param, UseGuards, Request, Query } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Delete,
+  Body,
+  Param,
+  UseGuards,
+  Request,
+  Query,
+} from '@nestjs/common';
 import { WatchlistService } from './watchlist.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AddToWatchlistDto } from './dto/add-watchlist.dto';
@@ -9,7 +19,11 @@ export class WatchlistController {
   constructor(private readonly watchlistService: WatchlistService) {}
 
   @Get()
-  async getWatchlist(@Request() req: any, @Query('cursor') cursor?: string, @Query('limit') limit?: string) {
+  async getWatchlist(
+    @Request() req: any,
+    @Query('cursor') cursor?: string,
+    @Query('limit') limit?: string,
+  ) {
     return this.watchlistService.getWatchlist(req.user.userId, cursor, limit);
   }
 
@@ -24,6 +38,10 @@ export class WatchlistController {
     @Param('mediaType') mediaType: string,
     @Param('tmdbId') tmdbId: string,
   ) {
-    return this.watchlistService.removeFromWatchlist(req.user.userId, Number(tmdbId), mediaType);
+    return this.watchlistService.removeFromWatchlist(
+      req.user.userId,
+      Number(tmdbId),
+      mediaType,
+    );
   }
 }

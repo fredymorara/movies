@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       getTrending('tv', 'week')
     ]);
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const movieRoutes: MetadataRoute.Sitemap = trendingMovies.results.slice(0, 50).map((movie: any) => ({
       url: `${siteUrl}/movie/${movie.id}`,
       lastModified: new Date(),
@@ -25,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     }));
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const tvRoutes: MetadataRoute.Sitemap = trendingTv.results.slice(0, 50).map((tv: any) => ({
       url: `${siteUrl}/tv/${tv.id}`,
       lastModified: new Date(),

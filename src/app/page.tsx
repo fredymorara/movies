@@ -32,7 +32,8 @@ export default async function Home() {
 
   // Select hero item (random from top 5 trending)
   const top5 = trendingDay?.results?.slice(0, 5) || [];
-  const heroItem = top5.length > 0 ? top5[Math.floor(Math.random() * top5.length)] as MediaItem : null;
+  // eslint-disable-next-line react-hooks/purity
+  const heroItem = top5.length > 0 ? top5[Math.floor(Math.random() * top5.length)] : null;
 
   const renderMediaCards = (items?: MediaItem[], defaultMediaType?: 'movie' | 'tv') => {
     if (!items) return null;

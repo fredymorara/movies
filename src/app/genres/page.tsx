@@ -5,6 +5,14 @@ import Link from 'next/link';
 import { useGenres } from '@/hooks/useTMDB';
 import { Genre } from '@/lib/tmdb-types';
 
+const SkeletonGrid = () => (
+  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+    {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+      <div key={n} className="h-32 md:h-40 rounded-xl skeleton-shimmer"></div>
+    ))}
+  </div>
+);
+
 export default function GenresPage() {
   const { data: movieData, isLoading: isLoadingMovies } = useGenres('movie');
   const { data: tvData, isLoading: isLoadingTv } = useGenres('tv');
@@ -36,7 +44,7 @@ export default function GenresPage() {
           href={`/genre/${type}/all`}
           className="group relative h-32 md:h-40 rounded-xl overflow-hidden bg-bg-secondary border border-border hover:border-white/40 hover:scale-105 transition-all duration-300 flex items-center justify-center shadow-lg"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-zinc-800/50 to-zinc-600/50 group-hover:opacity-80 transition-opacity"></div>
+          <div className="absolute inset-0 bg-linear-to-br from-zinc-800/50 to-zinc-600/50 group-hover:opacity-80 transition-opacity"></div>
           <h3 className="relative z-10 text-xl md:text-2xl font-bold text-white tracking-wide">
             All {type === 'movie' ? 'Movies' : 'TV Shows'}
           </h3>
@@ -48,7 +56,7 @@ export default function GenresPage() {
             href={`/genre/${type}/${genre.id}`}
             className="group relative h-32 md:h-40 rounded-xl overflow-hidden bg-bg-secondary border border-border hover:border-white/40 hover:scale-105 transition-all duration-300 flex items-center justify-center shadow-lg"
           >
-            <div className={`absolute inset-0 bg-gradient-to-br ${getGradientForId(genre.id)} group-hover:opacity-100 opacity-70 transition-opacity`}></div>
+            <div className={`absolute inset-0 bg-linear-to-br ${getGradientForId(genre.id)} group-hover:opacity-100 opacity-70 transition-opacity`}></div>
             <h3 className="relative z-10 text-xl md:text-2xl font-bold text-white tracking-wide group-hover:scale-110 transition-transform text-center px-4">
               {genre.name}
             </h3>
@@ -58,13 +66,6 @@ export default function GenresPage() {
     );
   };
 
-  const SkeletonGrid = () => (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-      {[...Array(8)].map((_, i) => (
-        <div key={i} className="h-32 md:h-40 rounded-xl skeleton-shimmer"></div>
-      ))}
-    </div>
-  );
 
   return (
     <div className="min-h-screen pt-24 pb-16 max-w-7xl mx-auto px-4 md:px-8">

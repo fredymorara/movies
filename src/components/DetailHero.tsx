@@ -72,12 +72,12 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             fill
             priority
             sizes="100vw"
-            className="object-cover object-top opacity-30 mix-blend-screen scale-105 group-hover:scale-110 transition-transform duration-1000 ease-[var(--ease-spring)]"
+            className="object-cover object-top opacity-30 mix-blend-screen scale-105 group-hover:scale-110 transition-transform duration-1000 ease-spring"
           />
           {/* Radial Mesh Gradients */}
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary" />
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
-          <div className="absolute inset-0 z-0 bg-gradient-to-t from-bg-primary via-bg-primary/50 to-transparent opacity-90" />
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary" />
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
+          <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/50 to-transparent opacity-90" />
         </div>
       )}
 
@@ -86,9 +86,9 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
         <div className="flex flex-col md:flex-row gap-10 lg:gap-16 items-center md:items-start animate-slide-up" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>
           
           {/* Poster (Double-Bezel) */}
-          <div className="flex-shrink-0 w-[220px] md:w-[320px] relative outline-none perspective-1000">
-            <div className="bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5),_0_0_20px_rgba(255,255,255,0.05)] transform transition-transform duration-700 hover:rotate-y-6 hover:-translate-y-2 ease-[var(--ease-spring)]">
-              <div className="relative w-full aspect-[2/3] rounded-[calc(2rem-0.5rem)] overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+          <div className="shrink-0 w-[220px] md:w-[320px] relative outline-none perspective-1000">
+            <div className="bg-white/5 p-2 rounded-4xl border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.05)] transform transition-transform duration-700 hover:rotate-y-6 hover:-translate-y-2 ease-spring">
+              <div className="relative w-full aspect-2/3 rounded-3xl overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
                 {posterPath ? (
                   <Image
                     src={getImageUrl(posterPath, 'w500')}
@@ -126,7 +126,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
               
               <div className="flex flex-col md:flex-row gap-3 md:gap-5 text-sm font-medium">
                 <div className="flex items-center justify-center gap-3 text-zinc-300">
-                  <span className="capitalize px-2 py-0.5 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
+                  <span className="px-2 py-0.5 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
                     {mediaType}
                   </span>
                   {runtime && <span>• {formatRuntime(runtime)}</span>}

@@ -11,7 +11,7 @@ const CommentsSection = dynamic(() => import('@/components/CommentsSection').the
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
-import { SkeletonDetail, SkeletonRow } from '@/components/SkeletonLoader';
+import { SkeletonDetail } from '@/components/SkeletonLoader';
 import { MediaItem } from '@/lib/tmdb-types';
 
 export default function MoviePage() {
@@ -45,7 +45,7 @@ export default function MoviePage() {
         <div className="text-center">
           <h1 className="text-2xl font-bold text-accent-red mb-4">Error Loading Movie</h1>
           <button 
-            onClick={() => window.history.back()}
+            onClick={() => globalThis.window.history.back()}
             className="px-6 py-2 bg-bg-secondary hover:bg-bg-hover text-white rounded transition-colors"
           >
             Go Back
@@ -77,7 +77,7 @@ export default function MoviePage() {
           {isAvailable === false && (
             <div className="w-full max-w-5xl mx-auto mb-10">
               <div className="glass-panel border-orange-500/20 bg-orange-500/5 text-orange-200/90 rounded-2xl p-5 flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center shrink-0">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
                     <line x1="12" y1="9" x2="12" y2="13"></line>

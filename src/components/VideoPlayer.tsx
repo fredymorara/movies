@@ -32,14 +32,15 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   );
   
   // Store the initial timestamp to prevent the embedUrl from changing during playback
-  const initialTimestampRef = React.useRef(previousProgress?.timestamp);
+  const [initialTimestamp, setInitialTimestamp] = useState<number | undefined>(previousProgress?.timestamp);
   const hasAddedRef = React.useRef(!!previousProgress);
   
   // Update the initial timestamp and hasAddedRef if watchHistory loads asynchronously, but ONLY if we haven't started playing
   useEffect(() => {
     if (!isPlaying) {
       if (previousProgress?.timestamp !== undefined) {
-        initialTimestampRef.current = previousProgress.timestamp;
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setInitialTimestamp(previousProgress.timestamp);
       }
       hasAddedRef.current = !!previousProgress;
     }
@@ -52,71 +53,79 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       tmdbId, 
       season, 
       episode,
-      timestamp: initialTimestampRef.current 
+      timestamp: initialTimestamp 
     });
-  }, [mediaType, tmdbId, season, episode, selectedAdapter]);
+  }, [mediaType, tmdbId, season, episode, selectedAdapter, initialTimestamp]);
   
   const isPlaceholder = !embedUrl || selectedAdapter.name === 'placeholder';
 
   useEffect(() => {
     if (!isPlaying || isPlaceholder) return;
 
+    const handleVideasyMessage = (data: { progress?: number, timestamp?: number, duration?: number }) => {
+      if (!data || typeof data.progress !== 'number') return;
+      
+      if (hasAddedRef.current) {
+        updateProgress(tmdbId, mediaType, data.progress, data.timestamp, data.duration);
+      } else {
+        addToHistory({
+          id: tmdbId,
+          mediaType,
+          title: title || 'Unknown Title',
+          posterPath: posterPath,
+          progress: data.progress,
+          timestamp: data.timestamp,
+          duration: data.duration,
+          season: season,
+          episode: episode,
+          lastWatched: new Date().toISOString(),
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        } as any);
+        hasAddedRef.current = true;
+      }
+    };
+
+    const handleVidnestMessage = (data: { type?: string, data?: { event?: string, currentTime?: number, duration?: number } }) => {
+      if (data?.type !== 'PLAYER_EVENT') return;
+      
+      const { event: eventType, currentTime, duration } = data.data;
+      const isProgressEvent = eventType === 'timeupdate' || eventType === 'seeked' || eventType === 'pause';
+      
+      if (isProgressEvent && currentTime && duration) {
+        const progressPct = (currentTime / duration) * 100;
+        
+        if (hasAddedRef.current) {
+          updateProgress(tmdbId, mediaType, progressPct, currentTime, duration);
+        } else {
+          addToHistory({
+            id: tmdbId,
+            mediaType,
+            title: title || 'Unknown Title',
+            posterPath: posterPath,
+            progress: progressPct,
+            timestamp: currentTime,
+            duration: duration,
+            season: season,
+            episode: episode,
+            lastWatched: new Date().toISOString(),
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          } as any);
+          hasAddedRef.current = true;
+        }
+      }
+    };
+
     const handleMessage = (event: MessageEvent) => {
       try {
         const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
         
-        if (selectedAdapter.name === 'videasy') {
-          if (event.origin !== 'https://player.videasy.net') return;
-          
-          if (data && typeof data.progress === 'number') {
-            if (!hasAddedRef.current) {
-              addToHistory({
-                id: tmdbId,
-                mediaType,
-                title: title || 'Unknown Title',
-                posterPath: posterPath,
-                progress: data.progress,
-                timestamp: data.timestamp,
-                duration: data.duration,
-                season: season,
-                episode: episode,
-                lastWatched: new Date().toISOString(),
-              } as any);
-              hasAddedRef.current = true;
-            } else {
-              updateProgress(tmdbId, mediaType, data.progress, data.timestamp, data.duration);
-            }
-          }
-        } else if (selectedAdapter.name === 'vidnest') {
-          if (event.origin !== 'https://vidnest.fun') return;
-          
-          if (data?.type === 'PLAYER_EVENT') {
-            const { event: eventType, currentTime, duration } = data.data;
-            if ((eventType === 'timeupdate' || eventType === 'seeked' || eventType === 'pause') && currentTime && duration) {
-              const progressPct = (currentTime / duration) * 100;
-              
-              if (!hasAddedRef.current) {
-                addToHistory({
-                  id: tmdbId,
-                  mediaType,
-                  title: title || 'Unknown Title',
-                  posterPath: posterPath,
-                  progress: progressPct,
-                  timestamp: currentTime,
-                  duration: duration,
-                  season: season,
-                  episode: episode,
-                  lastWatched: new Date().toISOString(),
-                } as any);
-                hasAddedRef.current = true;
-              } else {
-                updateProgress(tmdbId, mediaType, progressPct, currentTime, duration);
-              }
-            }
-          }
+        if (selectedAdapter.name === 'videasy' && event.origin === 'https://player.videasy.net') {
+          handleVideasyMessage(data);
+        } else if (selectedAdapter.name === 'vidnest' && event.origin === 'https://vidnest.fun') {
+          handleVidnestMessage(data);
         }
       } catch (err) {
-        // Ignore parsing errors
+        console.error('Failed to parse player message:', err);
       }
     };
 
@@ -147,17 +156,17 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     return (
       <div className="w-full">
         {renderSourceSelector()}
-        <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-[2rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-[var(--ease-spring)] group hover:-translate-y-2">
-          <div className="relative w-full aspect-video rounded-[calc(2rem-0.5rem)] overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center">
+        <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring group hover:-translate-y-2">
+          <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center">
             
             {/* Subtle background glow */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(239,68,68,0.1)_0%,_#0a0a0a_70%)] opacity-50"></div>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.1)_0%,#0a0a0a_70%)] opacity-50"></div>
             
             {/* Central Play Button Area */}
             <div className="relative z-10 flex flex-col items-center">
               <button 
                 onClick={() => setIsPlaying(true)}
-                className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border border-accent-red/30 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 transition-all duration-700 ease-[var(--ease-spring)] relative"
+                className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border border-accent-red/30 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 transition-all duration-700 ease-spring relative"
               >
                 <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl"></div>
                 <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-accent-red text-white flex items-center justify-center pl-1 shadow-[0_0_30px_rgba(239,68,68,0.6)]">
@@ -175,7 +184,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 </p>
                 </div>
               ) : (
-                <h3 className="text-2xl md:text-3xl font-black text-white opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform translate-y-4 group-hover:translate-y-0 ease-[var(--ease-spring)]">
+                <h3 className="text-2xl md:text-3xl font-black text-white opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform translate-y-4 group-hover:translate-y-0 ease-spring">
                   Play {title || (mediaType === 'movie' ? 'Movie' : 'Episode')}
                 </h3>
               )}
@@ -190,13 +199,12 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div className="w-full animate-fade-in">
       {renderSourceSelector()}
-      <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-[2rem] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),_0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-[var(--ease-spring)]">
-        <div className="relative w-full aspect-video rounded-[calc(2rem-0.5rem)] overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+      <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring">
+        <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
           <iframe
             src={embedUrl}
             title={title || "Video Player"}
-            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-            frameBorder="0"
+            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
             allowFullScreen
             allow="encrypted-media"
           ></iframe>

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
 import type { WatchProgress as ContinueWatchingItem } from './tmdb-types';
 
 const STORAGE_KEY = 'flic_movies_continue_watching';
@@ -16,7 +16,7 @@ interface ContinueWatchingContextValue {
 const ContinueWatchingContext = createContext<ContinueWatchingContextValue | null>(null);
 
 function loadItems(): ContinueWatchingItem[] {
-  if (typeof window === 'undefined') return [];
+  if (globalThis.window === undefined) return [];
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? JSON.parse(raw) : [];
@@ -26,7 +26,7 @@ function loadItems(): ContinueWatchingItem[] {
 }
 
 function saveItems(items: ContinueWatchingItem[]) {
-  if (typeof window === 'undefined') return;
+  if (globalThis.window === undefined) return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   } catch {
@@ -34,10 +34,11 @@ function saveItems(items: ContinueWatchingItem[]) {
   }
 }
 
-export function ContinueWatchingProvider({ children }: { children: ReactNode }) {
+export function ContinueWatchingProvider({ children }: { readonly children: ReactNode }) {
   const [items, setItems] = useState<ContinueWatchingItem[]>([]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setItems(loadItems());
   }, []);
 
@@ -67,8 +68,10 @@ export function ContinueWatchingProvider({ children }: { children: ReactNode }) 
     saveItems([]);
   }, []);
 
+  const value = useMemo(() => ({ items, addOrUpdate, remove, clear }), [items, addOrUpdate, remove, clear]);
+
   return (
-    <ContinueWatchingContext.Provider value={{ items, addOrUpdate, remove, clear }}>
+    <ContinueWatchingContext.Provider value={value}>
       {children}
     </ContinueWatchingContext.Provider>
   );

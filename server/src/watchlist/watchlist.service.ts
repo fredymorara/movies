@@ -4,10 +4,10 @@ import { AddToWatchlistDto } from './dto/add-watchlist.dto';
 
 @Injectable()
 export class WatchlistService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async getWatchlist(userId: string, cursor?: string, limitStr?: string) {
-    const limit = limitStr ? parseInt(limitStr, 10) : 20;
+    const limit = limitStr ? Number.parseInt(limitStr, 10) : 20;
     const items = await this.prisma.watchlistItem.findMany({
       where: { userId },
       orderBy: { createdAt: 'desc' },

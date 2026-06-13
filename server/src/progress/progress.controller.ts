@@ -1,4 +1,14 @@
-import { Controller, Post, Get, Delete, Body, Param, UseGuards, Request, Query } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Delete,
+  Body,
+  Param,
+  UseGuards,
+  Request,
+  Query,
+} from '@nestjs/common';
 import { ProgressService } from './progress.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
@@ -13,8 +23,16 @@ export class ProgressController {
   }
 
   @Get()
-  async getContinueWatching(@Request() req: any, @Query('cursor') cursor?: string, @Query('limit') limit?: string) {
-    return this.progressService.getContinueWatching(req.user.userId, cursor, limit);
+  async getContinueWatching(
+    @Request() req: any,
+    @Query('cursor') cursor?: string,
+    @Query('limit') limit?: string,
+  ) {
+    return this.progressService.getContinueWatching(
+      req.user.userId,
+      cursor,
+      limit,
+    );
   }
 
   @Get(':tmdbId')

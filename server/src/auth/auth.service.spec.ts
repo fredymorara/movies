@@ -8,7 +8,6 @@ import { PrismaService } from '../prisma/prisma.service';
 describe('AuthService', () => {
   let service: AuthService;
   let prisma: PrismaService;
-  let jwt: JwtService;
 
   const mockPrisma = {
     user: {
@@ -33,27 +32,36 @@ describe('AuthService', () => {
 
     service = module.get<AuthService>(AuthService);
     prisma = module.get<PrismaService>(PrismaService);
-    jwt = module.get<JwtService>(JwtService);
 
     jest.clearAllMocks();
   });
 
   describe('register', () => {
     it('should successfully register a new user', async () => {
-      const dto = { email: 'test@test.com', password: 'password123', name: 'Test User' };
+      const dto = {
+        email: 'test@test.com',
+        password: 'password123',
+        name: 'Test User',
+      };
       mockPrisma.user.findUnique.mockResolvedValue(null);
       mockPrisma.user.create.mockResolvedValue({ id: '1', ...dto });
 
       const result = await service.register(dto);
 
-      expect(prisma.user.findUnique).toHaveBeenCalledWith({ where: { email: dto.email } });
+      expect(prisma.user.findUnique).toHaveBeenCalledWith({
+        where: { email: dto.email },
+      });
       expect(prisma.user.create).toHaveBeenCalled();
       expect(result.access_token).toBe('test-token');
       expect(result.user.email).toBe(dto.email);
     });
 
     it('should throw ConflictException if email exists', async () => {
-      const dto = { email: 'test@test.com', password: 'password123', name: 'Test User' };
+      const dto = {
+        email: 'test@test.com',
+        password: 'password123',
+        name: 'Test User',
+      };
       mockPrisma.user.findUnique.mockResolvedValue({ id: '1', ...dto });
 
       await expect(service.register(dto)).rejects.toThrow(ConflictException);
@@ -64,7 +72,7 @@ describe('AuthService', () => {
     it('should successfully login user', async () => {
       const dto = { email: 'test@test.com', password: 'password123' };
       const hashedPassword = await bcrypt.hash(dto.password, 1);
-      
+
       mockPrisma.user.findUnique.mockResolvedValue({
         id: '1',
         email: dto.email,
@@ -80,7 +88,7 @@ describe('AuthService', () => {
     it('should throw UnauthorizedException on invalid password', async () => {
       const dto = { email: 'test@test.com', password: 'wrongpassword' };
       const hashedPassword = await bcrypt.hash('password123', 1);
-      
+
       mockPrisma.user.findUnique.mockResolvedValue({
         id: '1',
         email: dto.email,

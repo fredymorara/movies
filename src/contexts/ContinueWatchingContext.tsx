@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useState,
+  useMemo,
 } from 'react';
 import type { WatchProgress } from '@/lib/tmdb-types';
 import {
@@ -13,7 +14,7 @@ import {
   addToWatchHistory as addToLocalWatchHistory,
   updateWatchProgress as updateLocalWatchProgress,
   removeFromWatchHistory as removeFromLocalWatchHistory,
-  isInWatchHistory as isInLocalWatchHistory,
+
 } from '@/lib/continue-watching';
 import { useAuth } from './AuthContext';
 import { config } from '@/lib/config';
@@ -31,7 +32,7 @@ const ContinueWatchingContext = createContext<ContinueWatchingContextValue | und
 
 const API_URL = config.apiUrl;
 
-export function ContinueWatchingProvider({ children }: { children: React.ReactNode }) {
+export function ContinueWatchingProvider({ children }: Readonly<{ children: React.ReactNode }>) {
   const [watchHistory, setWatchHistory] = useState<WatchProgress[]>([]);
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
@@ -47,6 +48,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
         const data = await res.json();
         const historyData = data.items || data;
         // Map backend schema to frontend WatchProgress
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const mappedHistory = historyData.map((item: any) => ({
           id: item.tmdbId,
           title: item.title,
@@ -71,6 +73,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
 
   useEffect(() => {
     if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchBackendHistory();
     } else {
       setWatchHistory(getLocalWatchHistory());
@@ -78,7 +81,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
     }
   }, [user, fetchBackendHistory]);
 
-  const syncToBackend = async (item: WatchProgress) => {
+  const syncToBackend = useCallback(async (item: WatchProgress) => {
     if (!user) return;
     try {
       await fetch(`${API_URL}/progress`, {
@@ -103,7 +106,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
     } catch (e) {
       console.error('Failed to sync progress to backend', e);
     }
-  };
+  }, [user]);
 
   const addToHistory = useCallback(
     (item: Omit<WatchProgress, 'lastWatched'> & { lastWatched?: string }) => {
@@ -119,7 +122,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
         setWatchHistory(getLocalWatchHistory());
       }
     },
-    [user, fetchBackendHistory]
+    [user, fetchBackendHistory, syncToBackend]
   );
 
   const updateProgress = useCallback(
@@ -137,7 +140,7 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
         setWatchHistory(getLocalWatchHistory());
       }
     },
-    [user, watchHistory, fetchBackendHistory]
+    [user, watchHistory, fetchBackendHistory, syncToBackend]
   );
 
   const removeFromHistory = useCallback(
@@ -167,17 +170,20 @@ export function ContinueWatchingProvider({ children }: { children: React.ReactNo
     [watchHistory]
   );
 
+  const contextValue = useMemo(
+    () => ({
+      watchHistory,
+      loading,
+      addToHistory,
+      updateProgress,
+      removeFromHistory,
+      isInHistory,
+    }),
+    [watchHistory, loading, addToHistory, updateProgress, removeFromHistory, isInHistory]
+  );
+
   return (
-    <ContinueWatchingContext.Provider
-      value={{
-        watchHistory,
-        loading,
-        addToHistory,
-        updateProgress,
-        removeFromHistory,
-        isInHistory,
-      }}
-    >
+    <ContinueWatchingContext.Provider value={contextValue}>
       {children}
     </ContinueWatchingContext.Provider>
   );

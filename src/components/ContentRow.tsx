@@ -37,7 +37,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
 
   const memoizedChildren = React.useMemo(() => {
     return React.Children.map(children, (child) => (
-      <div className="flex-shrink-0 snap-start w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
+      <div className="shrink-0 snap-start w-[160px] sm:w-[180px] md:w-[220px] lg:w-[260px]">
         {child}
       </div>
     ));
@@ -54,7 +54,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         {showLeftArrow && (
           <button 
             onClick={() => scroll('left')}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 ease-[var(--ease-spring)] hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 ease-spring hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
             aria-label="Scroll left"
           >
             <ChevronLeft size={28} className="text-white pr-1" />
@@ -62,7 +62,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         )}
 
         {/* Left Fade Mask */}
-        <div className={`absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-r from-[#030305] to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showLeftArrow ? 'opacity-100' : 'opacity-0'}`} />
+        <div className={`absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-linear-to-r from-bg-primary to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showLeftArrow ? 'opacity-100' : 'opacity-0'}`} />
 
         {/* Scroll Container */}
         <div 
@@ -74,13 +74,13 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         </div>
 
         {/* Right Fade Mask */}
-        <div className={`absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-l from-[#030305] to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showRightArrow ? 'opacity-100' : 'opacity-0'}`} />
+        <div className={`absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-linear-to-l from-bg-primary to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showRightArrow ? 'opacity-100' : 'opacity-0'}`} />
 
         {/* Right Arrow */}
         {showRightArrow && (
           <button 
             onClick={() => scroll('right')}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 ease-[var(--ease-spring)] hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 ease-spring hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
             aria-label="Scroll right"
           >
             <ChevronRight size={28} className="text-white pl-1" />

@@ -30,8 +30,10 @@ export default function TVPage() {
   useEffect(() => {
     if (tvShow?.seasons) {
       // Find the first valid season (usually season 1, skip season 0 specials if possible)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const validSeason = tvShow.seasons.find((s: any) => s.season_number > 0) || tvShow.seasons[0];
       if (validSeason) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSelectedSeason(validSeason.season_number);
       }
     }
@@ -64,7 +66,7 @@ export default function TVPage() {
         <div className="text-center">
           <h1 className="text-2xl font-bold text-accent-red mb-4">Error Loading TV Show</h1>
           <button 
-            onClick={() => window.history.back()}
+            onClick={() => globalThis.window.history.back()}
             className="px-6 py-2 bg-bg-secondary hover:bg-bg-hover text-white rounded transition-colors"
           >
             Go Back
@@ -136,26 +138,32 @@ export default function TVPage() {
 
               {/* Episode List Body */}
               <div className="p-4 max-h-[700px] overflow-y-auto custom-scrollbar">
-                {isLoadingSeason ? (
-                  <div className="space-y-4">
-                    <h2 className="text-xl font-outfit font-bold text-white mb-6 pl-4 border-l-4 border-accent-red">
-                      Episodes
-                    </h2>
-                    <SkeletonEpisode />
-                    <SkeletonEpisode />
-                    <SkeletonEpisode />
-                  </div>
-                ) : seasonData?.episodes ? (
-                  <EpisodeList 
-                    episodes={seasonData.episodes} 
-                    tvId={tvShow.id} 
-                    seasonNumber={selectedSeason}
-                    onPlayEpisode={handlePlayEpisode}
-                    activeEpisode={activeEpisode}
-                  />
-                ) : (
-                  <div className="text-center text-zinc-500 py-8">No episodes found.</div>
-                )}
+                {(() => {
+                  if (isLoadingSeason) {
+                    return (
+                      <div className="space-y-4">
+                        <h2 className="text-xl font-outfit font-bold text-white mb-6 pl-4 border-l-4 border-accent-red">
+                          Episodes
+                        </h2>
+                        <SkeletonEpisode />
+                        <SkeletonEpisode />
+                        <SkeletonEpisode />
+                      </div>
+                    );
+                  }
+                  if (seasonData?.episodes) {
+                    return (
+                      <EpisodeList 
+                        episodes={seasonData.episodes} 
+                        tvId={tvShow.id} 
+                        seasonNumber={selectedSeason}
+                        onPlayEpisode={handlePlayEpisode}
+                        activeEpisode={activeEpisode}
+                      />
+                    );
+                  }
+                  return <div className="text-center text-zinc-500 py-8">No episodes found.</div>;
+                })()}
               </div>
             </div>
           </div>

@@ -14,7 +14,6 @@ interface HeroSectionProps {
   backdropPath: string | null;
   voteAverage: number;
   mediaType: 'movie' | 'tv';
-  genreNames?: string[];
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -24,7 +23,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   backdropPath,
   voteAverage,
   mediaType,
-  genreNames = [],
 }) => {
   const href = `/${mediaType}/${id}`;
 
@@ -39,12 +37,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-60 mix-blend-screen transition-transform duration-1000 ease-[var(--ease-spring)] group-hover:scale-105"
+            className="object-cover opacity-60 mix-blend-screen transition-transform duration-1000 ease-spring group-hover:scale-105"
           />
           {/* Radial Mesh Gradients */}
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary" />
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
-          <div className="absolute inset-0 z-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent opacity-80" />
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary" />
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
+          <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-transparent to-transparent opacity-80" />
         </div>
       )}
 
@@ -78,20 +76,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="flex flex-wrap items-center gap-4">
             <Link 
               href={href}
-              className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-500 ease-[var(--ease-spring)] active:scale-[0.98] shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100"
+              className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-500 ease-spring active:scale-[0.98] shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100"
             >
               <span className="text-sm uppercase tracking-wide">Watch Now</span>
-              <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-500 ease-[var(--ease-spring)] group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
+              <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-500 ease-spring group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
                 <Play fill="currentColor" size={18} className="ml-0.5" />
               </div>
             </Link>
             
             <Link 
               href={href}
-              className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white/5 backdrop-blur-xl text-white rounded-full font-bold transition-all duration-500 ease-[var(--ease-spring)] border border-white/10 active:scale-[0.98] hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
+              className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white/5 backdrop-blur-xl text-white rounded-full font-bold transition-all duration-500 ease-spring border border-white/10 active:scale-[0.98] hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
             >
               <span className="text-sm uppercase tracking-wide">Details</span>
-              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center transition-transform duration-500 ease-[var(--ease-spring)] group-hover:bg-white/20 group-hover:translate-x-1 group-hover:scale-105">
+              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center transition-transform duration-500 ease-spring group-hover:bg-white/20 group-hover:translate-x-1 group-hover:scale-105">
                 <Info size={18} />
               </div>
             </Link>

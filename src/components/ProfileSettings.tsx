@@ -25,7 +25,7 @@ export const ProfileSettings = () => {
     setStatus({ type: null, message: '' });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
     if (formData.password && formData.password !== formData.confirmPassword) {
@@ -36,6 +36,7 @@ export const ProfileSettings = () => {
     setLoading(true);
     setStatus({ type: null, message: '' });
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const dataToUpdate: any = {};
     if (formData.name !== user.name) dataToUpdate.name = formData.name;
     if (formData.email !== user.email) dataToUpdate.email = formData.email;
@@ -80,8 +81,9 @@ export const ProfileSettings = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-400 block">Username</label>
+              <label htmlFor="name" className="text-sm font-medium text-zinc-400 block">Username</label>
               <input
+                id="name"
                 type="text"
                 name="name"
                 value={formData.name}
@@ -92,11 +94,12 @@ export const ProfileSettings = () => {
             </div>
             
             <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-400 block flex justify-between">
+              <label htmlFor="avatarUrl" className="text-sm font-medium text-zinc-400 flex justify-between">
                 <span>Avatar URL</span>
                 <span className="text-xs text-zinc-600">(Optional)</span>
               </label>
               <input
+                id="avatarUrl"
                 type="url"
                 name="avatarUrl"
                 value={formData.avatarUrl}
@@ -112,8 +115,9 @@ export const ProfileSettings = () => {
           <h3 className="text-lg font-bold text-white pb-2 border-b border-white/5">Private Information</h3>
           
           <div className="space-y-2">
-            <label className="text-sm font-medium text-zinc-400 block">Email Address</label>
+            <label htmlFor="email" className="text-sm font-medium text-zinc-400 block">Email Address</label>
             <input
+              id="email"
               type="email"
               name="email"
               value={formData.email}
@@ -126,12 +130,13 @@ export const ProfileSettings = () => {
 
         <div className="glass-panel p-6 rounded-2xl space-y-4">
           <h3 className="text-lg font-bold text-white pb-2 border-b border-white/5">Change Password</h3>
-          <p className="text-xs text-zinc-500 mb-4">Leave blank if you don't want to change your password.</p>
+          <p className="text-xs text-zinc-500 mb-4">Leave blank if you don&apos;t want to change your password.</p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-400 block">New Password</label>
+              <label htmlFor="password" className="text-sm font-medium text-zinc-400 block">New Password</label>
               <input
+                id="password"
                 type="password"
                 name="password"
                 value={formData.password}
@@ -143,8 +148,9 @@ export const ProfileSettings = () => {
             </div>
             
             <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-400 block">Confirm New Password</label>
+              <label htmlFor="confirmPassword" className="text-sm font-medium text-zinc-400 block">Confirm New Password</label>
               <input
+                id="confirmPassword"
                 type="password"
                 name="confirmPassword"
                 value={formData.confirmPassword}

@@ -4,7 +4,7 @@ import React from 'react';
 import { useWatchlist } from '@/hooks/useWatchlist';
 import Link from 'next/link';
 import { MediaCard } from './MediaCard';
-import { Loader2, Bookmark, X } from 'lucide-react';
+import { Bookmark, X } from 'lucide-react';
 import { SkeletonGrid } from './SkeletonLoader';
 
 export const WatchlistGrid = () => {
@@ -32,7 +32,7 @@ export const WatchlistGrid = () => {
         </div>
         <h2 className="text-2xl font-outfit font-bold text-white mb-3">Your Watchlist is Empty</h2>
         <p className="text-zinc-400 max-w-md mx-auto mb-8">
-          You haven't saved any movies or TV shows yet. Explore our catalog and add items you want to watch later!
+          You haven&apos;t saved any movies or TV shows yet. Explore our catalog and add items you want to watch later!
         </p>
         <Link 
           href="/"

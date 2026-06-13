@@ -1,4 +1,12 @@
-import { Controller, Post, Body, Get, UseGuards, Request, Res } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  Get,
+  UseGuards,
+  Request,
+  Res,
+} from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { AuthService } from './auth.service';
@@ -13,7 +21,10 @@ export class AuthController {
 
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   @Post('register')
-  async register(@Body() body: RegisterDto, @Res({ passthrough: true }) res: Response) {
+  async register(
+    @Body() body: RegisterDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const result = await this.authService.register(body);
     res.cookie('streamvault_token', result.access_token, {
       httpOnly: true,
@@ -26,7 +37,10 @@ export class AuthController {
 
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   @Post('login')
-  async login(@Body() body: LoginDto, @Res({ passthrough: true }) res: Response) {
+  async login(
+    @Body() body: LoginDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const result = await this.authService.login(body);
     res.cookie('streamvault_token', result.access_token, {
       httpOnly: true,
@@ -38,7 +52,7 @@ export class AuthController {
   }
 
   @Post('logout')
-  async logout(@Res({ passthrough: true }) res: Response) {
+  logout(@Res({ passthrough: true }) res: Response) {
     res.clearCookie('streamvault_token', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -56,7 +70,11 @@ export class AuthController {
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   @UseGuards(JwtAuthGuard)
   @Post('profile') // Use Post since some clients struggle with PUT payload
-  async updateProfile(@Request() req: any, @Body() body: UpdateProfileDto, @Res({ passthrough: true }) res: Response) {
+  async updateProfile(
+    @Request() req: any,
+    @Body() body: UpdateProfileDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const result = await this.authService.updateProfile(req.user.userId, body);
     if (result.access_token) {
       res.cookie('streamvault_token', result.access_token, {

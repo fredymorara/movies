@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import type {
   TMDBPaginatedResponse,
   Movie,
@@ -19,7 +19,7 @@ async function fetchFromAPI<T>(
   path: string,
   params?: Record<string, string>
 ): Promise<T> {
-  const url = new URL(`/api/tmdb${path}`, window.location.origin);
+  const url = new URL(`/api/tmdb${path}`, globalThis.window.location.origin);
   if (params) {
     Object.entries(params).forEach(([key, value]) =>
       url.searchParams.append(key, value)
