@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { Play } from 'lucide-react';
-import { availableAdapters, activeAdapter as defaultAdapter } from '@/lib/player-adapters';
-import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
+import { useMovieDetails, useTVDetails } from '@/hooks/useTMDB';
 
 interface VideoPlayerProps {
   mediaType: 'movie' | 'tv';
@@ -17,163 +16,24 @@ interface VideoPlayerProps {
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   mediaType,
   tmdbId,
-  season,
-  episode,
   title,
-  posterPath = null,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [selectedAdapter, setSelectedAdapter] = useState(defaultAdapter);
-  const { addToHistory, updateProgress, watchHistory } = useContinueWatching();
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const movieQuery = useMovieDetails(mediaType === 'movie' ? tmdbId : 0);
+  const tvQuery = useTVDetails(mediaType === 'tv' ? tmdbId : 0);
+
+  const videos = mediaType === 'movie' ? movieQuery.data?.videos?.results : tvQuery.data?.videos?.results;
+  const trailerKey = videos?.find(v => v.type === 'Trailer' && v.site === 'YouTube')?.key || videos?.find(v => v.site === 'YouTube')?.key;
   
-  // Find if we have previous progress for this item
-  const previousProgress = watchHistory.find(
-    (i) => i.id === tmdbId && i.mediaType === mediaType
-  );
-  
-  // Store the initial timestamp to prevent the embedUrl from changing during playback
-  const [initialTimestamp, setInitialTimestamp] = useState<number | undefined>(previousProgress?.timestamp);
-  const hasAddedRef = React.useRef(!!previousProgress);
-  
-  // Update the initial timestamp and hasAddedRef if watchHistory loads asynchronously, but ONLY if we haven't started playing
-  useEffect(() => {
-    if (!isPlaying) {
-      if (previousProgress?.timestamp !== undefined) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setInitialTimestamp(previousProgress.timestamp);
-      }
-      hasAddedRef.current = !!previousProgress;
-    }
-  }, [previousProgress, isPlaying]);
-
-  // Calculate the embed URL using the stable timestamp
-  const embedUrl = React.useMemo(() => {
-    return selectedAdapter.getEmbedUrl({ 
-      mediaType, 
-      tmdbId, 
-      season, 
-      episode,
-      timestamp: initialTimestamp 
-    });
-  }, [mediaType, tmdbId, season, episode, selectedAdapter, initialTimestamp]);
-  
-  const isPlaceholder = !embedUrl || selectedAdapter.name === 'placeholder';
-
-  useEffect(() => {
-    if (!isPlaying || isPlaceholder) return;
-
-    const handleVideasyMessage = (data: { progress?: number, timestamp?: number, duration?: number }) => {
-      if (!data || typeof data.progress !== 'number') return;
-      
-      if (hasAddedRef.current) {
-        updateProgress(tmdbId, mediaType, data.progress, data.timestamp, data.duration);
-      } else {
-        addToHistory({
-          id: tmdbId,
-          mediaType,
-          title: title || 'Unknown Title',
-          posterPath: posterPath,
-          progress: data.progress,
-          timestamp: data.timestamp,
-          duration: data.duration,
-          season: season,
-          episode: episode,
-          lastWatched: new Date().toISOString(),
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        } as any);
-        hasAddedRef.current = true;
-      }
-    };
-
-    const handleVidnestMessage = (data: { type?: string, data?: { event?: string, currentTime?: number, duration?: number } }) => {
-      if (data?.type !== 'PLAYER_EVENT' || !data.data) return;
-      
-      const { event: eventType, currentTime, duration } = data.data;
-      const isProgressEvent = eventType === 'timeupdate' || eventType === 'seeked' || eventType === 'pause';
-      
-      if (isProgressEvent && currentTime && duration) {
-        const progressPct = (currentTime / duration) * 100;
-        
-        if (hasAddedRef.current) {
-          updateProgress(tmdbId, mediaType, progressPct, currentTime, duration);
-        } else {
-          addToHistory({
-            id: tmdbId,
-            mediaType,
-            title: title || 'Unknown Title',
-            posterPath: posterPath,
-            progress: progressPct,
-            timestamp: currentTime,
-            duration: duration,
-            season: season,
-            episode: episode,
-            lastWatched: new Date().toISOString(),
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          } as any);
-          hasAddedRef.current = true;
-        }
-      }
-    };
-
-    const handleMessage = (event: MessageEvent) => {
-      try {
-        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        
-        // Fullscreen capture for videasy and vidnest
-        if (
-          data === 'fullscreen' || 
-          data?.type === 'fullscreen' || 
-          data?.event === 'fullscreen' || 
-          data?.data?.event === 'fullscreen' ||
-          data?.action === 'fullscreen' ||
-          data?.name === 'fullscreen'
-        ) {
-          if (document.fullscreenElement) {
-            document.exitFullscreen?.().catch(console.error);
-          } else {
-            containerRef.current?.requestFullscreen?.().catch(console.error);
-          }
-          return;
-        }
-
-        if (selectedAdapter.name === 'videasy' && event.origin === 'https://player.videasy.net') {
-          handleVideasyMessage(data);
-        } else if (selectedAdapter.name === 'vidnest' && event.origin === 'https://vidnest.fun') {
-          handleVidnestMessage(data);
-        }
-      } catch (err) {
-        console.error('Failed to parse player message:', err);
-      }
-    };
-
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, [isPlaying, isPlaceholder, addToHistory, updateProgress, tmdbId, mediaType, title, posterPath, season, episode, selectedAdapter]);
-
-  const renderSourceSelector = () => (
-    <div className="flex justify-end gap-2 mb-3">
-      {availableAdapters.map((adapter) => (
-        <button
-          key={adapter.name}
-          onClick={() => setSelectedAdapter(adapter)}
-          className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors border ${
-            selectedAdapter.name === adapter.name
-              ? 'bg-accent-red text-white border-accent-red shadow-[0_0_15px_rgba(239,68,68,0.3)]'
-              : 'bg-white/5 text-zinc-400 border-white/10 hover:bg-white/10 hover:text-white'
-          }`}
-        >
-          {adapter.displayName || adapter.name}
-        </button>
-      ))}
-    </div>
-  );
+  const isPlaceholder = !trailerKey;
+  const embedUrl = trailerKey ? `https://www.youtube.com/embed/${trailerKey}?autoplay=1&rel=0` : '';
 
   // If we haven't clicked play yet, or it's a placeholder
   if (!isPlaying || isPlaceholder) {
     return (
       <div className="w-full">
-        {renderSourceSelector()}
         <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring group hover:-translate-y-2">
           <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center">
             
@@ -183,11 +43,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             {/* Central Play Button Area */}
             <div className="relative z-10 flex flex-col items-center">
               <button 
-                onClick={() => setIsPlaying(true)}
-                className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border border-accent-red/30 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 transition-all duration-700 ease-spring relative"
+                onClick={() => {
+                  if (!isPlaceholder) setIsPlaying(true);
+                }}
+                disabled={isPlaceholder}
+                className={`w-20 h-20 md:w-24 md:h-24 rounded-full ${isPlaceholder ? 'bg-zinc-800/50 border-zinc-700/30' : 'bg-accent-red/10 border-accent-red/30 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50'} flex items-center justify-center mb-8 transition-all duration-700 ease-spring relative`}
               >
-                <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl"></div>
-                <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-accent-red text-white flex items-center justify-center pl-1 shadow-[0_0_30px_rgba(239,68,68,0.6)]">
+                {!isPlaceholder && <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl"></div>}
+                <div className={`relative w-14 h-14 md:w-16 md:h-16 rounded-full ${isPlaceholder ? 'bg-zinc-700 text-zinc-500' : 'bg-accent-red text-white shadow-[0_0_30px_rgba(239,68,68,0.6)]'} flex items-center justify-center pl-1`}>
                   <Play fill="currentColor" size={32} />
                 </div>
               </button>
@@ -195,15 +58,15 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               {isPlaceholder ? (
                 <div className="text-center px-4 animate-slide-up" style={{ animationDelay: '100ms' }}>
                   <h3 className="text-2xl md:text-3xl font-black text-white mb-3 tracking-tight">
-                    Player Unavailable
+                    Trailer Unavailable
                   </h3>
                   <p className="text-zinc-400 text-sm md:text-base max-w-md mx-auto font-medium">
-                  Flic Movies is currently using a placeholder player adapter. Configure a video source in <code className="bg-white/10 px-2 py-1 rounded-md text-accent-red font-mono text-xs">src/lib/player-adapters.ts</code> to enable playback.
-                </p>
+                    No YouTube trailer was found for this {mediaType}.
+                  </p>
                 </div>
               ) : (
                 <h3 className="text-2xl md:text-3xl font-black text-white opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform translate-y-4 group-hover:translate-y-0 ease-spring">
-                  Play {title || (mediaType === 'movie' ? 'Movie' : 'Episode')}
+                  Watch Trailer
                 </h3>
               )}
             </div>
@@ -216,15 +79,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   // Active Player Iframe
   return (
     <div className="w-full animate-fade-in">
-      {renderSourceSelector()}
       <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring">
         <div ref={containerRef} className="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
           <iframe
             src={embedUrl}
-            title={title || "Video Player"}
+            title={title || "YouTube Trailer"}
             style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
             frameBorder="0"
-            allow="encrypted-media"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           ></iframe>
         </div>
