@@ -180,9 +180,14 @@ export default async function Home() {
       ) : null}
 
       <div className="mt-2 space-y-4 md:space-y-6">
+        {/* Continue Watching */}
+        <div className="animate-slide-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
+          <ContinueWatchingRow />
+        </div>
+
         {/* TMDB Trending This Week */}
         {safeTrendingWeek.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
+          <div className="animate-slide-up" style={{ animationDelay: '320ms', animationFillMode: 'both' }}>
             <ContentRow title="Trending This Week">
               {renderMediaCards(safeTrendingWeek)}
             </ContentRow>
@@ -191,17 +196,12 @@ export default async function Home() {
 
         {/* TMDB Popular TV Shows */}
         {safePopularTv.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '320ms', animationFillMode: 'both' }}>
+          <div className="animate-slide-up" style={{ animationDelay: '340ms', animationFillMode: 'both' }}>
             <ContentRow title="Popular TV Shows">
               {renderMediaCards(safePopularTv, 'tv')}
             </ContentRow>
           </div>
         )}
-
-        {/* Continue Watching */}
-        <div className="animate-slide-up" style={{ animationDelay: '340ms', animationFillMode: 'both' }}>
-          <ContinueWatchingRow />
-        </div>
 
         {/* Vidsrc.ru Content Grids */}
         {ruMovies?.results && ruMovies.results.length > 0 && (
