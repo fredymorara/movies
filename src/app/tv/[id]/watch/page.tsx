@@ -1,24 +1,27 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import React, { useState, useRef, useEffect } from 'react';
+import { useParams } from 'next/navigation';
 import { useTVDetails, useTVSeasonDetails } from '@/hooks/useTMDB';
-import { SkeletonDetail, SkeletonEpisode } from '@/components/SkeletonLoader';
-import { ChevronLeft } from 'lucide-react';
+import { DetailHero } from '@/components/DetailHero';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import { SeasonSelector } from '@/components/SeasonSelector';
-import { EpisodeList } from '@/components/EpisodeList';
 
 const VideoPlayer = dynamic(() => import('@/components/VideoPlayer').then(mod => mod.VideoPlayer), { ssr: false });
 const CommentsSection = dynamic(() => import('@/components/CommentsSection').then(mod => mod.CommentsSection));
+import { SeasonSelector } from '@/components/SeasonSelector';
+import { EpisodeList } from '@/components/EpisodeList';
+import { CastCarousel } from '@/components/CastCarousel';
+import { ContentRow } from '@/components/ContentRow';
+import { MediaCard } from '@/components/MediaCard';
+import { SkeletonDetail, SkeletonEpisode } from '@/components/SkeletonLoader';
+import { MediaItem } from '@/lib/tmdb-types';
 
-export default function TVWatchPage() {
+export default function TVPage() {
   const params = useParams();
-  const router = useRouter();
   const id = Number(params.id);
   const [selectedSeason, setSelectedSeason] = useState<number>(1);
   const [activeEpisode, setActiveEpisode] = useState<number>(1);
+  const playerRef = useRef<HTMLDivElement>(null);
 
   const { data: tvShow, isLoading: isLoadingTV, error: errorTV } = useTVDetails(id);
   const { data: seasonData, isLoading: isLoadingSeason } = useTVSeasonDetails(id, selectedSeason);
@@ -38,15 +41,23 @@ export default function TVWatchPage() {
 
   const handlePlayEpisode = (episodeNumber: number) => {
     setActiveEpisode(episodeNumber);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (playerRef.current) {
+      playerRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  const handleMainPlay = () => {
+    // If no episode is active, default to episode 1 of the currently selected season
+    if (!activeEpisode && seasonData?.episodes && seasonData.episodes.length > 0) {
+      setActiveEpisode(seasonData.episodes[0].episode_number);
+    }
+    if (playerRef.current) {
+      playerRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   };
 
   if (isLoadingTV) {
-    return (
-      <div className="min-h-screen pt-24 pb-12 bg-bg-primary">
-        <SkeletonDetail />
-      </div>
-    );
+    return <SkeletonDetail />;
   }
 
   if (errorTV || !tvShow) {
@@ -55,7 +66,7 @@ export default function TVWatchPage() {
         <div className="text-center">
           <h1 className="text-2xl font-bold text-accent-red mb-4">Error Loading TV Show</h1>
           <button 
-            onClick={() => router.back()}
+            onClick={() => globalThis.window.history.back()}
             className="px-6 py-2 bg-bg-secondary hover:bg-bg-hover text-white rounded transition-colors"
           >
             Go Back
@@ -66,25 +77,27 @@ export default function TVWatchPage() {
   }
 
   return (
-    <div className="min-h-screen pb-12 animate-fade-in bg-[#050505] pt-24">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
-        {/* Header / Back Button */}
-        <div className="mb-6 flex items-center justify-between">
-          <Link href={`/tv/${id}`} className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors">
-            <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
-              <ChevronLeft size={20} />
-            </div>
-            <span className="font-medium tracking-wide">Back to Details</span>
-          </Link>
-          <h1 className="text-xl md:text-2xl font-black text-white truncate max-w-md hidden sm:block">
-            {tvShow.name}
-          </h1>
-        </div>
+    <div className="min-h-screen pb-12 animate-fade-in">
+      <DetailHero
+        id={tvShow.id}
+        title={tvShow.name}
+        tagline={tvShow.tagline}
+        backdropPath={tvShow.backdrop_path}
+        posterPath={tvShow.poster_path}
+        voteAverage={tvShow.vote_average}
+        releaseDate={tvShow.first_air_date}
+        genres={tvShow.genres || []}
+        overview={tvShow.overview}
+        mediaType="tv"
+        onPlay={handleMainPlay}
+      />
 
+      <div className="max-w-[1400px] mx-auto mt-8 px-4 md:px-8 space-y-12">
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
+          
           {/* Left Column: Player & Comments */}
           <div className="xl:col-span-2 space-y-8">
-            <div>
+            <div ref={playerRef}>
               <VideoPlayer
                 mediaType="tv"
                 tmdbId={tvShow.id}
@@ -162,7 +175,44 @@ export default function TVWatchPage() {
               episode={activeEpisode}
             />
           </div>
+
         </div>
+
+        {tvShow.credits?.cast && tvShow.credits.cast.length > 0 && (
+          <CastCarousel cast={tvShow.credits.cast} />
+        )}
+
+        {tvShow.similar?.results && tvShow.similar.results.length > 0 && (
+          <ContentRow title="Similar TV Shows">
+            {tvShow.similar.results.map((item: MediaItem) => (
+              <MediaCard
+                key={`similar-${item.id}`}
+                id={item.id}
+                title={item.name || ''}
+                posterPath={item.poster_path}
+                voteAverage={item.vote_average}
+                releaseDate={item.first_air_date}
+                mediaType="tv"
+              />
+            ))}
+          </ContentRow>
+        )}
+
+        {tvShow.recommendations?.results && tvShow.recommendations.results.length > 0 && (
+          <ContentRow title="Recommended For You">
+            {tvShow.recommendations.results.map((item: MediaItem) => (
+              <MediaCard
+                key={`rec-${item.id}`}
+                id={item.id}
+                title={item.name || ''}
+                posterPath={item.poster_path}
+                voteAverage={item.vote_average}
+                releaseDate={item.first_air_date}
+                mediaType="tv"
+              />
+            ))}
+          </ContentRow>
+        )}
       </div>
     </div>
   );
