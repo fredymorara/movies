@@ -73,9 +73,9 @@ export default function MoviePage() {
       />
 
       <div className="max-w-[1400px] mx-auto mt-8 px-4 md:px-8 space-y-12">
-        <div ref={playerRef}>
+        <div ref={playerRef} className="max-w-5xl mx-auto w-full">
           {isAvailable === false && (
-            <div className="w-full max-w-5xl mx-auto mb-10">
+            <div className="w-full mb-10">
               <div className="glass-panel border-orange-500/20 bg-orange-500/5 text-orange-200/90 rounded-2xl p-5 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center shrink-0">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -99,7 +99,10 @@ export default function MoviePage() {
             title={movie.title}
             posterPath={movie.poster_path}
           />
-          <CommentsSection tmdbId={movie.id} mediaType="movie" />
+          
+          <div className="mt-8">
+            <CommentsSection tmdbId={movie.id} mediaType="movie" />
+          </div>
         </div>
 
         {movie.credits?.cast && movie.credits.cast.length > 0 && (
