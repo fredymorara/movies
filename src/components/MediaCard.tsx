@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { getImageUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
@@ -53,13 +52,11 @@ export const MediaCard: React.FC<MediaCardProps> = ({
       <div className="relative w-full aspect-2/3 rounded-3xl overflow-hidden bg-bg-secondary border border-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-700 ease-spring group-hover:-translate-y-2 group-hover:scale-[1.02] group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.03)] group-hover:border-white/10 group-active:scale-[0.98] group-active:translate-y-0">
         
         {posterPath ? (
-          <Image
+          <img
             src={getImageUrl(posterPath, 'w500')}
             alt={title}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
-            className="object-cover transition-transform duration-700 ease-spring group-hover:scale-110"
-            unoptimized={posterPath === null}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-110"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-bg-tertiary">

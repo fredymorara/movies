@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Play, Info, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getBackdropUrl } from '@/lib/tmdb';
@@ -37,13 +36,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       {/* Background Image with Ethereal Mask */}
       {currentItem.backdrop_path && (
         <div className="absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out" key={currentItem.id}>
-          <Image
+          <img
             src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
             alt={title || 'Hero'}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-60 mix-blend-screen transition-transform duration-10000 ease-linear scale-100 group-hover:scale-105"
+            className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen transition-transform duration-10000 ease-linear scale-100 group-hover:scale-105"
           />
           {/* Radial Mesh Gradients */}
           <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary" />

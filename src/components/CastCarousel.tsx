@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 import { User } from 'lucide-react';
 import { getImageUrl } from '@/lib/tmdb';
 
@@ -28,11 +27,11 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
           <div key={person.id} className="flex-shrink-0 w-[110px] md:w-[130px] flex flex-col items-center group snap-start">
             <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden bg-[#0a0a0a] mb-4 border border-white/10 group-hover:border-white/30 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-500 ease-[var(--ease-spring)] group-hover:-translate-y-2 group-active:scale-95 relative">
               {person.profile_path ? (
-                <Image
+                <img
                   src={getImageUrl(person.profile_path, 'w185')}
                   alt={person.name}
-                  fill
-                  className="object-cover transition-transform duration-700 ease-[var(--ease-spring)] group-hover:scale-110"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[var(--ease-spring)] group-hover:scale-110"
+                  loading="lazy"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-zinc-600 bg-white/5">

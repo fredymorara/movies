@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchMulti } from '@/hooks/useTMDB';
 import { getImageUrl } from '@/lib/tmdb';
@@ -102,12 +101,11 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
                 >
                   <div className="shrink-0 w-12 h-18 bg-bg-tertiary rounded overflow-hidden">
                     {item.poster_path ? (
-                      <Image
+                      <img
                         src={getImageUrl(item.poster_path, 'w92')}
                         alt={(item.media_type === 'movie' ? item.title : item.name) || 'Media poster'}
-                        width={48}
-                        height={72}
                         className="object-cover w-full h-full"
+                        loading="lazy"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-xs text-zinc-500">No Image</div>

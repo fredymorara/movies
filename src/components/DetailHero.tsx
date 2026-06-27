@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Play, Plus, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -69,13 +68,10 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
       {/* Background Image with Ethereal Mask */}
       {backdropPath && (
         <div className="absolute inset-0 z-0">
-          <Image
+          <img
             src={getBackdropUrl(backdropPath, 'w1280')}
             alt={title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-top opacity-30 mix-blend-screen scale-105 group-hover:scale-110 transition-transform duration-1000 ease-spring"
+            className="absolute inset-0 w-full h-full object-cover object-top opacity-30 mix-blend-screen scale-105 group-hover:scale-110 transition-transform duration-1000 ease-spring"
           />
           {/* Radial Mesh Gradients */}
           <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary" />
@@ -93,12 +89,10 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             <div className="bg-white/5 p-2 rounded-4xl border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.05)] transform transition-transform duration-700 hover:rotate-y-6 hover:-translate-y-2 ease-spring">
               <div className="relative w-full aspect-2/3 rounded-3xl overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
                 {posterPath ? (
-                  <Image
+                  <img
                     src={getImageUrl(posterPath, 'w500')}
                     alt={title}
-                    fill
-                    priority
-                    className="object-cover"
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
                 ) : (
                   <div className="w-full h-full bg-[#0a0a0a] flex items-center justify-center text-zinc-500 font-medium">

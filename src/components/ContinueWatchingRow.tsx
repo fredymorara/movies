@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { X, Play } from 'lucide-react';
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
@@ -63,11 +62,11 @@ export const ContinueWatchingRow: React.FC = () => {
                   {/* Inner Core */}
                   <div className="relative w-full aspect-video rounded-[1.625rem] overflow-hidden bg-bg-secondary shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
                     {imageUrl ? (
-                      <Image
+                      <img
                         src={imageUrl}
                         alt={item.title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-spring group-hover/item:scale-105 opacity-80 group-hover/item:opacity-100"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-spring group-hover/item:scale-105 opacity-80 group-hover/item:opacity-100"
+                        loading="lazy"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-zinc-600 font-medium">

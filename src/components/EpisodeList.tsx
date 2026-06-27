@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import { Play, ChevronDown, ChevronUp } from 'lucide-react';
 import { getImageUrl } from '@/lib/tmdb';
 
@@ -59,11 +58,11 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
                 onClick={() => onPlayEpisode?.(episode.episode_number)}
               >
                 {episode.still_path ? (
-                  <Image
+                  <img
                     src={getImageUrl(episode.still_path, 'w300')}
                     alt={episode.name}
-                    fill
-                    className={`object-cover transition-transform duration-700 ease-spring group-hover:scale-105 ${isActive ? 'opacity-80' : ''}`}
+                    className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-105 ${isActive ? 'opacity-80' : ''}`}
+                    loading="lazy"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center text-zinc-600 text-xs font-medium bg-[#050505]">
