@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
   const prevSlide = () => setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
 
   return (
-    <div className="relative w-full h-[85vh] min-h-[600px] max-h-[1000px] flex items-center bg-[#050505] overflow-hidden group">
+    <div className="relative w-full h-[85vh] min-h-[600px] max-h-[1000px] flex flex-col justify-end pb-24 md:pb-32 pt-32 bg-[#050505] overflow-hidden group">
       {/* Background Image with Ethereal Mask */}
       {currentItem.backdrop_path && (
         <div className="absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out" key={currentItem.id}>
@@ -49,7 +49,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       )}
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 mt-20" key={`content-${currentItem.id}`}>
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12" key={`content-${currentItem.id}`}>
         <div className="max-w-3xl animate-slide-up" style={{ animationFillMode: 'both' }}>
           
           {/* Eyebrow Tag */}
