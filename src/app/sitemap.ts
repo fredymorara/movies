@@ -1,8 +1,10 @@
 import { MetadataRoute } from 'next';
-import { getTrending } from '@/lib/tmdb';
+import { getTrending, getPopular, getTopRated } from '@/lib/tmdb';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.flicmovies.me'; // Fallback to a production-like URL
+  // Ensure the fallback strictly uses the non-www domain
+  const siteUrlRaw = process.env.NEXT_PUBLIC_SITE_URL || 'https://flicmovies.me';
+  const siteUrl = siteUrlRaw.replace('https://www.', 'https://');
 
   const routes: MetadataRoute.Sitemap = [
     { url: siteUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
@@ -12,29 +14,53 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    // Fetch top trending movies and TV shows to inject into the sitemap
-    const [trendingMovies, trendingTv] = await Promise.all([
+    // Fetch top trending, popular, and top rated movies and TV shows
+    // This perfectly mirrors the content shown on the main page for optimal auto-indexing
+    const [
+      trendingMovies,
+      trendingTv,
+      popularMovies,
+      popularTv,
+      topRatedMovies,
+      topRatedTv
+    ] = await Promise.all([
       getTrending('movie', 'week'),
-      getTrending('tv', 'week')
+      getTrending('tv', 'week'),
+      getPopular('movie'),
+      getPopular('tv'),
+      getTopRated('movie'),
+      getTopRated('tv')
     ]);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const movieRoutes: MetadataRoute.Sitemap = trendingMovies.results.slice(0, 50).map((movie: any) => ({
-      url: `${siteUrl}/movie/${movie.id}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    }));
+    // Use a Map to deduplicate items (e.g., a movie might be both trending and top rated)
+    const uniqueRoutes = new Map<string, MetadataRoute.Sitemap[0]>();
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const tvRoutes: MetadataRoute.Sitemap = trendingTv.results.slice(0, 50).map((tv: any) => ({
-      url: `${siteUrl}/tv/${tv.id}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    }));
+    const addItemsToSitemap = (items: any[], type: 'movie' | 'tv') => {
+      if (!items) return;
+      items.forEach((item: any) => {
+        if (!item.id) return;
+        const url = `${siteUrl}/${type}/${item.id}`;
+        if (!uniqueRoutes.has(url)) {
+          uniqueRoutes.set(url, {
+            url,
+            lastModified: new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.9,
+          });
+        }
+      });
+    };
 
-    return [...routes, ...movieRoutes, ...tvRoutes];
+    addItemsToSitemap(trendingMovies?.results || [], 'movie');
+    addItemsToSitemap(popularMovies?.results || [], 'movie');
+    addItemsToSitemap(topRatedMovies?.results || [], 'movie');
+
+    addItemsToSitemap(trendingTv?.results || [], 'tv');
+    addItemsToSitemap(popularTv?.results || [], 'tv');
+    addItemsToSitemap(topRatedTv?.results || [], 'tv');
+
+    return [...routes, ...Array.from(uniqueRoutes.values())];
   } catch (error) {
     console.error('Failed to generate dynamic sitemap routes', error);
     return routes;

@@ -13,7 +13,8 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: 
 
 const appName = process.env.NEXT_PUBLIC_APP_NAME || "Flic Movies";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrlRaw = process.env.NEXT_PUBLIC_SITE_URL || "https://flicmovies.me";
+const siteUrl = siteUrlRaw.replace('https://www.', 'https://');
 
 const seoTitle = `${appName} — Watch Free Movies Online`;
 const seoDescription = "Free movies online, here you can watch movies online in high quality for free without annoying of advertising, just come and enjoy your movies online.";
