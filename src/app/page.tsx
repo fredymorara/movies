@@ -146,7 +146,7 @@ export default async function Home() {
 
 
   return (
-    <div className="w-full pb-16">
+    <div className="w-full pb-4">
       {/* Hero Section Carousel */}
       {heroCandidates.length > 0 ? (
         <HeroSection items={heroCandidates} />

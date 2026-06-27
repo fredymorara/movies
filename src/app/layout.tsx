@@ -59,7 +59,7 @@ export default function RootLayout({
           <AuthProvider>
             <ContinueWatchingProvider>
               <Navbar />
-              <main className="flex-1 w-full pb-32">
+              <main className="flex-1 w-full pb-8">
                 <ErrorBoundary>
                   {children}
                 </ErrorBoundary>
