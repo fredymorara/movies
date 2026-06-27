@@ -1,9 +1,15 @@
 'use client';
 
+<<<<<<< Updated upstream
 import React, { useState, useEffect, useRef } from 'react';
 import { Play } from 'lucide-react';
 import { availableAdapters, activeAdapter as defaultAdapter } from '@/lib/player-adapters';
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
+=======
+import React, { useState, useRef } from 'react';
+import { Play, Server } from 'lucide-react';
+import { availableAdapters, PlayerAdapter } from '@/lib/player-adapters';
+>>>>>>> Stashed changes
 
 interface VideoPlayerProps {
   mediaType: 'movie' | 'tv';
@@ -23,6 +29,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   posterPath = null,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
+<<<<<<< Updated upstream
   const [selectedAdapter, setSelectedAdapter] = useState(defaultAdapter);
   const { addToHistory, updateProgress, watchHistory } = useContinueWatching();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -144,11 +151,30 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         }
       } catch (err) {
         console.error('Failed to parse player message:', err);
+=======
+  const [currentAdapter, setCurrentAdapter] = useState<PlayerAdapter>(availableAdapters[0]);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== 'https://vidlink.pro') return;
+      
+      if (event.data?.type === 'MEDIA_DATA') {
+        const mediaData = event.data.data;
+        localStorage.setItem('vidLinkProgress', JSON.stringify(mediaData));
+      }
+      
+      if (event.data?.type === 'PLAYER_EVENT') {
+        const { event: eventType, currentTime, duration } = event.data.data;
+        // Optional: Handle player events
+        // console.log(`Player ${eventType} at ${currentTime}s of ${duration}s`);
+>>>>>>> Stashed changes
       }
     };
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
+<<<<<<< Updated upstream
   }, [isPlaying, isPlaceholder, addToHistory, updateProgress, tmdbId, mediaType, title, posterPath, season, episode, selectedAdapter]);
 
   const renderSourceSelector = () => (
@@ -168,9 +194,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       ))}
     </div>
   );
+=======
+  }, []);
+>>>>>>> Stashed changes
 
-  // If we haven't clicked play yet, or it's a placeholder
-  if (!isPlaying || isPlaceholder) {
+  const embedUrl = currentAdapter.getEmbedUrl({
+    mediaType,
+    tmdbId,
+    season,
+    episode,
+  });
+
+  // If we haven't clicked play yet
+  if (!isPlaying) {
     return (
       <div className="w-full">
         {renderSourceSelector()}
@@ -184,14 +220,22 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             <div className="relative z-10 flex flex-col items-center">
               <button 
                 onClick={() => setIsPlaying(true)}
+<<<<<<< Updated upstream
                 className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border border-accent-red/30 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 transition-all duration-700 ease-spring relative"
               >
                 <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl"></div>
                 <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-accent-red text-white flex items-center justify-center pl-1 shadow-[0_0_30px_rgba(239,68,68,0.6)]">
+=======
+                className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border-accent-red/30 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 flex items-center justify-center mb-8 transition-all duration-700 ease-spring relative"
+              >
+                <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl"></div>
+                <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-accent-red text-white shadow-[0_0_30px_rgba(239,68,68,0.6)] flex items-center justify-center pl-1">
+>>>>>>> Stashed changes
                   <Play fill="currentColor" size={32} />
                 </div>
               </button>
               
+<<<<<<< Updated upstream
               {isPlaceholder ? (
                 <div className="text-center px-4 animate-slide-up" style={{ animationDelay: '100ms' }}>
                   <h3 className="text-2xl md:text-3xl font-black text-white mb-3 tracking-tight">
@@ -206,6 +250,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   Play {title || (mediaType === 'movie' ? 'Movie' : 'Episode')}
                 </h3>
               )}
+=======
+              <h3 className="text-2xl md:text-3xl font-black text-white opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform translate-y-4 group-hover:translate-y-0 ease-spring">
+                Watch {mediaType === 'movie' ? 'Movie' : 'Episode'}
+              </h3>
+>>>>>>> Stashed changes
             </div>
           </div>
         </div>
@@ -215,8 +264,33 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   // Active Player Iframe
   return (
+<<<<<<< Updated upstream
     <div className="w-full animate-fade-in">
       {renderSourceSelector()}
+=======
+    <div className="w-full animate-fade-in flex flex-col gap-4">
+      {/* Server Selector */}
+      <div className="flex flex-wrap items-center gap-2 px-2">
+        <div className="flex items-center gap-2 text-zinc-400 mr-2">
+          <Server size={16} />
+          <span className="text-sm font-medium">Servers:</span>
+        </div>
+        {availableAdapters.map((adapter) => (
+          <button
+            key={adapter.name}
+            onClick={() => setCurrentAdapter(adapter)}
+            className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${
+              currentAdapter.name === adapter.name 
+                ? 'bg-accent-red text-white shadow-[0_0_15px_rgba(239,68,68,0.4)]' 
+                : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+            }`}
+          >
+            {adapter.displayName || adapter.name}
+          </button>
+        ))}
+      </div>
+
+>>>>>>> Stashed changes
       <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring">
         <div ref={containerRef} className="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
           <iframe

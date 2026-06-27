@@ -55,7 +55,57 @@ export const vidnestAdapter: PlayerAdapter = {
 };
 
 // ---------------------------------------------------------------------------
+// VidLink Adapter (https://vidlink.pro)
+// ---------------------------------------------------------------------------
+export const vidlinkAdapter: PlayerAdapter = {
+  name: 'vidlink',
+  displayName: 'Server 3',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
+    let url = '';
+    if (mediaType === 'tv' && season && episode) {
+      url = `https://vidlink.pro/tv/${tmdbId}/${season}/${episode}?primaryColor=EF4444&secondaryColor=170000&iconColor=EF4444&nextbutton=true`;
+    } else {
+      url = `https://vidlink.pro/movie/${tmdbId}?primaryColor=EF4444&secondaryColor=170000&iconColor=EF4444`;
+    }
+    
+    if (timestamp) {
+      url += `&startAt=${Math.floor(timestamp)}`;
+    }
+    
+    return url;
+  },
+};
+
+// ---------------------------------------------------------------------------
+// VidSrc Adapter (https://vidsrc.to)
+// ---------------------------------------------------------------------------
+export const vidsrcAdapter: PlayerAdapter = {
+  name: 'vidsrc',
+  displayName: 'Server 4',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
+    if (mediaType === 'tv' && season && episode) {
+      return `https://vidsrc.to/embed/tv/${tmdbId}/${season}/${episode}`;
+    }
+    return `https://vidsrc.to/embed/movie/${tmdbId}`;
+  },
+};
+
+// ---------------------------------------------------------------------------
+// VidSrc.ru Adapter (https://vidsrc-embed.ru)
+// ---------------------------------------------------------------------------
+export const vidsrcRuAdapter: PlayerAdapter = {
+  name: 'vidsrc-ru',
+  displayName: 'Server 5',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
+    if (mediaType === 'tv' && season && episode) {
+      return `https://vidsrc-embed.ru/embed/tv?tmdb=${tmdbId}&season=${season}&episode=${episode}`;
+    }
+    return `https://vidsrc-embed.ru/embed/movie?tmdb=${tmdbId}`;
+  },
+};
+
+// ---------------------------------------------------------------------------
 // Available adapters and default
 // ---------------------------------------------------------------------------
-export const availableAdapters: PlayerAdapter[] = [videasyAdapter, vidnestAdapter];
+export const availableAdapters: PlayerAdapter[] = [videasyAdapter, vidnestAdapter, vidlinkAdapter, vidsrcAdapter, vidsrcRuAdapter];
 export const activeAdapter: PlayerAdapter = videasyAdapter;
