@@ -182,22 +182,6 @@ export default function TVPage() {
           <CastCarousel cast={tvShow.credits.cast} />
         )}
 
-        {tvShow.similar?.results && tvShow.similar.results.length > 0 && (
-          <ContentRow title="Similar TV Shows">
-            {tvShow.similar.results.map((item: MediaItem) => (
-              <MediaCard
-                key={`similar-${item.id}`}
-                id={item.id}
-                title={item.name || ''}
-                posterPath={item.poster_path}
-                voteAverage={item.vote_average}
-                releaseDate={item.first_air_date}
-                mediaType="tv"
-              />
-            ))}
-          </ContentRow>
-        )}
-
         {tvShow.recommendations?.results && tvShow.recommendations.results.length > 0 && (
           <ContentRow title="Recommended For You">
             {tvShow.recommendations.results.map((item: MediaItem) => (

@@ -106,22 +106,6 @@ export default function MoviePage() {
           <CastCarousel cast={movie.credits.cast} />
         )}
 
-        {movie.similar?.results && movie.similar.results.length > 0 && (
-          <ContentRow title="Similar Movies">
-            {movie.similar.results.map((item: MediaItem) => (
-              <MediaCard
-                key={`similar-${item.id}`}
-                id={item.id}
-                title={item.title || ''}
-                posterPath={item.poster_path}
-                voteAverage={item.vote_average}
-                releaseDate={item.release_date}
-                mediaType="movie"
-              />
-            ))}
-          </ContentRow>
-        )}
-
         {movie.recommendations?.results && movie.recommendations.results.length > 0 && (
           <ContentRow title="Recommended For You">
             {movie.recommendations.results.map((item: MediaItem) => (

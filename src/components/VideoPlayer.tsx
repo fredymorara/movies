@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Play } from 'lucide-react';
+import { Play, Server } from 'lucide-react';
 import { availableAdapters, activeAdapter as defaultAdapter } from '@/lib/player-adapters';
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
 
@@ -152,15 +152,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   }, [isPlaying, isPlaceholder, addToHistory, updateProgress, tmdbId, mediaType, title, posterPath, season, episode, selectedAdapter]);
 
   const renderSourceSelector = () => (
-    <div className="flex justify-end gap-2 mb-3">
+    <div className="flex flex-wrap items-center gap-2 px-2 mb-4">
+      <div className="flex items-center gap-2 text-zinc-400 mr-2">
+        <Server size={16} />
+        <span className="text-sm font-medium">Servers:</span>
+      </div>
       {availableAdapters.map((adapter) => (
         <button
           key={adapter.name}
           onClick={() => setSelectedAdapter(adapter)}
-          className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors border ${
-            selectedAdapter.name === adapter.name
-              ? 'bg-accent-red text-white border-accent-red shadow-[0_0_15px_rgba(239,68,68,0.3)]'
-              : 'bg-white/5 text-zinc-400 border-white/10 hover:bg-white/10 hover:text-white'
+          className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${
+            selectedAdapter.name === adapter.name 
+              ? 'bg-accent-red text-white shadow-[0_0_15px_rgba(239,68,68,0.4)]' 
+              : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
           }`}
         >
           {adapter.displayName || adapter.name}
