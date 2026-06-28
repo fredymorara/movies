@@ -143,7 +143,34 @@ export default async function Home() {
     });
   };
 
-
+  const renderMediaCardsGrid = (items?: MediaItem[], defaultMediaType?: 'movie' | 'tv') => {
+    if (!items) return null;
+    return items.slice(0, 16).map((item, index) => {
+      const type = item.media_type || defaultMediaType;
+      if (!type || type === 'person') return null;
+      
+      // Determine visibility to guarantee EXACTLY 2 full rows across all screen sizes
+      let displayClass = "block";
+      if (index >= 4 && index < 6) displayClass = "hidden sm:block";
+      if (index >= 6 && index < 8) displayClass = "hidden md:block";
+      if (index >= 8 && index < 10) displayClass = "hidden lg:block";
+      if (index >= 10 && index < 12) displayClass = "hidden xl:block";
+      if (index >= 12 && index < 16) displayClass = "hidden 2xl:block";
+      
+      return (
+        <div key={`grid-${type}-${item.id}-${index}`} className={displayClass}>
+          <MediaCard
+            id={item.id}
+            title={type === 'movie' ? (item.title || '') : (item.name || '')}
+            posterPath={item.poster_path}
+            voteAverage={item.vote_average}
+            releaseDate={type === 'movie' ? item.release_date : item.first_air_date}
+            mediaType={type}
+          />
+        </div>
+      );
+    });
+  };
 
   return (
     <div className="w-full pb-4">
@@ -176,28 +203,31 @@ export default async function Home() {
           </div>
         )}
 
-        {/* Vidsrc.ru Content Rows */}
+        {/* Vidsrc.ru Content Grids */}
         {ruMovies?.results && ruMovies.results.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
-            <ContentRow title="Trending Movies">
-              {renderMediaCards(ruMovies.results, 'movie')}
-            </ContentRow>
+          <div className="animate-slide-up py-4 group relative" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
+            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">Trending Movies</h2>
+            <div className="px-6 md:px-12 grid gap-4 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8">
+              {renderMediaCardsGrid(ruMovies.results, 'movie')}
+            </div>
           </div>
         )}
 
         {ruTvShows?.results && ruTvShows.results.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
-            <ContentRow title="Trending TV Shows">
-              {renderMediaCards(ruTvShows.results, 'tv')}
-            </ContentRow>
+          <div className="animate-slide-up py-4 group relative" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
+            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">Trending TV Shows</h2>
+            <div className="px-6 md:px-12 grid gap-4 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8">
+              {renderMediaCardsGrid(ruTvShows.results, 'tv')}
+            </div>
           </div>
         )}
 
         {ruEpisodes?.results && ruEpisodes.results.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
-            <ContentRow title="Trending Episodes">
-              {renderMediaCards(ruEpisodes.results, 'tv')}
-            </ContentRow>
+          <div className="animate-slide-up py-4 group relative" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
+            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">Trending Episodes</h2>
+            <div className="px-6 md:px-12 grid gap-4 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8">
+              {renderMediaCardsGrid(ruEpisodes.results, 'tv')}
+            </div>
           </div>
         )}
 
