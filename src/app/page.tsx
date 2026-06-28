@@ -145,17 +145,21 @@ export default async function Home() {
 
   const renderMediaCardsGrid = (items?: MediaItem[], defaultMediaType?: 'movie' | 'tv') => {
     if (!items) return null;
-    return items.slice(0, 16).map((item, index) => {
+    return items.slice(0, 10).map((item, index) => {
       const type = item.media_type || defaultMediaType;
       if (!type || type === 'person') return null;
       
       // Determine visibility to guarantee EXACTLY 2 full rows across all screen sizes
-      let displayClass = "block";
-      if (index >= 4 && index < 6) displayClass = "hidden sm:block";
-      if (index >= 6 && index < 8) displayClass = "hidden md:block";
-      if (index >= 8 && index < 10) displayClass = "hidden lg:block";
-      if (index >= 10 && index < 12) displayClass = "hidden xl:block";
-      if (index >= 12 && index < 16) displayClass = "hidden 2xl:block";
+      // Based on perfectly fixed widths (140->200px) and a max-w-[1400px] container:
+      // Mobile: 2 cols (4 items)
+      // sm & md: 3 cols (6 items)
+      // lg: 4 cols (8 items)
+      // xl+: 5 cols (10 items max)
+      let displayClass = "w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0";
+      
+      if (index >= 4 && index < 6) displayClass += " hidden sm:block";
+      if (index >= 6 && index < 8) displayClass += " hidden lg:block";
+      if (index >= 8 && index < 10) displayClass += " hidden xl:block";
       
       return (
         <div key={`grid-${type}-${item.id}-${index}`} className={displayClass}>
@@ -205,27 +209,27 @@ export default async function Home() {
 
         {/* Vidsrc.ru Content Grids */}
         {ruMovies?.results && ruMovies.results.length > 0 && (
-          <div className="animate-slide-up py-4 group relative" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
-            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">Trending Movies</h2>
-            <div className="px-6 md:px-12 grid gap-4 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8">
+          <div className="animate-slide-up py-4 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
+            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-6 pl-6 md:pl-12 tracking-tight">Trending Movies</h2>
+            <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
               {renderMediaCardsGrid(ruMovies.results, 'movie')}
             </div>
           </div>
         )}
 
         {ruTvShows?.results && ruTvShows.results.length > 0 && (
-          <div className="animate-slide-up py-4 group relative" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
-            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">Trending TV Shows</h2>
-            <div className="px-6 md:px-12 grid gap-4 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8">
+          <div className="animate-slide-up py-4 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
+            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-6 pl-6 md:pl-12 tracking-tight">Trending TV Shows</h2>
+            <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
               {renderMediaCardsGrid(ruTvShows.results, 'tv')}
             </div>
           </div>
         )}
 
         {ruEpisodes?.results && ruEpisodes.results.length > 0 && (
-          <div className="animate-slide-up py-4 group relative" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
-            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">Trending Episodes</h2>
-            <div className="px-6 md:px-12 grid gap-4 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8">
+          <div className="animate-slide-up py-4 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
+            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-6 pl-6 md:pl-12 tracking-tight">Trending Episodes</h2>
+            <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
               {renderMediaCardsGrid(ruEpisodes.results, 'tv')}
             </div>
           </div>
