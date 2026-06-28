@@ -152,24 +152,48 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   }, [isPlaying, isPlaceholder, addToHistory, updateProgress, tmdbId, mediaType, title, posterPath, season, episode, selectedAdapter]);
 
   const renderSourceSelector = () => (
-    <div className="flex flex-wrap items-center gap-2 px-2 mb-4">
-      <div className="flex items-center gap-2 text-zinc-400 mr-2">
-        <Server size={16} />
-        <span className="text-sm font-medium">Servers:</span>
+    <div className="w-full mt-6 animate-fade-in">
+      <div className="flex items-center gap-2 text-zinc-400 px-2 mb-3">
+        <Server size={14} className="text-zinc-500" />
+        <span className="text-xs font-bold uppercase tracking-widest">Select Server</span>
       </div>
-      {availableAdapters.map((adapter) => (
-        <button
-          key={adapter.name}
-          onClick={() => setSelectedAdapter(adapter)}
-          className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${
-            selectedAdapter.name === adapter.name 
-              ? 'bg-accent-red text-white shadow-[0_0_15px_rgba(239,68,68,0.4)]' 
-              : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
-          }`}
-        >
-          {adapter.displayName || adapter.name}
-        </button>
-      ))}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {availableAdapters.map((adapter) => {
+          const isActive = selectedAdapter.name === adapter.name;
+          return (
+            <button
+              key={adapter.name}
+              onClick={() => setSelectedAdapter(adapter)}
+              className={`group flex items-center justify-between px-4 py-3 rounded-full transition-all duration-300 border ${
+                isActive 
+                  ? 'bg-accent-red/10 border-accent-red text-white shadow-[0_0_15px_rgba(239,68,68,0.2)]' 
+                  : 'bg-bg-tertiary border-white/5 text-zinc-400 hover:bg-bg-hover hover:border-white/10 hover:text-white'
+              }`}
+            >
+              <span className="text-sm font-semibold truncate mr-2">
+                {adapter.displayName || adapter.name}
+              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                {isActive && (
+                  <span className="hidden sm:inline-block text-[10px] font-bold text-green-400 uppercase tracking-wider">
+                    Online
+                  </span>
+                )}
+                <div className="relative flex items-center justify-center w-2.5 h-2.5">
+                  {isActive ? (
+                    <>
+                      <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75"></div>
+                      <div className="relative w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.8)]"></div>
+                    </>
+                  ) : (
+                    <div className="w-2 h-2 bg-zinc-500 rounded-full"></div>
+                  )}
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 
@@ -177,7 +201,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   if (!isPlaying || isPlaceholder) {
     return (
       <div className="w-full">
-        {renderSourceSelector()}
         <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring group hover:-translate-y-2">
           <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center">
             
@@ -206,13 +229,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 </p>
                 </div>
               ) : (
-                <h3 className="text-2xl md:text-3xl font-black text-white opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform translate-y-4 group-hover:translate-y-0 ease-spring">
+                <h3 className="text-2xl md:text-3xl font-black text-white">
                   Play {title || (mediaType === 'movie' ? 'Movie' : 'Episode')}
                 </h3>
               )}
             </div>
           </div>
         </div>
+        {renderSourceSelector()}
       </div>
     );
   }
@@ -220,7 +244,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   // Active Player Iframe
   return (
     <div className="w-full animate-fade-in">
-      {renderSourceSelector()}
       <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring">
         <div ref={containerRef} className="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
           <iframe
@@ -233,6 +256,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           ></iframe>
         </div>
       </div>
+      {renderSourceSelector()}
     </div>
   );
 };
