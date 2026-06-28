@@ -97,16 +97,7 @@ export async function getTopRated(
   );
 }
 
-/** Multi-search across movies, TV shows, and people. */
-export async function searchMulti(
-  query: string,
-  page: number = 1
-): Promise<TMDBPaginatedResponse<MediaItem>> {
-  return tmdbFetch<TMDBPaginatedResponse<MediaItem>>('/search/multi', {
-    query,
-    page: String(page),
-  });
-}
+
 
 /** Get full movie details with credits, videos, similar, and recommendations. */
 export async function getMovieDetails(id: number): Promise<MovieDetails> {
@@ -122,34 +113,4 @@ export async function getTVDetails(id: number): Promise<TVShowDetails> {
   });
 }
 
-/** Get TV season details including all episodes. */
-export async function getTVSeasonDetails(
-  tvId: number,
-  seasonNumber: number
-): Promise<SeasonDetails> {
-  return tmdbFetch<SeasonDetails>(`/tv/${tvId}/season/${seasonNumber}`);
-}
 
-/** Get genre list for movies or TV. */
-export async function getGenres(
-  mediaType: 'movie' | 'tv'
-): Promise<{ genres: Genre[] }> {
-  return tmdbFetch<{ genres: Genre[] }>(`/genre/${mediaType}/list`);
-}
-
-/** Discover movies or TV by genre with sorting. */
-export async function discoverByGenre(
-  mediaType: 'movie' | 'tv',
-  genreId: number,
-  page: number = 1,
-  sortBy: string = 'popularity.desc'
-): Promise<TMDBPaginatedResponse<Movie | TVShow>> {
-  return tmdbFetch<TMDBPaginatedResponse<Movie | TVShow>>(
-    `/discover/${mediaType}`,
-    {
-      with_genres: String(genreId),
-      sort_by: sortBy,
-      page: String(page),
-    }
-  );
-}

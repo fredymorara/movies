@@ -24,10 +24,6 @@ export const SkeletonGrid = () => (
   </div>
 );
 
-export const SkeletonHero = () => (
-  <div className="w-full h-[85vh] min-h-[600px] max-h-[1000px] skeleton-shimmer"></div>
-);
-
 export const SkeletonDetail = () => (
   <div className="w-full">
     <div className="w-full min-h-[60vh] skeleton-shimmer"></div>

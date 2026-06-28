@@ -17,7 +17,7 @@ export interface Genre {
   name: string;
 }
 
-export interface MovieDetail {
+interface MovieDetail {
   id: number;
   title: string;
   tagline: string | null;
@@ -38,7 +38,7 @@ export interface MovieDetail {
   recommendations?: { results: MediaItem[] };
 }
 
-export interface TVDetail {
+interface TVDetail {
   id: number;
   name: string;
   tagline: string | null;
@@ -61,7 +61,7 @@ export interface TVDetail {
   recommendations?: { results: MediaItem[] };
 }
 
-export interface CastMember {
+interface CastMember {
   id: number;
   name: string;
   character: string;
@@ -69,7 +69,7 @@ export interface CastMember {
   order: number;
 }
 
-export interface CrewMember {
+interface CrewMember {
   id: number;
   name: string;
   job: string;
@@ -77,7 +77,7 @@ export interface CrewMember {
   profile_path: string | null;
 }
 
-export interface Video {
+interface Video {
   id: string;
   key: string;
   name: string;
@@ -85,7 +85,7 @@ export interface Video {
   type: string;
 }
 
-export interface Season {
+interface Season {
   id: number;
   name: string;
   season_number: number;
@@ -95,7 +95,7 @@ export interface Season {
   overview: string;
 }
 
-export interface Episode {
+interface Episode {
   id: number;
   name: string;
   overview: string;
@@ -107,7 +107,7 @@ export interface Episode {
   season_number: number;
 }
 
-export interface SeasonDetail {
+interface SeasonDetail {
   id: number;
   name: string;
   season_number: number;
@@ -129,7 +129,7 @@ export type TVShow = MediaItem;
 export type MovieDetails = MovieDetail;
 export type TVShowDetails = TVDetail;
 export type SeasonDetails = SeasonDetail;
-export type SearchResult = TMDBPaginatedResponse<MediaItem>;
+type SearchResult = TMDBPaginatedResponse<MediaItem>;
 
 export interface WatchProgress {
   id: number;

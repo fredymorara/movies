@@ -1,4 +1,4 @@
-export const VIDSRC_RU_BASE_URL = 'https://vidsrc-embed.ru';
+const VIDSRC_RU_BASE_URL = 'https://vidsrc-embed.ru';
 
 export interface VidsrcRuItem {
   imdb_id?: string;
@@ -10,7 +10,7 @@ export interface VidsrcRuItem {
   embed_url_tmdb?: string;
 }
 
-export interface VidsrcRuResponse {
+interface VidsrcRuResponse {
   result?: VidsrcRuItem[];
   pages?: number;
 }

@@ -13,7 +13,7 @@ export interface PlayerAdapter {
 // ---------------------------------------------------------------------------
 // VidEasy Adapter (https://videasy.net)
 // ---------------------------------------------------------------------------
-export const videasyAdapter: PlayerAdapter = {
+const videasyAdapter: PlayerAdapter = {
   name: 'videasy',
   displayName: 'Server 1',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
@@ -33,7 +33,7 @@ export const videasyAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 // VidNest Adapter (https://vidnest.fun)
 // ---------------------------------------------------------------------------
-export const vidnestAdapter: PlayerAdapter = {
+const vidnestAdapter: PlayerAdapter = {
   name: 'vidnest',
   displayName: 'Server 2',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
@@ -57,7 +57,7 @@ export const vidnestAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 // VidLink Adapter (https://vidlink.pro)
 // ---------------------------------------------------------------------------
-export const vidlinkAdapter: PlayerAdapter = {
+const vidlinkAdapter: PlayerAdapter = {
   name: 'vidlink',
   displayName: 'Server 3',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
@@ -79,7 +79,7 @@ export const vidlinkAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 // VidSrc Adapter (https://vidsrc.to)
 // ---------------------------------------------------------------------------
-export const vidsrcAdapter: PlayerAdapter = {
+const vidsrcAdapter: PlayerAdapter = {
   name: 'vidsrc',
   displayName: 'Server 4',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
@@ -93,7 +93,7 @@ export const vidsrcAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 // VidSrc.ru Adapter (https://vidsrc-embed.ru)
 // ---------------------------------------------------------------------------
-export const vidsrcRuAdapter: PlayerAdapter = {
+const vidsrcRuAdapter: PlayerAdapter = {
   name: 'vidsrc-ru',
   displayName: 'Server 5',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {

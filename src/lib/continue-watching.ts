@@ -85,8 +85,3 @@ export function removeFromWatchHistory(id: number, mediaType: string): void {
   writeStorage(filtered);
 }
 
-/** Check whether an item is already in the watch history. */
-export function isInWatchHistory(id: number, mediaType: string): boolean {
-  const items = readStorage();
-  return items.some((i) => i.id === id && i.mediaType === mediaType);
-}

@@ -34,30 +34,8 @@ async function fetchFromAPI<T>(
 // Hooks
 // ---------------------------------------------------------------------------
 
-export function useTrending(
-  mediaType: 'all' | 'movie' | 'tv' = 'all',
-  timeWindow: 'day' | 'week' = 'day'
-) {
-  return useQuery<TMDBPaginatedResponse<MediaItem>>({
-    queryKey: ['trending', mediaType, timeWindow],
-    queryFn: () =>
-      fetchFromAPI(`/trending/${mediaType}/${timeWindow}`),
-  });
-}
 
-export function usePopular(mediaType: 'movie' | 'tv') {
-  return useQuery<TMDBPaginatedResponse<Movie | TVShow>>({
-    queryKey: ['popular', mediaType],
-    queryFn: () => fetchFromAPI(`/${mediaType}/popular`),
-  });
-}
 
-export function useTopRated(mediaType: 'movie' | 'tv') {
-  return useQuery<TMDBPaginatedResponse<Movie | TVShow>>({
-    queryKey: ['topRated', mediaType],
-    queryFn: () => fetchFromAPI(`/${mediaType}/top_rated`),
-  });
-}
 
 export function useSearchMulti(query: string, page: number = 1) {
   return useQuery<TMDBPaginatedResponse<MediaItem>>({
