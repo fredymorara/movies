@@ -9,6 +9,7 @@ import {
 import { getVidsrcRuLatestMovies, getVidsrcRuLatestTvShows, getVidsrcRuLatestEpisodes, type VidsrcRuItem } from '@/lib/vidsrc-ru';
 import { HeroSection } from '@/components/HeroSection';
 import { ContentRow } from '@/components/ContentRow';
+import { PremiumBackdropCarousel } from '@/components/PremiumBackdropCarousel';
 import { MediaCard } from '@/components/MediaCard';
 import { ContinueWatchingRow } from '@/components/ContinueWatchingRow';
 import { MediaItem } from '@/lib/tmdb-types';
@@ -183,7 +184,7 @@ export default async function Home() {
         <HeroSection items={heroCandidates} />
       ) : null}
 
-      <div className="relative z-20 -mt-24 md:-mt-32 pb-8 space-y-4 md:space-y-6">
+      <div className="relative z-20 pb-8 space-y-8 md:space-y-12">
         {/* Continue Watching */}
         <div className="animate-slide-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
           <ContinueWatchingRow />
@@ -192,9 +193,7 @@ export default async function Home() {
         {/* TMDB Trending This Week */}
         {safeTrendingWeek.length > 0 && (
           <div className="animate-slide-up" style={{ animationDelay: '320ms', animationFillMode: 'both' }}>
-            <ContentRow title="Trending This Week">
-              {renderMediaCards(safeTrendingWeek)}
-            </ContentRow>
+            <PremiumBackdropCarousel title="Trending This Week" items={safeTrendingWeek} />
           </div>
         )}
 
@@ -209,8 +208,11 @@ export default async function Home() {
 
         {/* Vidsrc.ru Content Grids */}
         {ruMovies?.results && ruMovies.results.length > 0 && (
-          <div className="animate-slide-up py-4 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
-            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-6 pl-6 md:pl-12 tracking-tight">Trending Movies</h2>
+          <div className="animate-slide-up pt-4 pb-8 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
+            <div className="flex items-center gap-3 mb-6 pl-6 md:pl-12">
+              <div className="w-1.5 h-8 bg-brand-primary rounded-full shadow-[0_0_15px_rgba(255,0,0,0.6)]" />
+              <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight">Trending Movies</h2>
+            </div>
             <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
               {renderMediaCardsGrid(ruMovies.results, 'movie')}
             </div>
@@ -218,8 +220,11 @@ export default async function Home() {
         )}
 
         {ruTvShows?.results && ruTvShows.results.length > 0 && (
-          <div className="animate-slide-up py-4 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
-            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-6 pl-6 md:pl-12 tracking-tight">Trending TV Shows</h2>
+          <div className="animate-slide-up pt-4 pb-8 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
+            <div className="flex items-center gap-3 mb-6 pl-6 md:pl-12">
+              <div className="w-1.5 h-8 bg-brand-primary rounded-full shadow-[0_0_15px_rgba(255,0,0,0.6)]" />
+              <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight">Trending TV Shows</h2>
+            </div>
             <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
               {renderMediaCardsGrid(ruTvShows.results, 'tv')}
             </div>
@@ -227,8 +232,11 @@ export default async function Home() {
         )}
 
         {ruEpisodes?.results && ruEpisodes.results.length > 0 && (
-          <div className="animate-slide-up py-4 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
-            <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-6 pl-6 md:pl-12 tracking-tight">Trending Episodes</h2>
+          <div className="animate-slide-up pt-4 pb-8 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
+            <div className="flex items-center gap-3 mb-6 pl-6 md:pl-12">
+              <div className="w-1.5 h-8 bg-brand-primary rounded-full shadow-[0_0_15px_rgba(255,0,0,0.6)]" />
+              <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight">Trending Episodes</h2>
+            </div>
             <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
               {renderMediaCardsGrid(ruEpisodes.results, 'tv')}
             </div>
