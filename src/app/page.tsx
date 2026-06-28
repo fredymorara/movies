@@ -9,8 +9,8 @@ import {
 import { getVidsrcRuLatestMovies, getVidsrcRuLatestTvShows, getVidsrcRuLatestEpisodes, type VidsrcRuItem } from '@/lib/vidsrc-ru';
 import { HeroSection } from '@/components/HeroSection';
 import { ContentRow } from '@/components/ContentRow';
-import { PremiumBackdropCarousel } from '@/components/PremiumBackdropCarousel';
 import { MediaCard } from '@/components/MediaCard';
+import { StaggeredGrid } from '@/components/StaggeredGrid';
 import { ContinueWatchingRow } from '@/components/ContinueWatchingRow';
 import { MediaItem } from '@/lib/tmdb-types';
 
@@ -144,39 +144,6 @@ export default async function Home() {
     });
   };
 
-  const renderMediaCardsGrid = (items?: MediaItem[], defaultMediaType?: 'movie' | 'tv') => {
-    if (!items) return null;
-    return items.slice(0, 10).map((item, index) => {
-      const type = item.media_type || defaultMediaType;
-      if (!type || type === 'person') return null;
-      
-      // Determine visibility to guarantee EXACTLY 2 full rows across all screen sizes
-      // Based on perfectly fixed widths (140->200px) and a max-w-[1400px] container:
-      // Mobile: 2 cols (4 items)
-      // sm & md: 3 cols (6 items)
-      // lg: 4 cols (8 items)
-      // xl+: 5 cols (10 items max)
-      let displayClass = "w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0";
-      
-      if (index >= 4 && index < 6) displayClass += " hidden sm:block";
-      if (index >= 6 && index < 8) displayClass += " hidden lg:block";
-      if (index >= 8 && index < 10) displayClass += " hidden xl:block";
-      
-      return (
-        <div key={`grid-${type}-${item.id}-${index}`} className={displayClass}>
-          <MediaCard
-            id={item.id}
-            title={type === 'movie' ? (item.title || '') : (item.name || '')}
-            posterPath={item.poster_path}
-            voteAverage={item.vote_average}
-            releaseDate={type === 'movie' ? item.release_date : item.first_air_date}
-            mediaType={type}
-          />
-        </div>
-      );
-    });
-  };
-
   return (
     <div className="w-full pb-4">
       {/* Hero Section Carousel */}
@@ -184,16 +151,37 @@ export default async function Home() {
         <HeroSection items={heroCandidates} />
       ) : null}
 
-      <div className="relative z-20 pb-8 space-y-8 md:space-y-12">
+      <div className="relative z-20 space-y-12 md:space-y-16">
         {/* Continue Watching */}
-        <div className="animate-slide-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
+        <div className="animate-slide-up mt-8 md:mt-12" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
           <ContinueWatchingRow />
         </div>
 
         {/* TMDB Trending This Week */}
         {safeTrendingWeek.length > 0 && (
           <div className="animate-slide-up" style={{ animationDelay: '320ms', animationFillMode: 'both' }}>
-            <PremiumBackdropCarousel title="Trending This Week" items={safeTrendingWeek} />
+            <ContentRow title="Trending This Week">
+              {renderMediaCards(safeTrendingWeek)}
+            </ContentRow>
+          </div>
+        )}
+
+        {/* Vidsrc.ru Content Grids (Bespoke Layouts) */}
+        {ruMovies?.results && ruMovies.results.length > 0 && (
+          <div className="animate-slide-up" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
+            <StaggeredGrid items={ruMovies.results} title="Trending Movies" eyebrow="Top 10 Worldwide" />
+          </div>
+        )}
+
+        {ruTvShows?.results && ruTvShows.results.length > 0 && (
+          <div className="animate-slide-up" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
+            <StaggeredGrid items={ruTvShows.results} title="Trending TV Shows" eyebrow="Most Binged" />
+          </div>
+        )}
+
+        {ruEpisodes?.results && ruEpisodes.results.length > 0 && (
+          <div className="animate-slide-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
+            <StaggeredGrid items={ruEpisodes.results} title="Latest Episodes" eyebrow="Fresh Drops" />
           </div>
         )}
 
@@ -203,43 +191,6 @@ export default async function Home() {
             <ContentRow title="Popular TV Shows">
               {renderMediaCards(safePopularTv, 'tv')}
             </ContentRow>
-          </div>
-        )}
-
-        {/* Vidsrc.ru Content Grids */}
-        {ruMovies?.results && ruMovies.results.length > 0 && (
-          <div className="animate-slide-up pt-4 pb-8 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
-            <div className="flex items-center gap-3 mb-6 pl-6 md:pl-12">
-              <div className="w-1.5 h-8 bg-brand-primary rounded-full shadow-[0_0_15px_rgba(255,0,0,0.6)]" />
-              <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight">Trending Movies</h2>
-            </div>
-            <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
-              {renderMediaCardsGrid(ruMovies.results, 'movie')}
-            </div>
-          </div>
-        )}
-
-        {ruTvShows?.results && ruTvShows.results.length > 0 && (
-          <div className="animate-slide-up pt-4 pb-8 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
-            <div className="flex items-center gap-3 mb-6 pl-6 md:pl-12">
-              <div className="w-1.5 h-8 bg-brand-primary rounded-full shadow-[0_0_15px_rgba(255,0,0,0.6)]" />
-              <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight">Trending TV Shows</h2>
-            </div>
-            <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
-              {renderMediaCardsGrid(ruTvShows.results, 'tv')}
-            </div>
-          </div>
-        )}
-
-        {ruEpisodes?.results && ruEpisodes.results.length > 0 && (
-          <div className="animate-slide-up pt-4 pb-8 group relative w-full max-w-[1400px] mx-auto" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
-            <div className="flex items-center gap-3 mb-6 pl-6 md:pl-12">
-              <div className="w-1.5 h-8 bg-brand-primary rounded-full shadow-[0_0_15px_rgba(255,0,0,0.6)]" />
-              <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight">Trending Episodes</h2>
-            </div>
-            <div className="px-6 md:px-12 flex flex-wrap justify-center gap-4 md:gap-6">
-              {renderMediaCardsGrid(ruEpisodes.results, 'tv')}
-            </div>
           </div>
         )}
 
@@ -253,7 +204,7 @@ export default async function Home() {
         )}
 
         {safeTopRatedTv.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '440ms', animationFillMode: 'both' }}>
+          <div className="animate-slide-up pb-16" style={{ animationDelay: '440ms', animationFillMode: 'both' }}>
             <ContentRow title="Top Rated TV Shows">
               {renderMediaCards(safeTopRatedTv, 'tv')}
             </ContentRow>

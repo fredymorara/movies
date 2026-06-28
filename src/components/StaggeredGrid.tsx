@@ -1,0 +1,60 @@
+import React from 'react';
+import { MediaCard } from './MediaCard';
+import { MediaItem } from '@/lib/tmdb-types';
+
+interface StaggeredGridProps {
+  items: MediaItem[];
+  title: string;
+  eyebrow?: string;
+}
+
+export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyebrow }) => {
+  if (!items || items.length === 0) return null;
+
+  return (
+    <div className="w-full py-8 md:py-16 relative">
+      <div className="w-full px-4 md:px-12 flex flex-col gap-8 lg:gap-12">
+        {/* Editorial Header */}
+        <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto space-y-4">
+          {eyebrow && (
+            <span className="px-3 py-1 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.3em] font-bold text-white/60 border border-white/5">
+              {eyebrow}
+            </span>
+          )}
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-outfit font-black text-white tracking-[-0.02em] leading-tight drop-shadow-xl">
+            {title}
+          </h2>
+        </div>
+
+        {/* Staggered Masonry Layout */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8 pb-16 lg:pb-0">
+          {items.slice(0, 10).map((item, index) => {
+            // Create a breathtaking fashion-editorial rhythm
+            // Columns 1, 3, 5 sit higher. Columns 2, 4 sink lower.
+            const colIndex = index % 5;
+            const isStaggered = colIndex % 2 !== 0;
+            const translateY = isStaggered ? 'lg:translate-y-12' : 'translate-y-0';
+
+            return (
+              <div 
+                key={`staggered-${item.id}-${index}`} 
+                className={`w-full transition-transform duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] ${translateY}`}
+              >
+                <div className="rounded-[1.875rem] overflow-hidden bg-bg-secondary shadow-2xl">
+                  <MediaCard
+                    id={item.id}
+                    title={item.media_type === 'movie' ? (item.title || '') : (item.name || '')}
+                    posterPath={item.poster_path}
+                    voteAverage={item.vote_average}
+                    releaseDate={item.media_type === 'movie' ? item.release_date : item.first_air_date}
+                    mediaType={item.media_type || 'movie'}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -44,7 +44,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
   }, [children]);
 
   return (
-    <div className="py-2 group relative">
+    <div className="py-2 group/row relative">
       <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">
         {title}
       </h2>
@@ -54,7 +54,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         {showLeftArrow && (
           <button 
             onClick={() => scroll('left')}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 ease-spring hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover/row:opacity-100 transition-all duration-500 ease-spring hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
             aria-label="Scroll left"
           >
             <ChevronLeft size={28} className="text-white pr-1" />
@@ -80,7 +80,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         {showRightArrow && (
           <button 
             onClick={() => scroll('right')}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 ease-spring hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover/row:opacity-100 transition-all duration-500 ease-spring hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
             aria-label="Scroll right"
           >
             <ChevronRight size={28} className="text-white pl-1" />

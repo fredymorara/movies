@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { X, Play } from 'lucide-react';
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
 import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
-
 import { SkeletonRow } from './SkeletonLoader';
+import { CinematicImage } from './CinematicImage';
 
 export const ContinueWatchingRow: React.FC = () => {
   const { watchHistory, loading, removeFromHistory } = useContinueWatching();
@@ -27,7 +27,7 @@ export const ContinueWatchingRow: React.FC = () => {
   }
 
   return (
-    <div className="py-2 group relative">
+    <div className="py-2 relative">
       <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">
         Continue Watching
       </h2>
@@ -49,46 +49,41 @@ export const ContinueWatchingRow: React.FC = () => {
                   e.stopPropagation();
                   removeFromHistory(item.id, item.mediaType);
                 }}
-                className="absolute -top-3 -right-3 z-30 w-8 h-8 bg-black/80 backdrop-blur-md hover:bg-white text-zinc-400 hover:text-black rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-white/10 transition-all duration-300 ease-spring opacity-0 group-hover/item:opacity-100 hover:scale-110 active:scale-90"
+                className="absolute -top-3 -right-3 z-30 w-8 h-8 bg-black/80 backdrop-blur-md hover:bg-white text-zinc-400 hover:text-black rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.5)] border border-white/10 transition-all duration-300 ease-spring opacity-100 lg:opacity-0 lg:group-hover/item:opacity-100 hover:scale-110 active:scale-90"
                 aria-label="Remove from history"
               >
                 <X size={16} strokeWidth={2.5} />
               </button>
 
               <Link href={href} className="block relative w-full outline-none">
-                {/* Outer Shell (Double-Bezel) */}
-                <div className="bg-white/5 p-1.5 rounded-4xl border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)] transition-all duration-700 ease-spring group-hover/item:-translate-y-2 group-hover/item:shadow-[0_20px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.05)] group-active/item:scale-[0.98] group-active/item:translate-y-0">
-                  
-                  {/* Inner Core */}
-                  <div className="relative w-full aspect-video rounded-[1.625rem] overflow-hidden bg-bg-secondary shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
-                    {imageUrl ? (
-                      <img
-                        src={imageUrl}
-                        alt={item.title}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-spring group-hover/item:scale-105 opacity-80 group-hover/item:opacity-100"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-zinc-600 font-medium">
-                        No Image
-                      </div>
-                    )}
-                    
-                    {/* Play Overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 ease-spring">
-                      <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center pl-1 text-white shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-transform duration-500 ease-spring group-hover/item:scale-110">
-                        <Play fill="currentColor" size={24} />
-                      </div>
+                {/* Single Bezel / Card Core */}
+                <div className="relative w-full aspect-video rounded-[1.625rem] overflow-hidden bg-bg-secondary shadow-[0_4px_24px_rgba(0,0,0,0.2)] border border-white/5 transition-all duration-700 ease-spring group-hover/item:-translate-y-2 group-hover/item:shadow-[0_20px_40px_rgba(0,0,0,0.5)] group-active/item:scale-[0.98] group-active/item:translate-y-0">
+                  {imageUrl ? (
+                    <CinematicImage
+                      src={imageUrl}
+                      alt={item.title}
+                      className="absolute inset-0 w-full h-full transition-transform duration-700 ease-spring group-hover/item:scale-105 opacity-80 group-hover/item:opacity-100"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-zinc-600 font-medium">
+                      No Image
                     </div>
+                  )}
+                  
+                  {/* Play Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 ease-spring">
+                    <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center pl-1 text-white shadow-[0_0_30px_rgba(255,255,255,0.1)] transition-transform duration-500 ease-spring group-hover/item:scale-110">
+                      <Play fill="currentColor" size={24} />
+                    </div>
+                  </div>
 
-                    {/* Glowing Hairline Progress Bar */}
-                    <div className="absolute bottom-0 left-0 w-full h-[2px] bg-black/60 backdrop-blur-sm z-20">
-                      <div 
-                        className="h-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] relative"
-                        style={{ width: `${Math.max(2, item.progress)}%` }}
-                      >
-                        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[4px] h-[4px] bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,1)]" />
-                      </div>
+                  {/* Glowing Hairline Progress Bar */}
+                  <div className="absolute bottom-0 left-0 w-full h-[2px] bg-black/60 backdrop-blur-sm z-20">
+                    <div 
+                      className="h-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] relative"
+                      style={{ width: `${Math.max(2, item.progress)}%` }}
+                    >
+                      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[4px] h-[4px] bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,1)]" />
                     </div>
                   </div>
                 </div>

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getTrending, getPopular, getTopRated } from '@/lib/tmdb';
+import { getVidsrcRuLatestMovies, getVidsrcRuLatestTvShows, getVidsrcRuLatestEpisodes } from '@/lib/vidsrc-ru';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Ensure the fallback strictly uses the non-www domain
@@ -22,14 +23,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       popularMovies,
       popularTv,
       topRatedMovies,
-      topRatedTv
+      topRatedTv,
+      rawRuMovies,
+      rawRuTvShows,
+      rawRuEpisodes
     ] = await Promise.all([
       getTrending('movie', 'week'),
       getTrending('tv', 'week'),
       getPopular('movie'),
       getPopular('tv'),
       getTopRated('movie'),
-      getTopRated('tv')
+      getTopRated('tv'),
+      getVidsrcRuLatestMovies().catch(() => []),
+      getVidsrcRuLatestTvShows().catch(() => []),
+      getVidsrcRuLatestEpisodes().catch(() => [])
     ]);
 
     // Use a Map to deduplicate items (e.g., a movie might be both trending and top rated)
@@ -59,6 +66,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     addItemsToSitemap(trendingTv?.results || [], 'tv');
     addItemsToSitemap(popularTv?.results || [], 'tv');
     addItemsToSitemap(topRatedTv?.results || [], 'tv');
+
+    // Add Vidsrc Items
+    const addVidsrcItems = (items: any[], type: 'movie' | 'tv') => {
+      if (!items) return;
+      items.forEach((item: any) => {
+        const tmdbId = item.tmdb_id;
+        if (!tmdbId || isNaN(Number(tmdbId))) return;
+        const url = `${siteUrl}/${type}/${tmdbId}`;
+        if (!uniqueRoutes.has(url)) {
+          uniqueRoutes.set(url, {
+            url,
+            lastModified: new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.9,
+          });
+        }
+      });
+    };
+
+    addVidsrcItems(rawRuMovies || [], 'movie');
+    addVidsrcItems(rawRuTvShows || [], 'tv');
+    addVidsrcItems(rawRuEpisodes || [], 'tv');
 
     return [...routes, ...Array.from(uniqueRoutes.values())];
   } catch (error) {
