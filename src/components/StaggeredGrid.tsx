@@ -38,7 +38,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
             return (
               <div 
                 key={`staggered-${item.id}-${index}`} 
-                className={`w-full transition-transform duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] ${translateY}`}
+                className={`w-full transition-transform duration-1000 ease-spring ${translateY}`}
               >
                 <div className="rounded-[1.875rem] overflow-hidden bg-bg-secondary shadow-2xl">
                   <MediaCard
@@ -47,7 +47,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
                     posterPath={item.poster_path}
                     voteAverage={item.vote_average}
                     releaseDate={item.media_type === 'movie' ? item.release_date : item.first_air_date}
-                    mediaType={item.media_type || 'movie'}
+                    mediaType={(item.media_type === 'tv' ? 'tv' : 'movie')}
                   />
                 </div>
               </div>

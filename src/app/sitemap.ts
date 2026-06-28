@@ -42,10 +42,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Use a Map to deduplicate items (e.g., a movie might be both trending and top rated)
     const uniqueRoutes = new Map<string, MetadataRoute.Sitemap[0]>();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const addItemsToSitemap = (items: any[], type: 'movie' | 'tv') => {
+    const addItemsToSitemap = (items: { id?: number }[], type: 'movie' | 'tv') => {
       if (!items) return;
-      items.forEach((item: any) => {
+      items.forEach((item) => {
         if (!item.id) return;
         const url = `${siteUrl}/${type}/${item.id}`;
         if (!uniqueRoutes.has(url)) {
@@ -68,9 +67,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     addItemsToSitemap(topRatedTv?.results || [], 'tv');
 
     // Add Vidsrc Items
-    const addVidsrcItems = (items: any[], type: 'movie' | 'tv') => {
+    const addVidsrcItems = (items: { tmdb_id?: string | number }[], type: 'movie' | 'tv') => {
       if (!items) return;
-      items.forEach((item: any) => {
+      items.forEach((item) => {
         const tmdbId = item.tmdb_id;
         if (!tmdbId || isNaN(Number(tmdbId))) return;
         const url = `${siteUrl}/${type}/${tmdbId}`;

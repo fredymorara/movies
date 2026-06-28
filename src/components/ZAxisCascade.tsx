@@ -41,7 +41,7 @@ export const ZAxisCascade: React.FC<ZAxisCascadeProps> = ({ items, title, eyebro
             return (
               <div 
                 key={`zaxis-${item.id}-${index}`} 
-                className="absolute w-[200px] md:w-[260px] lg:w-[300px] transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:!z-50 hover:!rotate-0 hover:scale-110 hover:!-translate-y-8"
+                className="absolute w-[200px] md:w-[260px] lg:w-[300px] transition-all duration-700 ease-spring hover:z-50! hover:rotate-0! hover:scale-110 hover:-translate-y-8!"
                 style={{
                   zIndex,
                   transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotation}deg)`,
@@ -57,7 +57,7 @@ export const ZAxisCascade: React.FC<ZAxisCascadeProps> = ({ items, title, eyebro
                       posterPath={item.poster_path}
                       voteAverage={item.vote_average}
                       releaseDate={item.media_type === 'movie' ? item.release_date : item.first_air_date}
-                      mediaType={item.media_type || 'tv'}
+                      mediaType={item.media_type === 'movie' ? 'movie' : 'tv'}
                     />
                   </div>
                 </div>

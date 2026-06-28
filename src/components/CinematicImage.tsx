@@ -38,7 +38,7 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
         alt={alt}
         loading="lazy"
         onLoad={() => setIsLoaded(true)}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-spring ${
           isLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       />

@@ -4,9 +4,9 @@ export default function Loading() {
   return (
     <div className="w-full bg-[#050505] min-h-screen">
       {/* Hero Skeleton (100vh) */}
-      <div className="relative w-full h-[100dvh] flex flex-col justify-end pb-16 md:pb-24 pt-32 px-6 md:px-12 animate-pulse">
+      <div className="relative w-full h-dvh flex flex-col justify-end pb-16 md:pb-24 pt-32 px-6 md:px-12 animate-pulse">
         {/* Abstract Bloom Approximation */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 opacity-50" />
+        <div className="absolute inset-0 z-0 bg-linear-to-br from-zinc-900 via-black to-zinc-900 opacity-50" />
         
         <div className="relative z-10 w-full max-w-3xl space-y-6">
           {/* Eyebrow */}

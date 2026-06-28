@@ -115,52 +115,66 @@ export function ContinueWatchingProvider({ children }: Readonly<{ children: Reac
         ...item,
         lastWatched: item.lastWatched || new Date().toISOString(),
       };
+      
+      // Optimistic state update
+      setWatchHistory((prev) => {
+        if (prev.some((i) => i.id === fullItem.id && i.mediaType === fullItem.mediaType)) {
+          return prev;
+        }
+        return [fullItem, ...prev];
+      });
+
       if (user) {
-        syncToBackend(fullItem).then(fetchBackendHistory);
+        syncToBackend(fullItem);
       } else {
         addToLocalWatchHistory(fullItem);
-        setWatchHistory(getLocalWatchHistory());
       }
     },
-    [user, fetchBackendHistory, syncToBackend]
+    [user, syncToBackend]
   );
 
   const updateProgress = useCallback(
     (id: number, mediaType: string, progress: number, timestamp?: number, duration?: number) => {
-      if (user) {
-        // Backend update via saveProgress (requires building the full item or doing a targeted update)
-        // Since we upsert, we need the existing item context
-        const existing = watchHistory.find((i) => i.id === id && i.mediaType === mediaType);
-        if (existing) {
-          const updated = { ...existing, progress, timestamp, duration };
-          syncToBackend(updated).then(fetchBackendHistory);
-        }
-      } else {
-        updateLocalWatchProgress(id, mediaType, progress, timestamp, duration);
-        setWatchHistory(getLocalWatchHistory());
-      }
+      setWatchHistory((prev) => {
+        const existing = prev.find((i) => i.id === id && i.mediaType === mediaType);
+        if (!existing) return prev;
+
+        const updatedItem = { ...existing, progress, timestamp, duration };
+        
+        // Fire side-effects outside of render
+        setTimeout(() => {
+          if (user) {
+            syncToBackend(updatedItem);
+          } else {
+            updateLocalWatchProgress(id, mediaType, progress, timestamp, duration);
+          }
+        }, 0);
+
+        return prev.map((i) => (i.id === id && i.mediaType === mediaType ? updatedItem : i));
+      });
     },
-    [user, watchHistory, fetchBackendHistory, syncToBackend]
+    [user, syncToBackend]
   );
 
   const removeFromHistory = useCallback(
     async (id: number, mediaType: string) => {
+      // Optimistic UI update
+      setWatchHistory((prev) => prev.filter((i) => !(i.id === id && i.mediaType === mediaType)));
+
       if (user) {
         try {
           await fetch(`${API_URL}/progress/${id}`, {
             method: 'DELETE',
             credentials: 'include',
           });
-          fetchBackendHistory();
         } catch (e) {
           console.error('Failed to delete progress from backend', e);
         }
       } else {
         removeFromLocalWatchHistory(id, mediaType);
-        setWatchHistory(getLocalWatchHistory());
       }
     },
-    [user, fetchBackendHistory]
+    [user]
   );
 
   const isInHistory = useCallback(

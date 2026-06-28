@@ -40,7 +40,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
 
   return (
     <div 
-      className="relative w-full min-h-[100dvh] flex flex-col justify-end pb-16 md:pb-24 pt-32 bg-[#050505] overflow-hidden group"
+      className="relative w-full min-h-dvh flex flex-col justify-end pb-16 md:pb-24 pt-32 bg-[#050505] overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -65,7 +65,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       <div className="absolute inset-y-0 left-4 z-30 flex items-center pointer-events-none">
         <button 
           onClick={(e) => { e.stopPropagation(); prevSlide(); }}
-          className="pointer-events-auto w-16 h-16 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-50 hover:!opacity-100 transition-opacity duration-500 ease-spring"
+          className="pointer-events-auto w-16 h-16 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-50 hover:opacity-100! transition-opacity duration-500 ease-spring"
         >
           <ChevronLeft size={48} strokeWidth={1} />
         </button>
@@ -73,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       <div className="absolute inset-y-0 right-4 z-30 flex items-center pointer-events-none">
         <button 
           onClick={(e) => { e.stopPropagation(); nextSlide(); }}
-          className="pointer-events-auto w-16 h-16 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-50 hover:!opacity-100 transition-opacity duration-500 ease-spring"
+          className="pointer-events-auto w-16 h-16 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-50 hover:opacity-100! transition-opacity duration-500 ease-spring"
         >
           <ChevronRight size={48} strokeWidth={1} />
         </button>
@@ -109,8 +109,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
             <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary opacity-60" />
             
             {/* Heavy Readability Fade (Fade to Black) */}
-            <div className="absolute inset-0 z-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent opacity-100" />
-            <div className="absolute bottom-0 w-full h-2/3 bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent z-0" />
+            <div className="absolute inset-0 z-0 bg-linear-to-t from-[#050505] via-[#050505]/60 to-transparent opacity-100" />
+            <div className="absolute bottom-0 w-full h-2/3 bg-linear-to-t from-[#050505] via-[#050505]/80 to-transparent z-0" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -184,7 +184,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
             <button
               key={idx}
               onClick={() => setCurrentIndex(idx)}
-              className={`h-1.5 rounded-full transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              className={`h-1.5 rounded-full transition-all duration-700 ease-spring ${
                 idx === currentIndex 
                   ? 'w-10 bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]' 
                   : 'w-2 bg-white/20 hover:bg-white/50'
