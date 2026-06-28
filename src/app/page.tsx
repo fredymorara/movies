@@ -119,10 +119,8 @@ export default async function Home() {
   const safeTopRatedMovies = topRatedMovies?.results?.filter(isStrictlySafeForMainPage) || [];
   const safeTopRatedTv = topRatedTv?.results?.filter(isStrictlySafeForMainPage) || [];
 
-  // Select hero items (top 5 movies and top 5 tv from vidsrc)
-  const topMovies = ruMovies?.results?.slice(0, 5) || [];
-  const topTv = ruTvShows?.results?.slice(0, 5) || [];
-  const heroCandidates = [...topMovies, ...topTv];
+  // Select hero items entirely from TMDB Trending data
+  const heroCandidates = safeTrendingWeek.slice(0, 10);
 
   const renderMediaCards = (items?: MediaItem[], defaultMediaType?: 'movie' | 'tv') => {
     if (!items) return null;
