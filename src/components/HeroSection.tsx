@@ -65,6 +65,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       <div className="absolute inset-y-0 left-4 z-30 flex items-center pointer-events-none">
         <button 
           onClick={(e) => { e.stopPropagation(); prevSlide(); }}
+          aria-label="Previous Slide"
           className="pointer-events-auto w-16 h-16 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-50 hover:opacity-100! transition-opacity duration-500 ease-spring"
         >
           <ChevronLeft size={48} strokeWidth={1} />
@@ -73,6 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       <div className="absolute inset-y-0 right-4 z-30 flex items-center pointer-events-none">
         <button 
           onClick={(e) => { e.stopPropagation(); nextSlide(); }}
+          aria-label="Next Slide"
           className="pointer-events-auto w-16 h-16 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-50 hover:opacity-100! transition-opacity duration-500 ease-spring"
         >
           <ChevronRight size={48} strokeWidth={1} />
@@ -184,6 +186,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
             <button
               key={idx}
               onClick={() => setCurrentIndex(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
               className={`h-1.5 rounded-full transition-all duration-700 ease-spring ${
                 idx === currentIndex 
                   ? 'w-10 bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]' 

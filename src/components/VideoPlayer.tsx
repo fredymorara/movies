@@ -211,6 +211,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             <div className="relative z-10 flex flex-col items-center">
               <button 
                 onClick={() => setIsPlaying(true)}
+                aria-label={`Play ${title || (mediaType === 'movie' ? 'Movie' : 'Episode')}`}
                 className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border border-accent-red/30 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 transition-all duration-700 ease-spring relative"
               >
                 <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl"></div>

@@ -152,6 +152,7 @@ const Navbar = () => {
               </div>
 
               <button 
+                aria-label="Toggle Search"
                 className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
                 onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
               >
@@ -159,6 +160,7 @@ const Navbar = () => {
               </button>
 
               <button 
+                aria-label="Toggle Mobile Menu"
                 className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors z-50 relative"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >

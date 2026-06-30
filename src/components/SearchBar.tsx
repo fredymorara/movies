@@ -71,6 +71,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
         </div>
         <input
           type="text"
+          aria-label="Search movies and TV shows"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);

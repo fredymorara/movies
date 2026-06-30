@@ -59,6 +59,7 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
         <div className="absolute left-0 top-0 bottom-2 w-16 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 flex items-center justify-start pointer-events-none">
           <button 
             onClick={() => scroll('left')}
+            aria-label="Scroll left"
             className="w-8 h-8 rounded-full bg-[#1a1a1a] border border-white/10 text-white flex items-center justify-center pointer-events-auto hover:bg-white/20 transition-colors shadow-lg"
           >
             <ChevronLeft size={16} />
@@ -92,6 +93,7 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
         <div className="absolute right-0 top-0 bottom-2 w-16 bg-gradient-to-l from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 flex items-center justify-end pointer-events-none">
           <button 
             onClick={() => scroll('right')}
+            aria-label="Scroll right"
             className="w-8 h-8 rounded-full bg-[#1a1a1a] border border-white/10 text-white flex items-center justify-center pointer-events-auto hover:bg-white/20 transition-colors shadow-lg"
           >
             <ChevronRight size={16} />

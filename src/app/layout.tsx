@@ -21,6 +21,9 @@ const seoDescription = "Free movies online, here you can watch movies online in 
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     default: seoTitle,
     template: `%s | ${appName}`,
