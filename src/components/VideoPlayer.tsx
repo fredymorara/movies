@@ -43,9 +43,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
        // predictive offset: Dub is generally 2 episodes behind Sub
        const estimatedLatestDub = Math.max(1, latestSubEpisode - 2);
        if (episode > estimatedLatestDub) {
-          // Force sub and show warning
-          setAudioPref('sub');
-          setDubWarning(true);
+          // Defer the state updates to the next tick to avoid synchronous cascading renders
+          setTimeout(() => {
+            setAudioPref('sub');
+            setDubWarning(true);
+          }, 0);
           const timer = setTimeout(() => setDubWarning(false), 5000);
           return () => clearTimeout(timer);
        }
@@ -168,6 +170,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         if (selectedAdapter.name === 'videasy' && event.origin.endsWith('videasy.net')) {
           handleVideasyMessage(data);
         } else if (selectedAdapter.name === 'vidnest' && event.origin === 'https://vidnest.fun') {
+          handleVidnestMessage(data);
+        } else if (selectedAdapter.name === 'vidlink' && event.origin === 'https://vidlink.pro') {
           handleVidnestMessage(data);
         }
       } catch (err) {

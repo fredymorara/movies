@@ -52,7 +52,7 @@ const vidnestAdapter: PlayerAdapter = {
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp, audioPref, autoPlay, autoSkip }) => {
     if (mediaType === 'anime') {
       let url = `https://vidnest.fun/anime/${tmdbId}/${episode || 1}/${audioPref || 'sub'}`;
-      let params: string[] = [];
+      const params: string[] = [];
       if (timestamp) params.push(`progress=${Math.floor(timestamp)}`);
       if (autoPlay) params.push(`autoplay=true`);
       if (autoSkip) params.push(`autoskip=true`);
@@ -79,16 +79,21 @@ const vidnestAdapter: PlayerAdapter = {
 const vidlinkAdapter: PlayerAdapter = {
   name: 'vidlink',
   displayName: 'Server 3',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp, autoPlay }) => {
     let url = '';
+    const colors = 'primaryColor=10b981&secondaryColor=a2a2a2&iconColor=eefdec';
+    
     if (mediaType === 'tv' && season && episode) {
-      url = `https://vidlink.pro/tv/${tmdbId}/${season}/${episode}?primaryColor=EF4444&secondaryColor=170000&iconColor=EF4444&nextbutton=true`;
+      url = `https://vidlink.pro/tv/${tmdbId}/${season}/${episode}?${colors}&nextbutton=true`;
     } else {
-      url = `https://vidlink.pro/movie/${tmdbId}?primaryColor=EF4444&secondaryColor=170000&iconColor=EF4444`;
+      url = `https://vidlink.pro/movie/${tmdbId}?${colors}`;
     }
     
     if (timestamp) {
       url += `&startAt=${Math.floor(timestamp)}`;
+    }
+    if (autoPlay !== undefined) {
+      url += `&autoplay=${autoPlay}`;
     }
     
     return url;

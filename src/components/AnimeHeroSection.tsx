@@ -1,8 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Play, Info, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getBackdropUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
@@ -40,7 +41,7 @@ export const AnimeHeroSection: React.FC<AnimeHeroSectionProps> = ({ items }) => 
 
   return (
     <div 
-      className="relative w-full min-h-[85vh] flex flex-col justify-center pb-16 md:pb-24 pt-32 bg-[#030305] overflow-hidden group"
+      className="relative w-full min-h-[85vh] flex flex-col justify-center pb-16 md:pb-24 pt-32 bg-bg-primary overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -97,8 +98,8 @@ export const AnimeHeroSection: React.FC<AnimeHeroSectionProps> = ({ items }) => 
               draggable={false}
             />
             {/* Emerald Anime Gradient */}
-            <div className="absolute inset-0 z-0 bg-linear-to-r from-[#030305] via-[#030305]/80 to-transparent opacity-100" />
-            <div className="absolute inset-0 z-0 bg-linear-to-t from-[#030305] via-transparent to-transparent opacity-100" />
+            <div className="absolute inset-0 z-0 bg-linear-to-r from-bg-primary via-bg-primary/80 to-transparent opacity-100" />
+            <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-transparent to-transparent opacity-100" />
             {/* Emerald accent glow */}
             <div className="absolute bottom-0 left-0 w-full h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,var(--tw-gradient-stops))] from-accent-red/20 via-transparent to-transparent opacity-80 mix-blend-screen" />
           </motion.div>
@@ -136,9 +137,10 @@ export const AnimeHeroSection: React.FC<AnimeHeroSectionProps> = ({ items }) => 
           </h1>
 
           {/* Japanese Title Subtext */}
-          {currentItem.original_name && currentItem.original_name !== title && (
+          {(currentItem.original_name || currentItem.original_title) && 
+           (currentItem.original_name || currentItem.original_title) !== title && (
             <h2 className="text-xl md:text-2xl text-zinc-400 font-medium mb-6 line-clamp-1 tracking-wide">
-              {currentItem.original_name}
+              {currentItem.original_name || currentItem.original_title}
             </h2>
           )}
 

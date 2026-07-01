@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React from 'react';
@@ -54,22 +55,25 @@ export const AnimeDetailHero: React.FC<AnimeDetailHeroProps> = ({
   };
 
   return (
-    <div className="w-full bg-[#030305] pb-16">
+    <div className="w-full bg-bg-primary pb-16">
       {/* Ultra-wide Banner Header */}
       <div className="relative w-full h-[35vh] md:h-[45vh] max-h-[500px]">
-        {backdropPath ? (
-          <img
-            src={getBackdropUrl(backdropPath, 'w1280')}
-            alt={title}
-            className="w-full h-full object-cover object-center"
-          />
-        ) : (
-          <div className="w-full h-full bg-[#0a0a0e]" />
-        )}
-        
-        {/* Banner Overlays */}
-        <div className="absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-[#030305] opacity-90" />
-        <div className="absolute inset-0 bg-linear-to-t from-[#030305] via-[#030305]/60 to-transparent" />
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-bg-primary/80 z-10" />
+          {backdropPath ? (
+            <img
+              src={getBackdropUrl(backdropPath, 'w1280')}
+              alt={title}
+              className="w-full h-full object-cover object-center"
+            />
+          ) : (
+            <div className="w-full h-full bg-[#0a0a0e]" />
+          )}
+          
+          {/* Banner Overlays */}
+          <div className="absolute bottom-0 left-0 right-0 h-[600px] bg-linear-to-t from-bg-primary via-bg-primary/60 to-transparent z-10" />
+          <div className="absolute top-0 left-0 right-0 h-40 bg-linear-to-b from-bg-primary to-transparent z-10" />
+        </div>
         
         {/* Subtle Emerald Tint */}
         <div className="absolute inset-0 bg-accent-red/5 mix-blend-color" />

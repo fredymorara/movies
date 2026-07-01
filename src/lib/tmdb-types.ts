@@ -2,10 +2,14 @@ export interface MediaItem {
   id: number;
   title?: string;
   name?: string;
+  original_name?: string;
+  original_title?: string;
   poster_path: string | null;
   backdrop_path: string | null;
   overview: string;
   vote_average: number;
+  vote_count?: number;
+  popularity?: number;
   release_date?: string;
   first_air_date?: string;
   genre_ids?: number[];
@@ -129,7 +133,6 @@ export type TVShow = MediaItem;
 export type MovieDetails = MovieDetail;
 export type TVShowDetails = TVDetail;
 export type SeasonDetails = SeasonDetail;
-type SearchResult = TMDBPaginatedResponse<MediaItem>;
 
 export interface WatchProgress {
   id: number;

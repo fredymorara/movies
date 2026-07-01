@@ -39,11 +39,7 @@ export default function AnimeWatchPage() {
     }
   };
 
-  const handleMainPlay = () => {
-    if (playerRef.current) {
-      playerRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
+
 
   if (isLoading) {
     return <SkeletonDetail />;
@@ -91,7 +87,8 @@ export default function AnimeWatchPage() {
     still_path: anime.coverImage.extraLarge || anime.coverImage.large,
     episode_number: i + 1,
     air_date: '',
-    runtime: null
+    runtime: null,
+    vote_average: 0
   }));
 
   return (

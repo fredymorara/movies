@@ -4,7 +4,6 @@ import React from 'react';
 import { useWatchlist } from '@/hooks/useWatchlist';
 import { ContentRow } from './ContentRow';
 import { MediaCard } from './MediaCard';
-import { Bookmark } from 'lucide-react';
 import { SkeletonRow } from './SkeletonLoader';
 
 interface WatchlistRowProps {
@@ -35,7 +34,7 @@ export const WatchlistRow: React.FC<WatchlistRowProps> = ({ filterMediaType }) =
 
   return (
     <div className="py-2">
-      <ContentRow title="My List" icon={<Bookmark className="text-accent-red" size={24} />}>
+      <ContentRow title="My List">
         {filteredWatchlist.map((item) => (
           <MediaCard
             key={`${item.mediaType}-${item.tmdbId}`}
