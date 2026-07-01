@@ -1,12 +1,16 @@
 export interface PlayerAdapter {
   name: string;
   displayName?: string;
+  supportsAnime?: boolean;
   getEmbedUrl(params: {
-    mediaType: 'movie' | 'tv';
+    mediaType: 'movie' | 'tv' | 'anime';
     tmdbId: number;
     season?: number;
     episode?: number;
     timestamp?: number;
+    audioPref?: 'sub' | 'dub';
+    autoPlay?: boolean;
+    autoSkip?: boolean;
   }): string;
 }
 
@@ -16,11 +20,19 @@ export interface PlayerAdapter {
 const videasyAdapter: PlayerAdapter = {
   name: 'videasy',
   displayName: 'Server 1',
+  supportsAnime: false,
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
     // We append the color EF4444 (Matte Red theme), nextEpisode, episodeSelector, overlay
     let baseParams = '?color=EF4444&overlay=true';
     if (timestamp) {
       baseParams += `&progress=${Math.floor(timestamp)}`;
+    }
+    
+    if (mediaType === 'anime') {
+      if (episode) {
+        return `https://player.videasy.net/anime/${tmdbId}/${episode}${baseParams}&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true`;
+      }
+      return `https://player.videasy.net/anime/${tmdbId}${baseParams}`;
     }
     
     if (mediaType === 'tv' && season && episode) {
@@ -36,20 +48,27 @@ const videasyAdapter: PlayerAdapter = {
 const vidnestAdapter: PlayerAdapter = {
   name: 'vidnest',
   displayName: 'Server 2',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
+  supportsAnime: true,
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp, audioPref, autoPlay, autoSkip }) => {
+    if (mediaType === 'anime') {
+      let url = `https://vidnest.fun/anime/${tmdbId}/${episode || 1}/${audioPref || 'sub'}`;
+      let params: string[] = [];
+      if (timestamp) params.push(`progress=${Math.floor(timestamp)}`);
+      if (autoPlay) params.push(`autoplay=true`);
+      if (autoSkip) params.push(`autoskip=true`);
+      if (params.length > 0) url += `?${params.join('&')}`;
+      return url;
+    }
+
     if (mediaType === 'tv' && season && episode) {
-      let url = `https://vidnest.fun/tv/${tmdbId}/${season}/${episode}?prevepisode=hide&nextepisode=hide&bottomsettings=off`;
-      if (timestamp) {
-        url += `&progress=${Math.floor(timestamp)}`;
-      }
+      let url = `https://vidnest.fun/tv/${tmdbId}/${season}/${episode}`;
+      if (timestamp) url += `?progress=${Math.floor(timestamp)}`;
       return url;
     }
     
     // Movie
-    let url = `https://vidnest.fun/movie/${tmdbId}?servericon=hide&topcaption=false&timeslider=0`;
-    if (timestamp) {
-      url += `&startAt=${Math.floor(timestamp)}`;
-    }
+    let url = `https://vidnest.fun/movie/${tmdbId}`;
+    if (timestamp) url += `?startAt=${Math.floor(timestamp)}`;
     return url;
   },
 };

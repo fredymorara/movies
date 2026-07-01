@@ -1,101 +1,92 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
-import { useDiscoverAnime } from '@/hooks/useTMDB';
+import React from 'react';
+import { AnimeHeroSection } from '@/components/AnimeHeroSection';
+import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
-import { SkeletonCard } from '@/components/SkeletonLoader';
-import { Pagination } from '@/components/Pagination';
+import { ContinueWatchingRow } from '@/components/ContinueWatchingRow';
+import { WatchlistRow } from '@/components/WatchlistRow';
+import { MediaItem } from '@/lib/tmdb-types';
+import {
+  getTrendingAnime,
+  getPopularAnime,
+  getTopRatedAnime,
+  mapAniListToMediaItem
+} from '@/lib/anilist';
 
-export default function AnimePage() {
-  const [sortBy, setSortBy] = useState('popularity.desc');
-  const [page, setPage] = useState(1);
+export const revalidate = 3600;
 
-  // Reset page when sorting changes
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPage(1);
-  }, [sortBy]);
+export default async function AnimeLandingPage() {
+  const [trendingRaw, popularRaw, topRatedRaw] = await Promise.all([
+    getTrendingAnime(20).catch(() => []),
+    getPopularAnime(20).catch(() => []),
+    getTopRatedAnime(20).catch(() => []),
+  ]);
 
-  const {
-    data,
-    isLoading,
-  } = useDiscoverAnime(page, sortBy);
+  const trending = trendingRaw.map(mapAniListToMediaItem);
+  const popular = popularRaw.map(mapAniListToMediaItem);
+  const topRated = topRatedRaw.map(mapAniListToMediaItem);
 
-  const results = data?.results || [];
+  const heroCandidates = trending.slice(0, 10);
+
+  const renderMediaCards = (items?: MediaItem[]) => {
+    if (!items || items.length === 0) return null;
+    return items.map((item, index) => (
+      <MediaCard
+        key={`anime-${item.id}-${index}`}
+        id={item.id}
+        title={item.name || item.title || ''}
+        posterPath={item.poster_path}
+        voteAverage={item.vote_average}
+        releaseDate={item.first_air_date}
+        mediaType="anime"
+      />
+    ));
+  };
 
   return (
-    <div className="min-h-screen pt-24 pb-12 max-w-7xl mx-auto px-4 md:px-8">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-border pb-6">
-        <div>
-          <h1 className="text-3xl md:text-5xl font-outfit font-bold text-white mb-2 capitalize">
-            Anime
-          </h1>
-          <p className="text-zinc-400">
-            Explore Japanese Animation
-          </p>
+    <div className="theme-anime w-full pb-4 bg-bg-primary min-h-screen">
+      {/* Hero Section Carousel */}
+      {heroCandidates.length > 0 ? (
+        <AnimeHeroSection items={heroCandidates} />
+      ) : null}
+
+      <div className="relative z-20 space-y-12 md:space-y-16">
+        {/* Continue Watching */}
+        <div className="animate-slide-up mt-8 md:mt-12" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
+          <ContinueWatchingRow filterMediaType="anime" />
         </div>
 
-        {/* Sort Select */}
-        <div className="flex items-center gap-3 bg-bg-secondary px-4 py-2 rounded-lg border border-border">
-          <span className="text-sm text-zinc-400 font-medium">Sort by:</span>
-          <select 
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="bg-transparent text-white text-sm font-medium focus:outline-none cursor-pointer"
-          >
-            <option value="popularity.desc" className="bg-bg-secondary text-white">Popularity (Desc)</option>
-            <option value="popularity.asc" className="bg-bg-secondary text-white">Popularity (Asc)</option>
-            <option value="vote_average.desc" className="bg-bg-secondary text-white">Rating (Desc)</option>
-            <option value="vote_average.asc" className="bg-bg-secondary text-white">Rating (Asc)</option>
-            <option value="first_air_date.desc" className="bg-bg-secondary text-white">Release Date (Newest)</option>
-            <option value="first_air_date.asc" className="bg-bg-secondary text-white">Release Date (Oldest)</option>
-          </select>
+        {/* My List (Watchlist) */}
+        <div className="animate-slide-up" style={{ animationDelay: '310ms', animationFillMode: 'both' }}>
+          <WatchlistRow filterMediaType="anime" />
         </div>
-      </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 animate-fade-in">
-        {isLoading ? (
-          <>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => (
-              <SkeletonCard key={n} />
-            ))}
-          </>
-        ) : (
-          results.map((item, index) => (
-            <MediaCard
-              key={`${item.id}-${index}`}
-              id={item.id}
-              title={item.name || ''}
-              posterPath={item.poster_path}
-              voteAverage={item.vote_average}
-              releaseDate={item.first_air_date}
-              mediaType="tv"
-            />
-          ))
+        {/* Trending This Week */}
+        {trending.length > 0 && (
+          <div className="animate-slide-up" style={{ animationDelay: '320ms', animationFillMode: 'both' }}>
+            <ContentRow title="Trending Anime">
+              {renderMediaCards(trending)}
+            </ContentRow>
+          </div>
+        )}
+
+        {/* Popular Anime */}
+        {popular.length > 0 && (
+          <div className="animate-slide-up" style={{ animationDelay: '340ms', animationFillMode: 'both' }}>
+            <ContentRow title="All-Time Popular">
+              {renderMediaCards(popular)}
+            </ContentRow>
+          </div>
+        )}
+
+        {/* Top Rated Anime */}
+        {topRated.length > 0 && (
+          <div className="animate-slide-up pb-16" style={{ animationDelay: '420ms', animationFillMode: 'both' }}>
+            <ContentRow title="Highest Rated Masterpieces">
+              {renderMediaCards(topRated)}
+            </ContentRow>
+          </div>
         )}
       </div>
-
-      {/* Pagination */}
-      {!isLoading && data && data.total_pages > 1 && (
-        <Pagination
-          currentPage={data.page}
-          totalPages={data.total_pages}
-          onPageChange={(p) => {
-            setPage(p);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-        />
-      )}
-
-      {/* Empty State */}
-      {!isLoading && results.length === 0 && (
-        <div className="text-center py-20">
-          <h3 className="text-2xl font-bold text-zinc-500 mb-2">No results found</h3>
-          <p className="text-zinc-600">Try changing your sort criteria or check back later.</p>
-        </div>
-      )}
     </div>
   );
 }

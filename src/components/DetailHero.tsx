@@ -20,7 +20,7 @@ interface DetailHeroProps {
   releaseDate?: string;
   genres: { id: number; name: string }[];
   overview: string;
-  mediaType: 'movie' | 'tv';
+  mediaType: 'movie' | 'tv' | 'anime';
   onPlay?: () => void;
   playUrl?: string;
 }

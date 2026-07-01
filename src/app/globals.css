@@ -22,6 +22,13 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Anime Emerald Theme Override */
+.theme-anime {
+  --color-accent-red: var(--color-accent-green);
+  --color-accent-red-light: var(--color-accent-green-light);
+  --color-accent-red-dark: var(--color-accent-green-dark);
+}
+
 /* Base styles */
 body {
   background-color: var(--color-bg-primary);
@@ -98,6 +105,9 @@ h1, h2, h3, h4, h5, h6 {
 .glow-red {
   box-shadow: 0 0 20px rgba(225, 29, 72, 0.3), 0 0 40px rgba(225, 29, 72, 0.1);
 }
+.theme-anime .glow-red {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3), 0 0 40px rgba(16, 185, 129, 0.1);
+}
 .glow-green {
   box-shadow: 0 0 20px rgba(16, 185, 129, 0.3), 0 0 40px rgba(16, 185, 129, 0.1);
 }
@@ -107,8 +117,16 @@ h1, h2, h3, h4, h5, h6 {
   0%, 100% { box-shadow: 0 0 20px rgba(225, 29, 72, 0.2); }
   50% { box-shadow: 0 0 40px rgba(225, 29, 72, 0.4); }
 }
+@keyframes pulseGlowAnime {
+  0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.4); }
+}
+
 .animate-pulse-glow {
   animation: pulseGlow 3s ease-in-out infinite;
+}
+.theme-anime .animate-pulse-glow {
+  animation: pulseGlowAnime 3s ease-in-out infinite;
 }
 
 /* Line clamp utilities */

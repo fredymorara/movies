@@ -13,7 +13,7 @@ interface MediaCardProps {
   posterPath: string | null;
   voteAverage: number;
   releaseDate?: string;
-  mediaType: 'movie' | 'tv';
+  mediaType: 'movie' | 'tv' | 'anime';
 }
 
 export const MediaCard: React.FC<MediaCardProps> = ({
@@ -33,12 +33,14 @@ export const MediaCard: React.FC<MediaCardProps> = ({
     if (mediaType === 'movie') {
       queryClient.prefetchQuery({
         queryKey: ['movie', id],
-        // implementation detail: we don't have the fetcher function here, 
-        // but React Query will deduplicate the next actual fetch
       });
-    } else {
+    } else if (mediaType === 'tv') {
       queryClient.prefetchQuery({
         queryKey: ['tv', id],
+      });
+    } else if (mediaType === 'anime') {
+      queryClient.prefetchQuery({
+        queryKey: ['anime', id],
       });
     }
   };
@@ -54,7 +56,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
         
         {posterPath ? (
           <CinematicImage
-            src={getImageUrl(posterPath, 'w500')}
+            src={mediaType === 'anime' ? (posterPath || '/no-image.svg') : getImageUrl(posterPath, 'w500')}
             alt={title}
             className="absolute inset-0 w-full h-full transition-transform duration-700 ease-spring group-hover:scale-110"
           />

@@ -50,6 +50,7 @@ export function getImageUrl(
   size: string = 'w500'
 ): string {
   if (!path) return '/no-image.svg';
+  if (path.startsWith('http')) return path;
   return `${IMAGE_BASE_URL}/${size}${path}`;
 }
 
@@ -58,6 +59,7 @@ export function getBackdropUrl(
   size: string = 'w1280'
 ): string {
   if (!path) return '';
+  if (path.startsWith('http')) return path;
   return `${IMAGE_BASE_URL}/${size}${path}`;
 }
 

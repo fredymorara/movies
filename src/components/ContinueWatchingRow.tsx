@@ -8,7 +8,11 @@ import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 import { SkeletonRow } from './SkeletonLoader';
 import { CinematicImage } from './CinematicImage';
 
-export const ContinueWatchingRow: React.FC = () => {
+interface ContinueWatchingRowProps {
+  filterMediaType?: 'movie' | 'tv' | 'anime';
+}
+
+export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filterMediaType }) => {
   const { watchHistory, loading, removeFromHistory } = useContinueWatching();
 
   if (loading) {
@@ -22,7 +26,11 @@ export const ContinueWatchingRow: React.FC = () => {
     );
   }
 
-  if (!watchHistory || watchHistory.length === 0) {
+  const filteredHistory = filterMediaType 
+    ? watchHistory?.filter(item => item.mediaType === filterMediaType)
+    : watchHistory;
+
+  if (!filteredHistory || filteredHistory.length === 0) {
     return null;
   }
 
@@ -33,7 +41,7 @@ export const ContinueWatchingRow: React.FC = () => {
       </h2>
       
       <div className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar">
-        {watchHistory.map((item) => {
+        {filteredHistory.map((item) => {
           const href = `/${item.mediaType}/${item.id}`;
           const imageUrl = item.backdropPath 
             ? getBackdropUrl(item.backdropPath, 'w780')
@@ -100,7 +108,11 @@ export const ContinueWatchingRow: React.FC = () => {
                       const titlePart = item.episodeTitle ? `· ${item.episodeTitle}` : '';
                       return `S${item.season} E${item.episode} ${titlePart}`;
                     }
-                    return 'Movie';
+                    if (item.mediaType === 'anime' && item.episode) {
+                      const titlePart = item.episodeTitle ? `· ${item.episodeTitle}` : '';
+                      return `Episode ${item.episode} ${titlePart}`;
+                    }
+                    return item.mediaType === 'anime' ? 'Anime' : 'Movie';
                   })()}
                 </p>
               </div>

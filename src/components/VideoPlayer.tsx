@@ -6,12 +6,14 @@ import { availableAdapters, activeAdapter as defaultAdapter } from '@/lib/player
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
 
 interface VideoPlayerProps {
-  mediaType: 'movie' | 'tv';
+  mediaType: 'movie' | 'tv' | 'anime';
   tmdbId: number;
   season?: number;
   episode?: number;
   title?: string;
   posterPath?: string | null;
+  animeStatus?: string;
+  latestSubEpisode?: number;
 }
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
@@ -21,11 +23,34 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   episode,
   title,
   posterPath = null,
+  animeStatus,
+  latestSubEpisode,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [selectedAdapter, setSelectedAdapter] = useState(defaultAdapter);
+  const filteredAdapters = availableAdapters.filter(adapter => mediaType !== 'anime' || adapter.supportsAnime);
+  const [selectedAdapter, setSelectedAdapter] = useState(() => filteredAdapters.length > 0 ? filteredAdapters[0] : defaultAdapter);
   const { addToHistory, updateProgress, watchHistory } = useContinueWatching();
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const [audioPref, setAudioPref] = useState<'sub' | 'dub'>('sub');
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [autoSkip, setAutoSkip] = useState(true);
+  const [dubWarning, setDubWarning] = useState(false);
+
+  // Predictive Dub Offset Logic
+  useEffect(() => {
+    if (mediaType === 'anime' && audioPref === 'dub' && animeStatus === 'RELEASING' && latestSubEpisode && episode) {
+       // predictive offset: Dub is generally 2 episodes behind Sub
+       const estimatedLatestDub = Math.max(1, latestSubEpisode - 2);
+       if (episode > estimatedLatestDub) {
+          // Force sub and show warning
+          setAudioPref('sub');
+          setDubWarning(true);
+          const timer = setTimeout(() => setDubWarning(false), 5000);
+          return () => clearTimeout(timer);
+       }
+    }
+  }, [audioPref, episode, mediaType, animeStatus, latestSubEpisode]);
   
   // Find if we have previous progress for this item
   const previousProgress = watchHistory.find(
@@ -54,9 +79,12 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       tmdbId, 
       season, 
       episode,
-      timestamp: initialTimestamp 
+      timestamp: initialTimestamp,
+      audioPref,
+      autoPlay,
+      autoSkip
     });
-  }, [mediaType, tmdbId, season, episode, selectedAdapter, initialTimestamp]);
+  }, [mediaType, tmdbId, season, episode, selectedAdapter, initialTimestamp, audioPref, autoPlay, autoSkip]);
   
   const isPlaceholder = !embedUrl || selectedAdapter.name === 'placeholder';
 
@@ -151,49 +179,103 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     return () => window.removeEventListener('message', handleMessage);
   }, [isPlaying, isPlaceholder, addToHistory, updateProgress, tmdbId, mediaType, title, posterPath, season, episode, selectedAdapter]);
 
+  const handleSettingToggle = (setter: () => void) => {
+    // Before we trigger a re-render of the iframe by changing URL parameters,
+    // we MUST capture the absolute latest progress so the new iframe resumes exactly where we left off.
+    const currentProgress = watchHistory.find(i => i.id === tmdbId && i.mediaType === mediaType)?.timestamp;
+    if (currentProgress !== undefined) {
+      setInitialTimestamp(currentProgress);
+    }
+    setter();
+  };
+
   const renderSourceSelector = () => (
-    <div className="w-full mt-6 animate-fade-in">
-      <div className="flex items-center gap-2 text-zinc-400 px-2 mb-3">
-        <Server size={14} className="text-zinc-500" />
-        <span className="text-xs font-bold uppercase tracking-widest">Select Server</span>
-      </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {availableAdapters.map((adapter) => {
-          const isActive = selectedAdapter.name === adapter.name;
-          return (
-            <button
-              key={adapter.name}
-              onClick={() => setSelectedAdapter(adapter)}
-              className={`group flex items-center justify-between px-4 py-3 rounded-full transition-all duration-300 border ${
-                isActive 
-                  ? 'bg-accent-red/10 border-accent-red text-white shadow-[0_0_15px_rgba(239,68,68,0.2)]' 
-                  : 'bg-bg-tertiary border-white/5 text-zinc-400 hover:bg-bg-hover hover:border-white/10 hover:text-white'
-              }`}
-            >
-              <span className="text-sm font-semibold truncate mr-2">
-                {adapter.displayName || adapter.name}
-              </span>
-              <div className="flex items-center gap-2 shrink-0">
-                {isActive && (
-                  <span className="hidden sm:inline-block text-[10px] font-bold text-green-400 uppercase tracking-wider">
-                    Online
-                  </span>
-                )}
-                <div className="relative flex items-center justify-center w-2.5 h-2.5">
-                  {isActive ? (
-                    <>
-                      <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75"></div>
-                      <div className="relative w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.8)]"></div>
-                    </>
-                  ) : (
-                    <div className="w-2 h-2 bg-zinc-500 rounded-full"></div>
+    <div className="w-full mt-6 animate-fade-in flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+      <div className="flex-1 w-full">
+        <div className="flex items-center gap-2 text-zinc-400 px-2 mb-3">
+          <Server size={14} className="text-zinc-500" />
+          <span className="text-xs font-bold uppercase tracking-widest">Select Server</span>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {filteredAdapters
+            .map((adapter, index) => {
+            const isActive = selectedAdapter.name === adapter.name;
+            const display = `Server ${index + 1}`;
+            return (
+              <button
+                key={adapter.name}
+                onClick={() => handleSettingToggle(() => setSelectedAdapter(adapter))}
+                className={`group min-w-[140px] flex items-center justify-between px-4 py-3 rounded-full transition-all duration-300 border ${
+                  isActive 
+                    ? 'bg-accent-red/10 border-accent-red text-white shadow-[0_0_15px_rgba(239,68,68,0.2)]' 
+                    : 'bg-bg-tertiary border-white/5 text-zinc-400 hover:bg-bg-hover hover:border-white/10 hover:text-white'
+                }`}
+              >
+                <span className="text-sm font-semibold truncate mr-2">
+                  {display}
+                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  {isActive && (
+                    <span className="hidden sm:inline-block text-[10px] font-bold text-green-400 uppercase tracking-wider">
+                      Online
+                    </span>
                   )}
+                  <div className="relative flex items-center justify-center w-2.5 h-2.5">
+                    {isActive ? (
+                      <>
+                        <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75"></div>
+                        <div className="relative w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.8)]"></div>
+                      </>
+                    ) : (
+                      <div className="w-2 h-2 bg-zinc-500 rounded-full"></div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </button>
-          );
-        })}
+              </button>
+            );
+          })}
+        </div>
       </div>
+      
+      {mediaType === 'anime' && (
+        <div className="flex flex-wrap items-center gap-2 p-2 bg-black/40 rounded-full border border-white/5 shrink-0 self-end">
+          {/* Audio Toggle */}
+          <div className="flex items-center bg-white/5 rounded-full p-1 border border-white/5">
+            <button 
+              onClick={() => handleSettingToggle(() => setAudioPref('sub'))} 
+              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 ${audioPref === 'sub' ? 'bg-accent-red text-white shadow-lg' : 'text-zinc-500 hover:text-white'}`}
+            >
+              Sub
+            </button>
+            <button 
+              onClick={() => handleSettingToggle(() => setAudioPref('dub'))} 
+              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 ${audioPref === 'dub' ? 'bg-accent-red text-white shadow-lg' : 'text-zinc-500 hover:text-white'}`}
+            >
+              Dub
+            </button>
+          </div>
+          
+          <div className="flex flex-col gap-1 ml-2 mr-2">
+            {/* Auto Skip */}
+            <button 
+              onClick={() => handleSettingToggle(() => setAutoSkip(p => !p))} 
+              className={`flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all duration-300 ${autoSkip ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+            >
+              <div className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${autoSkip ? 'bg-accent-red shadow-[0_0_8px_rgba(239,68,68,0.8)]' : 'bg-zinc-600'}`} />
+              Auto Skip
+            </button>
+
+            {/* Auto Play */}
+            <button 
+              onClick={() => handleSettingToggle(() => setAutoPlay(p => !p))} 
+              className={`flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all duration-300 ${autoPlay ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}`}
+            >
+              <div className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${autoPlay ? 'bg-accent-red shadow-[0_0_8px_rgba(239,68,68,0.8)]' : 'bg-zinc-600'}`} />
+              Auto Play
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 
@@ -207,6 +289,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             {/* Subtle background glow */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.1)_0%,#0a0a0a_70%)] opacity-50"></div>
             
+            {/* Dub Warning Overlay */}
+            {dubWarning && (
+              <div className="absolute top-4 right-4 z-50 animate-fade-in">
+                <div className="bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg backdrop-blur-sm text-sm font-bold border border-red-400/50 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                  Dub not yet available. Playing Sub.
+                </div>
+              </div>
+            )}
+
             {/* Central Play Button Area */}
             <div className="relative z-10 flex flex-col items-center">
               <button 
@@ -255,6 +347,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             allow="encrypted-media"
             allowFullScreen
           ></iframe>
+          
+          {/* Dub Warning Overlay */}
+          {dubWarning && (
+            <div className="absolute top-4 right-4 z-50 animate-fade-in pointer-events-none">
+              <div className="bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg backdrop-blur-sm text-sm font-bold border border-red-400/50 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                Dub not yet available. Playing Sub.
+              </div>
+            </div>
+          )}
         </div>
       </div>
       {renderSourceSelector()}

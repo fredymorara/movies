@@ -37,7 +37,7 @@ async function fetchFromAPI<T>(
 
 
 
-export function useSearchMulti(query: string, page: number = 1) {
+export function useSearchMulti(query: string, page: number = 1, isEnabled: boolean = true) {
   return useQuery<TMDBPaginatedResponse<MediaItem>>({
     queryKey: ['search', query, page],
     queryFn: () =>
@@ -45,7 +45,7 @@ export function useSearchMulti(query: string, page: number = 1) {
         query,
         page: String(page),
       }),
-    enabled: query.length > 0,
+    enabled: query.length > 0 && isEnabled,
   });
 }
 

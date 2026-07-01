@@ -5,7 +5,7 @@ import { config } from '@/lib/config';
 export interface WatchlistItem {
   id: string;
   tmdbId: number;
-  mediaType: 'movie' | 'tv';
+  mediaType: 'movie' | 'tv' | 'anime';
   title: string;
   posterPath: string | null;
   createdAt: string;
@@ -45,11 +45,11 @@ export function useWatchlist() {
     fetchWatchlist();
   }, [fetchWatchlist]);
 
-  const isInWatchlist = useCallback((tmdbId: number, mediaType: 'movie' | 'tv') => {
+  const isInWatchlist = useCallback((tmdbId: number, mediaType: 'movie' | 'tv' | 'anime') => {
     return watchlist.some(item => item.tmdbId === tmdbId && item.mediaType === mediaType);
   }, [watchlist]);
 
-  const toggleWatchlist = async (media: { tmdbId: number, mediaType: 'movie' | 'tv', title: string, posterPath: string | null }) => {
+  const toggleWatchlist = async (media: { tmdbId: number, mediaType: 'movie' | 'tv' | 'anime', title: string, posterPath: string | null }) => {
     if (!user) return { success: false, error: 'unauthorized' };
 
     const isSaved = isInWatchlist(media.tmdbId, media.mediaType);

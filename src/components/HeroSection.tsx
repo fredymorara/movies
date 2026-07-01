@@ -163,16 +163,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                 <Play fill="currentColor" size={18} className="ml-0.5" />
               </div>
             </Link>
-            
-            <Link 
-              href={href}
-              className="group/btn flex items-center gap-4 pl-6 pr-2 py-2 bg-white/5 backdrop-blur-xl text-white rounded-full font-bold transition-all duration-500 ease-spring border border-white/10 active:scale-[0.98] hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
-            >
-              <span className="text-sm uppercase tracking-wide">Details</span>
-              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center transition-transform duration-500 ease-spring group-hover/btn:bg-white/20 group-hover/btn:translate-x-1 group-hover/btn:scale-105">
-                <Info size={18} />
-              </div>
-            </Link>
           </div>
 
         </div>

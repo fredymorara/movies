@@ -18,14 +18,29 @@ interface EpisodeListProps {
 
   onPlayEpisode?: (episodeNumber: number) => void;
   activeEpisode?: number;
+  variant?: 'list' | 'grid';
 }
 
 export const EpisodeList: React.FC<EpisodeListProps> = ({
   episodes,
   onPlayEpisode,
   activeEpisode,
+  variant,
 }) => {
   const [expandedId, setExpandedId] = useState<number | null>(null);
+  const itemsPerPage = 100;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Auto-switch to the page containing the active episode
+  React.useEffect(() => {
+    if (activeEpisode) {
+      const activeIndex = episodes.findIndex(e => e.episode_number === activeEpisode);
+      if (activeIndex !== -1) {
+        const expectedPage = Math.floor(activeIndex / itemsPerPage) + 1;
+        setCurrentPage(expectedPage);
+      }
+    }
+  }, [activeEpisode, episodes]);
 
   if (!episodes || episodes.length === 0) {
     return <div className="p-8 text-center text-zinc-500">No episodes available.</div>;
@@ -35,12 +50,57 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
     return minutes ? `${minutes}m` : '';
   };
 
+  const totalPages = Math.ceil(episodes.length / itemsPerPage);
+  const paginatedEpisodes = episodes.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
   return (
     <div className="w-full">
-      <div className="flex flex-col gap-4">
-        {episodes.map((episode) => {
-          const isExpanded = expandedId === episode.id;
-          const isActive = activeEpisode === episode.episode_number;
+      {totalPages > 1 && (
+        <div className="flex overflow-x-auto gap-3 pb-4 mb-2 custom-scrollbar">
+          {Array.from({ length: totalPages }).map((_, i) => {
+            const start = i * itemsPerPage + 1;
+            const end = Math.min((i + 1) * itemsPerPage, episodes.length);
+            return (
+              <button 
+                key={i} 
+                onClick={() => setCurrentPage(i + 1)} 
+                className={`px-4 py-2 rounded-xl whitespace-nowrap text-sm font-bold transition-all border ${
+                  currentPage === i + 1 
+                    ? 'bg-accent-red/10 text-accent-red border-accent-red/30' 
+                    : 'bg-transparent text-zinc-400 border-white/5 hover:bg-white/5 hover:text-white'
+                }`}
+              >
+                {start}-{end}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {variant === 'grid' ? (
+        <div className="flex flex-wrap gap-2 sm:gap-3">
+          {paginatedEpisodes.map(ep => {
+            const isActive = activeEpisode === ep.episode_number;
+            return (
+              <button 
+                key={ep.id}
+                onClick={() => onPlayEpisode?.(ep.episode_number)}
+                className={`w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-full text-sm font-bold transition-all border ${
+                  isActive 
+                    ? 'bg-accent-red text-white border-accent-red shadow-[0_0_20px_rgba(239,68,68,0.4)]' 
+                    : 'bg-transparent text-zinc-300 border-white/10 hover:bg-white/5 hover:text-white hover:border-white/20'
+                }`}
+              >
+                {ep.episode_number}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {paginatedEpisodes.map((episode) => {
+            const isExpanded = expandedId === episode.id;
+            const isActive = activeEpisode === episode.episode_number;
           
           return (
             <div 
@@ -120,6 +180,7 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
           );
         })}
       </div>
+      )}
     </div>
   );
 };
