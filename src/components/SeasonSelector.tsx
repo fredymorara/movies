@@ -56,7 +56,7 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
     <div className="relative w-full group">
       {/* Left Scroll Indicator & Button */}
       {showLeft && (
-        <div className="absolute left-0 top-0 bottom-2 w-16 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 flex items-center justify-start pointer-events-none">
+        <div className="absolute left-0 top-0 bottom-0 w-16 bg-linear-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 flex items-center justify-start pointer-events-none">
           <button 
             onClick={() => scroll('left')}
             aria-label="Scroll left"
@@ -77,7 +77,7 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
           <button
             key={season.id}
             onClick={() => onSelectSeason(season.season_number)}
-            className={`flex-shrink-0 px-5 py-2.5 rounded-full font-medium transition-colors text-sm whitespace-nowrap border
+            className={`shrink-0 px-5 py-2.5 rounded-full font-medium transition-colors text-sm whitespace-nowrap border
               ${selectedSeason === season.season_number
                 ? 'bg-accent-red text-white border-accent-red glow-red'
                 : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10 hover:border-zinc-500 hover:text-white'
@@ -90,7 +90,7 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
 
       {/* Right Scroll Indicator & Button */}
       {showRight && (
-        <div className="absolute right-0 top-0 bottom-2 w-16 bg-gradient-to-l from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 flex items-center justify-end pointer-events-none">
+        <div className="absolute right-0 top-0 bottom-0 w-16 bg-linear-to-l from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 flex items-center justify-end pointer-events-none">
           <button 
             onClick={() => scroll('right')}
             aria-label="Scroll right"

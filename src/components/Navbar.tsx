@@ -55,7 +55,7 @@ const Navbar = () => {
     { name: 'Movies', href: '/genre/movie/all' },
     { name: 'TV Shows', href: '/genre/tv/all' },
     { name: 'Genres', href: '/genres' },
-    { name: 'Anime', href: 'https://kumoanime.vercel.app' },
+    { name: 'Anime', href: '/anime' },
   ];
 
   return (

@@ -109,3 +109,21 @@ export function useDiscoverPaginated(
     },
   });
 }
+
+export function useDiscoverAnime(
+  page: number = 1,
+  sortBy: string = 'popularity.desc'
+) {
+  return useQuery<TMDBPaginatedResponse<TVShow>>({
+    queryKey: ['discover', 'anime', page, sortBy],
+    queryFn: () => {
+      const params: Record<string, string> = {
+        sort_by: sortBy,
+        page: String(page),
+        with_genres: '16', // Animation
+        with_original_language: 'ja', // Japanese
+      };
+      return fetchFromAPI(`/discover/tv`, params);
+    },
+  });
+}

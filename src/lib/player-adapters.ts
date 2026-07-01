@@ -24,7 +24,7 @@ const videasyAdapter: PlayerAdapter = {
     }
     
     if (mediaType === 'tv' && season && episode) {
-      return `https://player.videasy.net/tv/${tmdbId}/${season}/${episode}${baseParams}&nextEpisode=true&episodeSelector=true`;
+      return `https://player.videasy.net/tv/${tmdbId}/${season}/${episode}${baseParams}&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true`;
     }
     return `https://player.videasy.net/movie/${tmdbId}${baseParams}`;
   },

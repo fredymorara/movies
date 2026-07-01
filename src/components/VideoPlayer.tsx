@@ -137,7 +137,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           return;
         }
 
-        if (selectedAdapter.name === 'videasy' && event.origin === 'https://player.videasy.net') {
+        if (selectedAdapter.name === 'videasy' && event.origin.endsWith('videasy.net')) {
           handleVideasyMessage(data);
         } else if (selectedAdapter.name === 'vidnest' && event.origin === 'https://vidnest.fun') {
           handleVidnestMessage(data);

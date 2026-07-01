@@ -42,6 +42,11 @@ export function getWatchHistory(): WatchProgress[] {
   );
 }
 
+/** Set the full watch history (used for syncing from remote). */
+export function setLocalWatchHistory(items: WatchProgress[]): void {
+  writeStorage(items);
+}
+
 /** Add or update an item in the watch history. */
 export function addToWatchHistory(item: WatchProgress): void {
   const items = readStorage();
