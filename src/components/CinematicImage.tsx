@@ -17,6 +17,13 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
   className = '' 
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const imgRef = React.useRef<HTMLImageElement>(null);
+
+  React.useEffect(() => {
+    if (imgRef.current?.complete) {
+      setIsLoaded(true);
+    }
+  }, [src]);
 
   // If TMDB URL, we can auto-generate a w92 low-res placeholder for the color bloom
   const effectiveLowResSrc = lowResSrc || (src.includes('image.tmdb.org') ? src.replace(/\/w\d+/, '/w92') : undefined);
@@ -35,6 +42,7 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
 
       {/* Actual High-Res Image */}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         loading="lazy"

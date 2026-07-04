@@ -40,7 +40,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
 
   return (
     <div 
-      className="relative w-full min-h-dvh flex flex-col justify-end pb-16 md:pb-24 pt-32 bg-[#050505] overflow-hidden group"
+      className="relative w-full h-[90vh] lg:h-[85vh] min-h-[550px] flex flex-col justify-center md:justify-end pb-8 md:pb-24 pt-24 md:pt-32 bg-[#050505] overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -61,25 +61,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
         }}
       />
 
-      {/* Subtle Arrows (Hover Only) */}
-      <div className="absolute inset-y-0 left-4 z-30 flex items-center pointer-events-none">
-        <button 
-          onClick={(e) => { e.stopPropagation(); prevSlide(); }}
-          aria-label="Previous Slide"
-          className="pointer-events-auto w-16 h-16 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-50 hover:opacity-100! transition-opacity duration-500 ease-spring"
-        >
-          <ChevronLeft size={48} strokeWidth={1} />
-        </button>
-      </div>
-      <div className="absolute inset-y-0 right-4 z-30 flex items-center pointer-events-none">
-        <button 
-          onClick={(e) => { e.stopPropagation(); nextSlide(); }}
-          aria-label="Next Slide"
-          className="pointer-events-auto w-16 h-16 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-50 hover:opacity-100! transition-opacity duration-500 ease-spring"
-        >
-          <ChevronRight size={48} strokeWidth={1} />
-        </button>
-      </div>
+      {/* Arrows have been moved to the bottom right with indicators */}
       {/* Dynamic Ambient Bloom */}
       {currentItem.backdrop_path && (
         <div className="absolute inset-0 z-0 overflow-hidden" key={`bloom-${currentItem.id}`}>
@@ -148,7 +130,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
           </h1>
 
           {/* Overview */}
-          <p className="text-zinc-400 text-base md:text-lg lg:text-xl mb-10 line-clamp-3 md:max-w-2xl leading-relaxed font-medium">
+          <p className="text-zinc-400 text-base md:text-lg lg:text-xl mb-10 line-clamp-3 md:max-w-2xl leading-relaxed font-medium md:min-h-[84px]">
             {currentItem.overview}
           </p>
 
@@ -169,21 +151,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
         </motion.div>
       </AnimatePresence>
 
-      {/* Slide Indicators (Progressive Slider Pattern) */}
+      {/* Navigation Controls (Grouped Bottom Right) */}
       {items.length > 1 && (
-        <div className="absolute bottom-8 right-6 md:right-12 z-20 flex gap-2 items-center pointer-events-auto">
-          {items.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentIndex(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-700 ease-spring ${
-                idx === currentIndex 
-                  ? 'w-10 bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]' 
-                  : 'w-2 bg-white/20 hover:bg-white/50'
-              }`}
-            />
-          ))}
+        <div className="absolute bottom-6 md:bottom-10 right-6 md:right-12 z-30 flex flex-col md:flex-row gap-6 md:gap-8 items-end md:items-center pointer-events-auto">
+          {/* Slide Indicators */}
+          <div className="flex gap-2 items-center">
+            {items.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-700 ease-spring ${
+                  idx === currentIndex 
+                    ? 'w-10 bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]' 
+                    : 'w-2 bg-white/20 hover:bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
+          
+          {/* Grouped Arrows */}
+          <div className="flex items-center gap-2">
+            <button 
+              onClick={(e) => { e.stopPropagation(); prevSlide(); }}
+              aria-label="Previous Slide"
+              className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-md border border-white/10 text-white transition-all duration-500 ease-spring hover:bg-white/20 hover:scale-105 active:scale-95"
+            >
+              <ChevronLeft size={24} strokeWidth={2} />
+            </button>
+            <button 
+              onClick={(e) => { e.stopPropagation(); nextSlide(); }}
+              aria-label="Next Slide"
+              className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-md border border-white/10 text-white transition-all duration-500 ease-spring hover:bg-white/20 hover:scale-105 active:scale-95"
+            >
+              <ChevronRight size={24} strokeWidth={2} />
+            </button>
+          </div>
         </div>
       )}
     </div>

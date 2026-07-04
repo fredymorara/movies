@@ -27,7 +27,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
         </div>
 
         {/* Staggered Masonry Layout */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8 pb-16 lg:pb-0">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 pb-16 lg:pb-0 max-w-[1200px] mx-auto">
           {items.slice(0, 10).map((item, index) => {
             // Create a breathtaking fashion-editorial rhythm
             // Columns 1, 3, 5 sit higher. Columns 2, 4 sink lower.
@@ -38,7 +38,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
             return (
               <div 
                 key={`staggered-${item.id}-${index}`} 
-                className={`w-full transition-transform duration-1000 ease-spring ${translateY}`}
+                className={`w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
               >
                 <div className="rounded-[1.875rem] overflow-hidden bg-bg-secondary shadow-2xl">
                   <MediaCard

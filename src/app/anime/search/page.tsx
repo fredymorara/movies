@@ -28,9 +28,11 @@ function AnimeSearchContent() {
   const renderContent = () => {
     if (isLoading) {
       return (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
+        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => (
-            <SkeletonCard key={n} />
+            <div key={n} className="w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0">
+              <SkeletonCard />
+            </div>
           ))}
         </div>
       );
@@ -39,17 +41,18 @@ function AnimeSearchContent() {
     if (results.length > 0) {
       return (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 animate-fade-in">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6 animate-fade-in">
             {results.map((item: MediaItem) => (
-              <MediaCard
-                key={`anime-${item.id}`}
-                id={item.id}
-                title={item.title || item.name || ''}
-                posterPath={item.poster_path}
-                voteAverage={item.vote_average}
-                releaseDate={item.first_air_date}
-                mediaType="anime"
-              />
+              <div key={`anime-${item.id}`} className="w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0">
+                <MediaCard
+                  id={item.id}
+                  title={item.title || item.name || ''}
+                  posterPath={item.poster_path}
+                  voteAverage={item.vote_average}
+                  releaseDate={item.first_air_date}
+                  mediaType="anime"
+                />
+              </div>
             ))}
           </div>
           

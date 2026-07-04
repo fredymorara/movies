@@ -52,7 +52,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
       onMouseEnter={handleMouseEnter}
     >
       {/* Sleek Glass Card */}
-      <div className="relative w-full aspect-2/3 rounded-3xl overflow-hidden bg-bg-secondary border border-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-600 ease-spring group-hover:-translate-y-3 group-hover:scale-[1.05] group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(225,29,72,0.15)] group-hover:border-white/20 group-active:scale-[0.98] group-active:translate-y-0">
+      <div className="relative w-full aspect-[2/3] rounded-3xl overflow-hidden bg-bg-secondary border border-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-600 ease-spring group-hover:-translate-y-3 group-hover:scale-[1.05] group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(225,29,72,0.15)] group-hover:border-white/20 group-active:scale-[0.98] group-active:translate-y-0">
         
         {posterPath ? (
           <CinematicImage
