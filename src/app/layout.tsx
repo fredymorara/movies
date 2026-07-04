@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { AppLoader } from "@/components/AppLoader";
+// import { AppLoader } from "@/components/AppLoader";
 
 export default function RootLayout({
   children,
@@ -58,7 +58,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
       <body className="min-h-screen bg-bg-primary text-white font-sans antialiased flex flex-col">
-        <AppLoader />
+        {/* <AppLoader /> - Disabled per user request */}
         <QueryProvider>
           <AuthProvider>
             <ContinueWatchingProvider>
