@@ -28,13 +28,6 @@ const videasyAdapter: PlayerAdapter = {
       baseParams += `&progress=${Math.floor(timestamp)}`;
     }
     
-    if (mediaType === 'anime') {
-      if (episode) {
-        return `https://player.videasy.net/anime/${tmdbId}/${episode}${baseParams}&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true`;
-      }
-      return `https://player.videasy.net/anime/${tmdbId}${baseParams}`;
-    }
-    
     if (mediaType === 'tv' && season && episode) {
       return `https://player.videasy.net/tv/${tmdbId}/${season}/${episode}${baseParams}&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true`;
     }
