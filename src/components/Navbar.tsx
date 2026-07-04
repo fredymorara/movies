@@ -132,7 +132,7 @@ const Navbar = () => {
                 {user && userMenuOpen && (
                   <>
                     <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 w-full h-full cursor-default bg-transparent border-none p-0 m-0" onClick={() => setUserMenuOpen(false)}></button>
-                    <div role="menu" aria-label="User account menu" className="absolute right-0 mt-4 w-56 glass-panel rounded-2xl py-2 z-50 animate-fade-in origin-top-right">
+                    <div role="menu" aria-label="User account menu" className="absolute right-0 mt-4 w-56 glass-navbar rounded-2xl py-2 z-50 animate-fade-in origin-top-right">
                       <div className="px-4 py-3 border-b border-white/5 mb-2">
                         <p className="text-white font-bold truncate">{user.name}</p>
                         <p className="text-zinc-500 text-xs truncate">{user.email}</p>

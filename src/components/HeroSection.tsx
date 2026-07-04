@@ -68,7 +68,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
           <img
             src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
             alt=""
-            className="absolute inset-0 w-full h-full object-cover scale-[1.2] blur-[80px] opacity-40 mix-blend-screen saturate-[2] transition-opacity duration-1000 ease-in-out"
+            className="absolute inset-0 w-full h-full object-cover scale-[1.2] blur-3xl md:blur-[80px] opacity-30 md:opacity-40 mix-blend-normal md:mix-blend-screen saturate-100 md:saturate-[2] transition-opacity duration-1000 ease-in-out will-change-transform will-change-opacity"
           />
         </div>
       )}
@@ -81,12 +81,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1, ease: [0.32, 0.72, 0, 1] }}
-            className="absolute inset-0 z-0 pointer-events-none"
+            className="absolute inset-0 z-0 pointer-events-none will-change-transform will-change-opacity"
           >
             <img
               src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
               alt={title || 'Hero'}
-              className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen transition-transform duration-10000 ease-linear group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-normal md:mix-blend-screen transition-transform duration-10000 ease-linear md:group-hover:scale-105 will-change-transform"
               draggable={false}
             />
             {/* Radial Mesh Gradients */}
