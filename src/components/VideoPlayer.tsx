@@ -119,17 +119,20 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       }
     };
 
-    const handleVidnestMessage = (data: { type?: string, data?: { event?: string, currentTime?: number, duration?: number } }) => {
+    const handleVidnestMessage = (data: { type?: string, data?: { event?: string, currentTime?: number, duration?: number, season?: number, episode?: number } }) => {
       if (data?.type !== 'PLAYER_EVENT' || !data.data) return;
       
-      const { event: eventType, currentTime, duration } = data.data;
+      const { event: eventType, currentTime, duration, season: internalSeason, episode: internalEpisode } = data.data;
       const isProgressEvent = eventType === 'timeupdate' || eventType === 'seeked' || eventType === 'pause';
       
+      const currentSeason = internalSeason ?? season;
+      const currentEpisode = internalEpisode ?? episode;
+
       if (isProgressEvent && currentTime && duration) {
         const progressPct = (currentTime / duration) * 100;
         
         if (hasAddedRef.current) {
-          updateProgress(tmdbId, mediaType, progressPct, currentTime, duration, season, episode);
+          updateProgress(tmdbId, mediaType, progressPct, currentTime, duration, currentSeason, currentEpisode);
         } else {
           addToHistory({
             id: tmdbId,
@@ -139,8 +142,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             progress: progressPct,
             timestamp: currentTime,
             duration: duration,
-            season: season,
-            episode: episode,
+            season: currentSeason,
+            episode: currentEpisode,
             lastWatched: new Date().toISOString(),
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
           } as any);

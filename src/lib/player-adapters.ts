@@ -72,6 +72,7 @@ const vidnestAdapter: PlayerAdapter = {
 const vidlinkAdapter: PlayerAdapter = {
   name: 'vidlink',
   displayName: 'Server 3',
+  supportsAnime: false,
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp, autoPlay }) => {
     let url = '';
     const colors = 'primaryColor=10b981&secondaryColor=a2a2a2&iconColor=eefdec';
