@@ -66,10 +66,10 @@ export const MediaCard: React.FC<MediaCardProps> = ({
           </div>
         )}
 
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-bg-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-spring flex flex-col justify-end p-5">
-          <div className="transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-50 ease-spring">
-            <h3 className="text-white font-bold text-base md:text-lg line-clamp-2 leading-tight mb-2 tracking-tight">
+        {/* Persistent Bottom Overlay */}
+        <div className="absolute inset-0 bg-linear-to-t from-bg-primary/95 via-bg-primary/40 to-transparent flex flex-col justify-end p-4">
+          <div className="transform transition-all duration-500 ease-spring">
+            <h3 className="text-white font-bold text-base md:text-lg line-clamp-2 leading-tight mb-2 tracking-tight group-hover:text-white/80">
               {title}
             </h3>
             <div className="flex items-center justify-between text-xs text-zinc-400 font-medium tabular-nums">
