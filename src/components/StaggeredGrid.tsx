@@ -26,13 +26,13 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
           </h2>
         </div>
 
-        {/* Staggered Masonry Layout */}
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 pb-16 lg:pb-0 max-w-[1200px] mx-auto">
+        {/* Staggered Masonry Layout (Edge to Edge) */}
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 pb-16 lg:pb-0 w-full">
           {items.slice(0, 10).map((item, index) => {
             // Create a breathtaking fashion-editorial rhythm
-            // Columns 1, 3, 5 sit higher. Columns 2, 4 sink lower.
-            const colIndex = index % 5;
-            const isStaggered = colIndex % 2 !== 0;
+            // Even items sit higher. Odd items sink lower.
+            // This works infinitely regardless of how many items wrap per row!
+            const isStaggered = index % 2 !== 0;
             const translateY = isStaggered ? 'lg:translate-y-12' : 'translate-y-0';
 
             return (
