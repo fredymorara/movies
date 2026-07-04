@@ -353,6 +353,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             frameBorder="0"
             scrolling="no"
             allow="encrypted-media"
+            sandbox="allow-scripts allow-forms allow-popups"
+            loading="lazy"
             allowFullScreen
           ></iframe>
           
