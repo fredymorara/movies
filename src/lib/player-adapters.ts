@@ -95,35 +95,35 @@ const vidlinkAdapter: PlayerAdapter = {
 };
 
 // ---------------------------------------------------------------------------
-// VidSrc Adapter (https://vidsrc.to)
+// VidSrc Adapter (https://vidsrc-embed.ru)
 // ---------------------------------------------------------------------------
 const vidsrcAdapter: PlayerAdapter = {
   name: 'vidsrc',
   displayName: 'Server 4',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
+  supportsAnime: false,
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay }) => {
+    let url = '';
+    const params = [];
+    
+    if (autoPlay) params.push('autoplay=1');
+    
     if (mediaType === 'tv' && season && episode) {
-      return `https://vidsrc.to/embed/tv/${tmdbId}/${season}/${episode}`;
+      params.push('autonext=1');
+      url = `https://vidsrc-embed.ru/embed/tv?tmdb=${tmdbId}&season=${season}&episode=${episode}`;
+    } else {
+      url = `https://vidsrc-embed.ru/embed/movie?tmdb=${tmdbId}`;
     }
-    return `https://vidsrc.to/embed/movie/${tmdbId}`;
-  },
-};
-
-// ---------------------------------------------------------------------------
-// VidSrc.ru Adapter (https://vidsrc-embed.ru)
-// ---------------------------------------------------------------------------
-const vidsrcRuAdapter: PlayerAdapter = {
-  name: 'vidsrc-ru',
-  displayName: 'Server 5',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
-    if (mediaType === 'tv' && season && episode) {
-      return `https://vidsrc-embed.ru/embed/tv?tmdb=${tmdbId}&season=${season}&episode=${episode}`;
+    
+    if (params.length > 0) {
+      url += `&${params.join('&')}`;
     }
-    return `https://vidsrc-embed.ru/embed/movie?tmdb=${tmdbId}`;
+    
+    return url;
   },
 };
 
 // ---------------------------------------------------------------------------
 // Available adapters and default
 // ---------------------------------------------------------------------------
-export const availableAdapters: PlayerAdapter[] = [videasyAdapter, vidnestAdapter, vidlinkAdapter, vidsrcAdapter, vidsrcRuAdapter];
+export const availableAdapters: PlayerAdapter[] = [videasyAdapter, vidnestAdapter, vidlinkAdapter, vidsrcAdapter];
 export const activeAdapter: PlayerAdapter = videasyAdapter;

@@ -90,6 +90,38 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   
   const isPlaceholder = !embedUrl || selectedAdapter.name === 'placeholder';
 
+  // Initialize history and track UI-level episode changes for all adapters (even those without events)
+  useEffect(() => {
+    if (!isPlaying || isPlaceholder) return;
+    
+    if (!hasAddedRef.current) {
+      addToHistory({
+        id: tmdbId,
+        mediaType,
+        title: title || 'Unknown Title',
+        posterPath: posterPath,
+        progress: previousProgress?.progress || 0,
+        timestamp: previousProgress?.timestamp,
+        duration: previousProgress?.duration,
+        season,
+        episode,
+        lastWatched: new Date().toISOString(),
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      } as any);
+      hasAddedRef.current = true;
+    } else {
+      updateProgress(
+        tmdbId, 
+        mediaType, 
+        previousProgress?.progress || 0, 
+        previousProgress?.timestamp, 
+        previousProgress?.duration, 
+        season, 
+        episode
+      );
+    }
+  }, [isPlaying, isPlaceholder, tmdbId, mediaType, season, episode, title, posterPath, previousProgress, addToHistory, updateProgress]);
+
   useEffect(() => {
     if (!isPlaying || isPlaceholder) return;
 
@@ -99,24 +131,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       const currentSeason = data.season ?? season;
       const currentEpisode = data.episode ?? episode;
       
-      if (hasAddedRef.current) {
-        updateProgress(tmdbId, mediaType, data.progress, data.timestamp, data.duration, currentSeason, currentEpisode);
-      } else {
-        addToHistory({
-          id: tmdbId,
-          mediaType,
-          title: title || 'Unknown Title',
-          posterPath: posterPath,
-          progress: data.progress,
-          timestamp: data.timestamp,
-          duration: data.duration,
-          season: currentSeason,
-          episode: currentEpisode,
-          lastWatched: new Date().toISOString(),
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        } as any);
-        hasAddedRef.current = true;
-      }
+      updateProgress(tmdbId, mediaType, data.progress, data.timestamp, data.duration, currentSeason, currentEpisode);
     };
 
     const handleVidnestMessage = (data: { type?: string, data?: { event?: string, currentTime?: number, duration?: number, season?: number, episode?: number } }) => {
@@ -125,30 +140,12 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       const { event: eventType, currentTime, duration, season: internalSeason, episode: internalEpisode } = data.data;
       const isProgressEvent = eventType === 'timeupdate' || eventType === 'seeked' || eventType === 'pause';
       
-      const currentSeason = internalSeason ?? season;
-      const currentEpisode = internalEpisode ?? episode;
-
       if (isProgressEvent && currentTime && duration) {
         const progressPct = (currentTime / duration) * 100;
+        const currentSeason = internalSeason ?? season;
+        const currentEpisode = internalEpisode ?? episode;
         
-        if (hasAddedRef.current) {
-          updateProgress(tmdbId, mediaType, progressPct, currentTime, duration, currentSeason, currentEpisode);
-        } else {
-          addToHistory({
-            id: tmdbId,
-            mediaType,
-            title: title || 'Unknown Title',
-            posterPath: posterPath,
-            progress: progressPct,
-            timestamp: currentTime,
-            duration: duration,
-            season: currentSeason,
-            episode: currentEpisode,
-            lastWatched: new Date().toISOString(),
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          } as any);
-          hasAddedRef.current = true;
-        }
+        updateProgress(tmdbId, mediaType, progressPct, currentTime, duration, currentSeason, currentEpisode);
       }
     };
 
