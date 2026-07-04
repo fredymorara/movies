@@ -40,7 +40,7 @@ export default function Loading() {
               {[1, 2, 3, 4, 5, 6, 7].map((card) => (
                 <div 
                   key={card} 
-                  className="w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 aspect-[2/3] bg-zinc-900/80 rounded-3xl animate-pulse border border-white/5"
+                  className="w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 aspect-2/3 bg-zinc-900/80 rounded-3xl animate-pulse border border-white/5"
                 />
               ))}
             </div>
