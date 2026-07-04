@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { AnimeDetailHero } from '@/components/AnimeDetailHero';
+import { DetailHero } from '@/components/DetailHero';
 import dynamic from 'next/dynamic';
 
 const VideoPlayer = dynamic(() => import('@/components/VideoPlayer').then(mod => mod.VideoPlayer), { ssr: false });
@@ -93,7 +93,7 @@ export default function AnimeWatchPage() {
 
   return (
     <div className="theme-anime min-h-screen pb-12 animate-fade-in">
-      <AnimeDetailHero
+      <DetailHero
         id={anime.id}
         title={anime.title.english || anime.title.romaji}
         tagline={anime.status === 'RELEASING' ? 'Currently Airing' : 'Completed'}

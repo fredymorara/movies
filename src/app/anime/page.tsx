@@ -1,5 +1,5 @@
 import React from 'react';
-import { AnimeHeroSection } from '@/components/AnimeHeroSection';
+import { HeroSection } from '@/components/HeroSection';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
 import { ContinueWatchingRow } from '@/components/ContinueWatchingRow';
@@ -43,10 +43,10 @@ export default async function AnimeLandingPage() {
   };
 
   return (
-    <div className="theme-anime w-full pb-4 bg-bg-primary min-h-screen">
+    <div className="theme-anime w-full pb-4">
       {/* Hero Section Carousel */}
       {heroCandidates.length > 0 ? (
-        <AnimeHeroSection items={heroCandidates} />
+        <HeroSection items={heroCandidates} />
       ) : null}
 
       <div className="relative z-20 space-y-12 md:space-y-16">

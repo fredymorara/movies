@@ -13,7 +13,7 @@ import {
   getWatchHistory as getLocalWatchHistory,
   setLocalWatchHistory,
   addToWatchHistory as addToLocalWatchHistory,
-  updateWatchProgress as updateLocalWatchProgress,
+  updateLocalWatchProgress,
   removeFromWatchHistory as removeFromLocalWatchHistory,
 } from '@/lib/continue-watching';
 import { useAuth } from './AuthContext';

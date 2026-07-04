@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getAnimeDetails, mapAniListToMediaItem } from '@/lib/anilist';
-import { AnimeDetailHero } from '@/components/AnimeDetailHero';
+import { DetailHero } from '@/components/DetailHero';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
 
@@ -17,8 +17,8 @@ export default async function AnimeDetailPage({
     const anime = await getAnimeDetails(id);
 
     return (
-      <div className="theme-anime min-h-screen bg-bg-primary pb-12 animate-fade-in">
-        <AnimeDetailHero
+      <div className="theme-anime min-h-screen pb-12 animate-fade-in">
+        <DetailHero
           id={anime.id}
           title={anime.title.english || anime.title.romaji}
           tagline={anime.status === 'RELEASING' ? 'Currently Airing' : 'Completed'}
