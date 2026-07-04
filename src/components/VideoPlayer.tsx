@@ -97,7 +97,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       if (!data || typeof data.progress !== 'number') return;
       
       if (hasAddedRef.current) {
-        updateProgress(tmdbId, mediaType, data.progress, data.timestamp, data.duration);
+        updateProgress(tmdbId, mediaType, data.progress, data.timestamp, data.duration, season, episode);
       } else {
         addToHistory({
           id: tmdbId,
@@ -126,7 +126,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         const progressPct = (currentTime / duration) * 100;
         
         if (hasAddedRef.current) {
-          updateProgress(tmdbId, mediaType, progressPct, currentTime, duration);
+          updateProgress(tmdbId, mediaType, progressPct, currentTime, duration, season, episode);
         } else {
           addToHistory({
             id: tmdbId,
@@ -348,6 +348,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             title={title || "Video Player"}
             style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
             frameBorder="0"
+            scrolling="no"
             allow="encrypted-media"
             allowFullScreen
           ></iframe>

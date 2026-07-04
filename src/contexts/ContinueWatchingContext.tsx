@@ -23,7 +23,7 @@ interface ContinueWatchingContextValue {
   watchHistory: WatchProgress[];
   loading: boolean;
   addToHistory: (item: Omit<WatchProgress, 'lastWatched'> & { lastWatched?: string }) => void;
-  updateProgress: (id: number, mediaType: string, progress: number, timestamp?: number, duration?: number) => void;
+  updateProgress: (id: number, mediaType: string, progress: number, timestamp?: number, duration?: number, season?: number, episode?: number) => void;
   removeFromHistory: (id: number, mediaType: string) => void;
   isInHistory: (id: number, mediaType: string) => boolean;
 }
@@ -186,19 +186,19 @@ export function ContinueWatchingProvider({ children }: Readonly<{ children: Reac
   );
 
   const updateProgress = useCallback(
-    (id: number, mediaType: string, progress: number, timestamp?: number, duration?: number) => {
+    (id: number, mediaType: string, progress: number, timestamp?: number, duration?: number, season?: number, episode?: number) => {
       setWatchHistory((prev) => {
         const existing = prev.find((i) => i.id === id && i.mediaType === mediaType);
         if (!existing) return prev;
 
-        const updatedItem = { ...existing, progress, timestamp, duration, lastWatched: new Date().toISOString() };
+        const updatedItem = { ...existing, progress, timestamp, duration, season: season ?? existing.season, episode: episode ?? existing.episode, lastWatched: new Date().toISOString() };
         
         // Fire side-effects outside of render
         setTimeout(() => {
           if (user) {
             syncToBackend(updatedItem);
           } else {
-            updateLocalWatchProgress(id, mediaType, progress, timestamp, duration);
+            updateLocalWatchProgress(id, mediaType, progress, timestamp, duration, season, episode);
           }
         }, 0);
 

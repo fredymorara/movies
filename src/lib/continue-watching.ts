@@ -62,22 +62,29 @@ export function addToWatchHistory(item: WatchProgress): void {
 }
 
 /** Update only the progress value for a specific item. */
-export function updateWatchProgress(
+export function updateLocalWatchProgress(
   id: number,
   mediaType: string,
   progress: number,
   timestamp?: number,
-  duration?: number
+  duration?: number,
+  season?: number,
+  episode?: number
 ): void {
   const items = readStorage();
   const index = items.findIndex(
     (i) => i.id === id && i.mediaType === mediaType
   );
   if (index !== -1) {
-    items[index].progress = progress;
-    if (timestamp !== undefined) items[index].timestamp = timestamp;
-    if (duration !== undefined) items[index].duration = duration;
-    items[index].lastWatched = new Date().toISOString();
+    items[index] = {
+      ...items[index],
+      progress,
+      timestamp: timestamp ?? items[index].timestamp,
+      duration: duration ?? items[index].duration,
+      season: season ?? items[index].season,
+      episode: episode ?? items[index].episode,
+      lastWatched: new Date().toISOString(),
+    };
     writeStorage(items);
   }
 }
