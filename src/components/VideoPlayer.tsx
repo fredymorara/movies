@@ -44,6 +44,22 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [autoSkip, setAutoSkip] = useState(true);
   const [dubWarning, setDubWarning] = useState(false);
 
+  // Prevent malicious iframe redirects (The Hijack Catcher)
+  useEffect(() => {
+    if (!isPlaying) return;
+    
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      // If we are actively playing a video, we assume any unload event
+      // is a malicious hijack attempt by the iframe, unless the user initiated it.
+      e.preventDefault();
+      e.returnValue = ''; // Required for Chrome
+      return '';
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isPlaying]);
+
   // Predictive Dub Offset Logic
   useEffect(() => {
     if (
@@ -298,7 +314,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   };
 
   const renderSourceSelector = () => (
-    <div className="w-full mt-6 animate-fade-in flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+    <div className="relative z-50 w-full mt-6 animate-fade-in flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
       <div className="flex-1 w-full">
         <div className="flex items-center gap-2 text-zinc-400 px-2 mb-3">
           <Server size={14} className="text-zinc-500" />

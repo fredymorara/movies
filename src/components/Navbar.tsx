@@ -60,7 +60,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="fixed top-0 w-full z-50 flex justify-center pt-6 px-4 transition-all duration-700 ease-spring pointer-events-none">
+      <div className="fixed top-0 w-full z-[9999] flex justify-center pt-6 px-4 transition-all duration-700 ease-spring pointer-events-none">
         <nav 
           className={`pointer-events-auto transition-all duration-700 ease-spring rounded-full ${
             isScrolled ? 'glass-navbar py-3 px-6' : 'bg-transparent py-4 px-6 w-full max-w-7xl'
