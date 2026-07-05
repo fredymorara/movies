@@ -1,8 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Play, Info, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getBackdropUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
@@ -62,13 +63,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       />
 
       {/* Arrows have been moved to the bottom right with indicators */}
-      {/* Dynamic Ambient Bloom */}
+      {/* Dynamic Ambient Bloom (Hidden on Mobile for Performance) */}
       {currentItem.backdrop_path && (
-        <div className="absolute inset-0 z-0 overflow-hidden" key={`bloom-${currentItem.id}`}>
+        <div className="hidden md:block absolute inset-0 z-0 overflow-hidden" key={`bloom-${currentItem.id}`}>
           <img
             src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
             alt=""
-            className="absolute inset-0 w-full h-full object-cover scale-[1.2] blur-3xl md:blur-[80px] opacity-30 md:opacity-40 mix-blend-normal md:mix-blend-screen saturate-100 md:saturate-[2] transition-opacity duration-1000 ease-in-out will-change-transform will-change-opacity"
+            className="absolute inset-0 w-full h-full object-cover scale-[1.2] blur-[80px] opacity-40 mix-blend-screen saturate-[2] transition-opacity duration-1000 ease-in-out will-change-transform will-change-opacity"
           />
         </div>
       )}
@@ -77,16 +78,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
         {currentItem.backdrop_path && (
           <motion.div 
             key={currentItem.id}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1, ease: [0.32, 0.72, 0, 1] }}
-            className="absolute inset-0 z-0 pointer-events-none will-change-transform will-change-opacity"
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="absolute inset-0 z-0 pointer-events-none will-change-opacity"
           >
             <img
               src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
               alt={title || 'Hero'}
-              className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-normal md:mix-blend-screen transition-transform duration-10000 ease-linear md:group-hover:scale-105 will-change-transform"
+              className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-normal md:mix-blend-screen md:transition-transform md:duration-10000 md:ease-linear md:group-hover:scale-105"
               draggable={false}
             />
             {/* Radial Mesh Gradients */}
