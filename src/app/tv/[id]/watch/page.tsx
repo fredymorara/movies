@@ -103,7 +103,7 @@ export default function TVPage() {
                 tmdbId={tvShow.id}
                 season={selectedSeason}
                 episode={activeEpisode}
-                title={`${tvShow.name} - S${selectedSeason} E${activeEpisode}`}
+                title={tvShow.name}
                 posterPath={tvShow.poster_path}
               />
             </div>

@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable @next/next/no-img-element */
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Search } from 'lucide-react';
@@ -20,7 +21,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const pathname = usePathname();
 
   // Debounce query
   useEffect(() => {

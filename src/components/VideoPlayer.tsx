@@ -33,8 +33,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const { addToHistory, updateProgress, watchHistory } = useContinueWatching();
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [autoSkip, setAutoSkip] = useState(true);
+  const [autoPlay] = useState(true);
+  const [autoSkip] = useState(true);
 
   // Find if we have previous progress for this item
   const previousProgress = watchHistory.find(

@@ -100,7 +100,7 @@ export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filter
               {/* Info Text */}
               <div className="mt-4 px-2">
                 <h3 className="text-white font-bold text-base line-clamp-1 group-hover/item:text-white/80 transition-colors tracking-tight">
-                  {item.title}
+                  {item.title.replace(/\s*-\s*S\d+\s*E\d+.*$/, '')}
                 </h3>
                 <p className="text-zinc-400 text-xs mt-1.5 font-medium tabular-nums uppercase tracking-wider">
                   {(() => {
