@@ -44,22 +44,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [autoSkip, setAutoSkip] = useState(true);
   const [dubWarning, setDubWarning] = useState(false);
 
-  // Prevent malicious iframe redirects (The Hijack Catcher)
-  useEffect(() => {
-    if (!isPlaying) return;
-    
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      // If we are actively playing a video, we assume any unload event
-      // is a malicious hijack attempt by the iframe, unless the user initiated it.
-      e.preventDefault();
-      e.returnValue = ''; // Required for Chrome
-      return '';
-    };
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, [isPlaying]);
-
   // Predictive Dub Offset Logic
   useEffect(() => {
     if (
@@ -150,17 +134,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any);
       hasAddedRef.current = true;
-    } else {
-      updateProgress(
-        tmdbId,
-        mediaType,
-        previousProgress?.progress || 0,
-        previousProgress?.timestamp,
-        previousProgress?.duration,
-        season,
-        episode,
-      );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     isPlaying,
     isPlaceholder,
@@ -169,10 +144,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     season,
     episode,
     title,
-    posterPath,
-    previousProgress,
-    addToHistory,
-    updateProgress,
+    posterPath
   ]);
 
   useEffect(() => {
@@ -492,7 +464,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             }}
             frameBorder="0"
             scrolling="no"
-            allow="encrypted-media"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
             loading="lazy"
             allowFullScreen
           ></iframe>

@@ -143,8 +143,8 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             {/* Island Actions */}
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-12">
               {playUrl ? (
-                <Link href={playUrl} passHref legacyBehavior>
-                  <motion.a 
+                <Link href={playUrl}>
+                  <motion.div 
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-shadow duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100"
@@ -153,7 +153,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                     <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-300 group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
                       <Play fill="currentColor" size={18} className="ml-0.5" />
                     </div>
-                  </motion.a>
+                  </motion.div>
                 </Link>
               ) : (
                 <motion.button 
