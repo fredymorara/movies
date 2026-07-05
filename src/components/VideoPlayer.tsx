@@ -9,14 +9,12 @@ import {
 import { useContinueWatching } from "@/contexts/ContinueWatchingContext";
 
 interface VideoPlayerProps {
-  mediaType: "movie" | "tv" | "anime";
+  mediaType: "movie" | "tv";
   tmdbId: number;
   season?: number;
   episode?: number;
   title?: string;
   posterPath?: string | null;
-  animeStatus?: string;
-  latestSubEpisode?: number;
 }
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
@@ -26,46 +24,17 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   episode,
   title,
   posterPath = null,
-  animeStatus,
-  latestSubEpisode,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const filteredAdapters = availableAdapters.filter(
-    (adapter) => mediaType !== "anime" || adapter.supportsAnime,
-  );
+  const filteredAdapters = availableAdapters;
   const [selectedAdapter, setSelectedAdapter] = useState(() =>
     filteredAdapters.length > 0 ? filteredAdapters[0] : defaultAdapter,
   );
   const { addToHistory, updateProgress, watchHistory } = useContinueWatching();
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const [audioPref, setAudioPref] = useState<"sub" | "dub">("sub");
   const [autoPlay, setAutoPlay] = useState(true);
   const [autoSkip, setAutoSkip] = useState(true);
-  const [dubWarning, setDubWarning] = useState(false);
-
-  // Predictive Dub Offset Logic
-  useEffect(() => {
-    if (
-      mediaType === "anime" &&
-      audioPref === "dub" &&
-      animeStatus === "RELEASING" &&
-      latestSubEpisode &&
-      episode
-    ) {
-      // predictive offset: Dub is generally 2 episodes behind Sub
-      const estimatedLatestDub = Math.max(1, latestSubEpisode - 2);
-      if (episode > estimatedLatestDub) {
-        // Defer the state updates to the next tick to avoid synchronous cascading renders
-        setTimeout(() => {
-          setAudioPref("sub");
-          setDubWarning(true);
-        }, 0);
-        const timer = setTimeout(() => setDubWarning(false), 5000);
-        return () => clearTimeout(timer);
-      }
-    }
-  }, [audioPref, episode, mediaType, animeStatus, latestSubEpisode]);
 
   // Find if we have previous progress for this item
   const previousProgress = watchHistory.find(
@@ -97,18 +66,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       season,
       episode,
       timestamp: initialTimestamp,
-      audioPref,
       autoPlay,
       autoSkip,
     });
   }, [
+    selectedAdapter,
     mediaType,
     tmdbId,
     season,
     episode,
-    selectedAdapter,
     initialTimestamp,
-    audioPref,
     autoPlay,
     autoSkip,
   ]);
@@ -144,7 +111,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     season,
     episode,
     title,
-    posterPath
+    posterPath,
   ]);
 
   useEffect(() => {
@@ -336,49 +303,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         </div>
       </div>
 
-      {mediaType === "anime" && (
-        <div className="flex flex-wrap items-center gap-2 p-2 bg-black/40 rounded-full border border-white/5 shrink-0 self-end">
-          {/* Audio Toggle */}
-          <div className="flex items-center bg-white/5 rounded-full p-1 border border-white/5">
-            <button
-              onClick={() => handleSettingToggle(() => setAudioPref("sub"))}
-              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 ${audioPref === "sub" ? "bg-accent-red text-white shadow-lg" : "text-zinc-500 hover:text-white"}`}
-            >
-              Sub
-            </button>
-            <button
-              onClick={() => handleSettingToggle(() => setAudioPref("dub"))}
-              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 ${audioPref === "dub" ? "bg-accent-red text-white shadow-lg" : "text-zinc-500 hover:text-white"}`}
-            >
-              Dub
-            </button>
-          </div>
 
-          <div className="flex flex-col gap-1 ml-2 mr-2">
-            {/* Auto Skip */}
-            <button
-              onClick={() => handleSettingToggle(() => setAutoSkip((p) => !p))}
-              className={`flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all duration-300 ${autoSkip ? "text-white" : "text-zinc-500 hover:text-zinc-300"}`}
-            >
-              <div
-                className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${autoSkip ? "bg-accent-red shadow-[0_0_8px_rgba(239,68,68,0.8)]" : "bg-zinc-600"}`}
-              />
-              Auto Skip
-            </button>
-
-            {/* Auto Play */}
-            <button
-              onClick={() => handleSettingToggle(() => setAutoPlay((p) => !p))}
-              className={`flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all duration-300 ${autoPlay ? "text-white" : "text-zinc-500 hover:text-zinc-300"}`}
-            >
-              <div
-                className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${autoPlay ? "bg-accent-red shadow-[0_0_8px_rgba(239,68,68,0.8)]" : "bg-zinc-600"}`}
-              />
-              Auto Play
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 
@@ -391,15 +316,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             {/* Subtle background glow */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.1)_0%,#0a0a0a_70%)] opacity-50"></div>
 
-            {/* Dub Warning Overlay */}
-            {dubWarning && (
-              <div className="absolute top-4 right-4 z-50 animate-fade-in">
-                <div className="bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg backdrop-blur-sm text-sm font-bold border border-red-400/50 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                  Dub not yet available. Playing Sub.
-                </div>
-              </div>
-            )}
+
 
             {/* Central Play Button Area */}
             <div className="relative z-10 flex flex-col items-center">
@@ -469,15 +386,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             allowFullScreen
           ></iframe>
 
-          {/* Dub Warning Overlay */}
-          {dubWarning && (
-            <div className="absolute top-4 right-4 z-50 animate-fade-in pointer-events-none">
-              <div className="bg-red-500/90 text-white px-4 py-2 rounded-lg shadow-lg backdrop-blur-sm text-sm font-bold border border-red-400/50 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                Dub not yet available. Playing Sub.
-              </div>
-            </div>
-          )}
+
         </div>
       </div>
       {renderSourceSelector()}

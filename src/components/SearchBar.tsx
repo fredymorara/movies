@@ -5,7 +5,6 @@ import { Search } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSearchMulti } from '@/hooks/useTMDB';
-import { useSearchAnime } from '@/hooks/useAnilist';
 import { getImageUrl } from '@/lib/tmdb';
 import { MediaItem } from '@/lib/tmdb-types';
 
@@ -22,7 +21,6 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
   const wrapperRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const isAnimeRoute = pathname?.startsWith('/anime');
 
   // Debounce query
   useEffect(() => {
@@ -33,14 +31,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
   }, [query]);
 
   // Fetch suggestions conditionally
-  const { data: tmdbData, isLoading: isTmdbLoading } = useSearchMulti(debouncedQuery, 1, !isAnimeRoute);
-  const { data: animeData, isLoading: isAnimeLoading } = useSearchAnime(debouncedQuery, 1, isAnimeRoute);
+  const { data: tmdbData, isLoading } = useSearchMulti(debouncedQuery, 1, true);
 
-  const suggestions = isAnimeRoute 
-    ? (animeData?.results?.slice(0, 5) || []) 
-    : (tmdbData?.results?.slice(0, 5) || []);
-    
-  const isLoading = isAnimeRoute ? isAnimeLoading : isTmdbLoading;
+  const suggestions = tmdbData?.results?.slice(0, 5) || [];
 
   // Click outside to close
   useEffect(() => {
@@ -58,11 +51,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
     if (query.trim()) {
       setIsOpen(false);
       if (onClose) onClose();
-      if (isAnimeRoute) {
-        router.push(`/anime/search?q=${encodeURIComponent(query.trim())}`);
-      } else {
-        router.push(`/search?q=${encodeURIComponent(query.trim())}`);
-      }
+      router.push(`/search?q=${encodeURIComponent(query.trim())}`);
     }
   };
 
@@ -91,7 +80,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
             setIsOpen(e.target.value.trim().length > 0);
           }}
           onFocus={handleFocus}
-          placeholder={isAnimeRoute ? "Search anime..." : "Search movies, TV shows..."}
+          placeholder="Search movies, TV shows..."
           className={`block w-full pl-10 pr-3 rounded-full bg-bg-tertiary border border-border focus:border-accent-red focus-visible:ring-1 focus-visible:ring-accent-red text-white placeholder-zinc-500 sm:text-sm transition-colors
             ${variant === 'page' ? 'py-4 text-lg' : 'py-2'}`}
         />
@@ -131,7 +120,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
                     </span>
                     <div className="flex items-center gap-2 text-xs text-zinc-400 mt-1">
                       <span className="capitalize px-1.5 py-0.5 bg-bg-tertiary rounded text-[10px]">
-                        {item.media_type === 'movie' ? 'Movie' : item.media_type === 'tv' ? 'TV Show' : 'Anime'}
+                        {item.media_type === 'movie' ? 'Movie' : 'TV Show'}
                       </span>
                       <span>
                         {item.media_type === 'movie' 

@@ -13,7 +13,7 @@ export interface MediaItem {
   release_date?: string;
   first_air_date?: string;
   genre_ids?: number[];
-  media_type?: 'movie' | 'tv' | 'person' | 'anime';
+  media_type?: 'movie' | 'tv' | 'person';
 }
 
 export interface Genre {
@@ -139,7 +139,7 @@ export interface WatchProgress {
   title: string;
   posterPath: string | null;
   backdropPath?: string | null;
-  mediaType: 'movie' | 'tv' | 'anime';
+  mediaType: 'movie' | 'tv';
   progress: number; // 0-100
   timestamp?: number; // precise seconds
   duration?: number; // total seconds

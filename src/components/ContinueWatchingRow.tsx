@@ -9,7 +9,7 @@ import { SkeletonRow } from './SkeletonLoader';
 import { CinematicImage } from './CinematicImage';
 
 interface ContinueWatchingRowProps {
-  filterMediaType?: 'movie' | 'tv' | 'anime';
+  filterMediaType?: 'movie' | 'tv';
 }
 
 export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filterMediaType }) => {
@@ -108,11 +108,11 @@ export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filter
                       const titlePart = item.episodeTitle ? `· ${item.episodeTitle}` : '';
                       return `S${item.season} E${item.episode} ${titlePart}`;
                     }
-                    if (item.mediaType === 'anime' && item.episode) {
+                    if (item.mediaType === 'tv' && item.episode) {
                       const titlePart = item.episodeTitle ? `· ${item.episodeTitle}` : '';
                       return `Episode ${item.episode} ${titlePart}`;
                     }
-                    return item.mediaType === 'anime' ? 'Anime' : 'Movie';
+                    return item.mediaType === 'tv' ? 'TV Show' : 'Movie';
                   })()}
                 </p>
               </div>

@@ -7,7 +7,7 @@ import { MediaCard } from './MediaCard';
 import { SkeletonRow } from './SkeletonLoader';
 
 interface WatchlistRowProps {
-  filterMediaType?: 'movie' | 'tv' | 'anime';
+  filterMediaType?: 'movie' | 'tv';
 }
 
 export const WatchlistRow: React.FC<WatchlistRowProps> = ({ filterMediaType }) => {

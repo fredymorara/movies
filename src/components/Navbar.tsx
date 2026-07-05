@@ -55,7 +55,6 @@ const Navbar = () => {
     { name: 'Movies', href: '/genre/movie/all' },
     { name: 'TV Shows', href: '/genre/tv/all' },
     { name: 'Genres', href: '/genres' },
-    { name: 'Anime', href: '/anime' },
   ];
 
   return (
