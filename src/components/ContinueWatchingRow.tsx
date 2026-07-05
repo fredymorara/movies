@@ -42,7 +42,7 @@ export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filter
       
       <div className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar">
         {filteredHistory.map((item) => {
-          const href = `/${item.mediaType}/${item.id}`;
+          const href = `/${item.mediaType}/${item.id}/watch`;
           const imageUrl = item.backdropPath 
             ? getBackdropUrl(item.backdropPath, 'w780')
             : getImageUrl(item.posterPath, 'w500');

@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useTVDetails, useTVSeasonDetails } from '@/hooks/useTMDB';
+import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
 import { DetailHero } from '@/components/DetailHero';
 import dynamic from 'next/dynamic';
 
@@ -19,16 +20,21 @@ import { MediaItem } from '@/lib/tmdb-types';
 export default function TVPage() {
   const params = useParams();
   const id = Number(params.id);
-  const [selectedSeason, setSelectedSeason] = useState<number>(1);
-  const [activeEpisode, setActiveEpisode] = useState<number>(1);
+  const { watchHistory } = useContinueWatching();
+  
+  // Find history item for this TV show to resume where left off
+  const historyItem = watchHistory.find(item => item.id === id && item.mediaType === 'tv');
+
+  const [selectedSeason, setSelectedSeason] = useState<number>(historyItem?.season || 1);
+  const [activeEpisode, setActiveEpisode] = useState<number>(historyItem?.episode || 1);
   const playerRef = useRef<HTMLDivElement>(null);
 
   const { data: tvShow, isLoading: isLoadingTV, error: errorTV } = useTVDetails(id);
   const { data: seasonData, isLoading: isLoadingSeason } = useTVSeasonDetails(id, selectedSeason);
 
-  // Set initial selected season when tv details load
+  // Set initial selected season when tv details load, only if no history exists
   useEffect(() => {
-    if (tvShow?.seasons) {
+    if (tvShow?.seasons && !historyItem?.season) {
       // Find the first valid season (usually season 1, skip season 0 specials if possible)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const validSeason = tvShow.seasons.find((s: any) => s.season_number > 0) || tvShow.seasons[0];
@@ -37,7 +43,7 @@ export default function TVPage() {
         setSelectedSeason(validSeason.season_number);
       }
     }
-  }, [tvShow]);
+  }, [tvShow, historyItem?.season]);
 
   const handlePlayEpisode = (episodeNumber: number) => {
     setActiveEpisode(episodeNumber);
