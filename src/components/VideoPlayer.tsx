@@ -384,9 +384,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
             loading="lazy"
             allowFullScreen
-            // @ts-expect-error - vendor prefixes for fullscreen
             webkitallowfullscreen="true"
-            // @ts-expect-error - vendor prefixes for fullscreen
             mozallowfullscreen="true"
           ></iframe>
 
