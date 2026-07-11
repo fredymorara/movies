@@ -16,8 +16,8 @@ const appName = process.env.NEXT_PUBLIC_APP_NAME || "Flic Movies";
 const siteUrlRaw = process.env.NEXT_PUBLIC_SITE_URL || "https://flicmovies.me";
 const siteUrl = siteUrlRaw.replace('https://www.', 'https://');
 
-const seoTitle = `${appName} — Watch Free Movies Online`;
-const seoDescription = "Free movies online, here you can watch movies online in high quality for free without annoying of advertising, just come and enjoy your movies online.";
+const seoTitle = `${appName} | Watch Free Movies Online`;
+const seoDescription = "Free movies & TV shows online, here you can watch movies and TV shows online in high quality for free without annoying advertisements, just come and enjoy your favorite content online.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
