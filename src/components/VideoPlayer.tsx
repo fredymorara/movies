@@ -255,11 +255,13 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const renderSourceSelector = () => (
     <div className="relative z-50 w-full mt-6 animate-fade-in flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
       <div className="flex-1 w-full">
-        <div className="flex items-center gap-2 text-zinc-400 px-2 mb-3">
-          <Server size={14} className="text-zinc-500" />
-          <span className="text-xs font-bold uppercase tracking-widest">
-            Select Server
-          </span>
+        <div className="flex flex-col gap-2 mb-4">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
+            <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">
+              Available Servers
+            </span>
+          </div>
         </div>
         <div className="flex flex-wrap gap-3">
           {filteredAdapters.map((adapter, index) => {
@@ -271,30 +273,23 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 onClick={() =>
                   handleSettingToggle(() => setSelectedAdapter(adapter))
                 }
-                className={`group min-w-[140px] flex items-center justify-between px-4 py-3 rounded-full transition-all duration-300 border ${
+                className={`group min-w-[140px] flex items-center justify-between px-5 py-3.5 rounded-xl transition-all duration-300 border ${
                   isActive
-                    ? "bg-accent-red/10 border-accent-red text-white shadow-[0_0_15px_rgba(239,68,68,0.2)]"
-                    : "bg-bg-tertiary border-white/5 text-zinc-400 hover:bg-bg-hover hover:border-white/10 hover:text-white"
+                    ? "bg-accent-red/10 border-accent-red text-white shadow-[0_0_20px_rgba(239,68,68,0.2)]"
+                    : "bg-white/5 border-white/10 text-zinc-400 hover:border-white/30 hover:text-white hover:bg-white/10"
                 }`}
               >
-                <span className="text-sm font-semibold truncate mr-2">
+                <span className="text-sm font-bold font-outfit truncate mr-2">
                   {display}
                 </span>
                 <div className="flex items-center gap-2 shrink-0">
                   {isActive && (
-                    <span className="hidden sm:inline-block text-[10px] font-bold text-green-400 uppercase tracking-wider">
-                      Online
+                    <span className="hidden sm:inline-block text-[10px] font-bold text-accent-red uppercase tracking-wider">
+                      Active
                     </span>
                   )}
-                  <div className="relative flex items-center justify-center w-2.5 h-2.5">
-                    {isActive ? (
-                      <>
-                        <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75"></div>
-                        <div className="relative w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.8)]"></div>
-                      </>
-                    ) : (
-                      <div className="w-2 h-2 bg-zinc-500 rounded-full"></div>
-                    )}
+                  <div className={`relative flex items-center justify-center w-2 h-2 rounded-full ${isActive ? 'bg-accent-red shadow-[0_0_8px_rgba(239,68,68,0.8)]' : 'bg-zinc-600 group-hover:bg-zinc-400 transition-colors'}`}>
+                    {isActive && <div className="absolute inset-0 bg-accent-red rounded-full animate-ping opacity-75"></div>}
                   </div>
                 </div>
               </button>
@@ -311,23 +306,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   if (!isPlaying || isPlaceholder) {
     return (
       <div className="w-full">
-        <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring group hover:-translate-y-2">
-          <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col items-center justify-center">
-            {/* Subtle background glow */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.1)_0%,#0a0a0a_70%)] opacity-50"></div>
-
-
+        <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border-2 border-accent-red/50 shadow-[0_0_30px_rgba(239,68,68,0.4)] transition-all duration-700 ease-spring group hover:shadow-[0_0_50px_rgba(239,68,68,0.6)] hover:border-accent-red flex flex-col items-center justify-center mb-8">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.15)_0%,#000000_70%)] opacity-50"></div>
 
             {/* Central Play Button Area */}
             <div className="relative z-10 flex flex-col items-center">
               <button
                 onClick={() => setIsPlaying(true)}
                 aria-label={`Play ${title || (mediaType === "movie" ? "Movie" : "Episode")}`}
-                className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent-red/10 border border-accent-red/30 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-accent-red/20 group-hover:border-accent-red/50 transition-all duration-700 ease-spring relative"
+                className="w-20 h-20 rounded-full flex items-center justify-center mb-6 group/btn relative focus:outline-none"
               >
-                <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl"></div>
-                <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-accent-red text-white flex items-center justify-center pl-1 shadow-[0_0_30px_rgba(239,68,68,0.6)]">
-                  <Play fill="currentColor" size={32} />
+                <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl transition-all duration-500 group-hover/btn:bg-accent-red/40 group-hover/btn:blur-2xl"></div>
+                <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/20 text-white transition-all duration-500 group-hover/btn:bg-accent-red group-hover/btn:border-accent-red group-hover/btn:scale-110 shadow-lg">
+                  <Play className="w-8 h-8 ml-1 fill-current" />
                 </div>
               </button>
 
@@ -336,25 +327,24 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   className="text-center px-4 animate-slide-up"
                   style={{ animationDelay: "100ms" }}
                 >
-                  <h3 className="text-2xl md:text-3xl font-black text-white mb-3 tracking-tight">
+                  <h3 className="text-xl md:text-2xl font-bold font-outfit text-white mb-2 tracking-tight">
                     Player Unavailable
                   </h3>
-                  <p className="text-zinc-400 text-sm md:text-base max-w-md mx-auto font-medium">
+                  <p className="text-zinc-400 text-sm max-w-md mx-auto">
                     Flic Movies is currently using a placeholder player adapter.
                     Configure a video source in{" "}
-                    <code className="bg-white/10 px-2 py-1 rounded-md text-accent-red font-mono text-xs">
+                    <code className="bg-zinc-900 px-1.5 py-0.5 rounded text-accent-red font-mono text-xs border border-white/10">
                       src/lib/player-adapters.ts
                     </code>{" "}
                     to enable playback.
                   </p>
                 </div>
               ) : (
-                <h3 className="text-2xl md:text-3xl font-black text-white">
+                <h3 className="text-lg md:text-xl font-bold font-outfit text-white">
                   Play {title || (mediaType === "movie" ? "Movie" : "Episode")}
                 </h3>
               )}
             </div>
-          </div>
         </div>
         {renderSourceSelector()}
       </div>
@@ -364,11 +354,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   // Active Player Iframe
   return (
     <div className="w-full animate-fade-in">
-      <div className="relative w-full bg-white/5 p-2 md:p-3 rounded-4xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_20px_rgba(255,255,255,0.05)] transition-all duration-700 ease-spring">
-        <div
-          ref={containerRef}
-          className="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
-        >
+      <div
+        ref={containerRef}
+        className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border-2 border-accent-red/50 shadow-[0_0_30px_rgba(239,68,68,0.4)] transition-all duration-700 ease-spring hover:shadow-[0_0_50px_rgba(239,68,68,0.6)] hover:border-accent-red mb-8"
+      >
           <iframe
             src={embedUrl}
             title={title || "Video Player"}
@@ -392,7 +381,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           ></iframe>
 
 
-        </div>
       </div>
       {renderSourceSelector()}
     </div>

@@ -41,7 +41,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
 
   return (
     <div 
-      className="relative w-full h-[90vh] lg:h-[85vh] min-h-[550px] flex flex-col justify-center md:justify-end pb-8 md:pb-24 pt-24 md:pt-32 bg-[#050505] overflow-hidden group"
+      className="relative w-full h-[90vh] lg:h-[85vh] min-h-[550px] flex flex-col justify-center md:justify-end pb-8 md:pb-24 pt-24 md:pt-32 bg-bg-primary overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -94,8 +94,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
             <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary opacity-60" />
             
             {/* Heavy Readability Fade (Fade to Black) */}
-            <div className="absolute inset-0 z-0 bg-linear-to-t from-[#050505] via-[#050505]/60 to-transparent opacity-100" />
-            <div className="absolute bottom-0 w-full h-2/3 bg-linear-to-t from-[#050505] via-[#050505]/80 to-transparent z-0" />
+            <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/60 to-transparent opacity-100" />
+            <div className="absolute bottom-0 w-full h-2/3 bg-linear-to-t from-bg-primary via-bg-primary/80 to-transparent z-0" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -126,12 +126,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
           </div>
 
           {/* Title */}
-          <h1 className="font-outfit text-5xl md:text-7xl lg:text-[5.5rem] tracking-[-0.03em] font-black text-white leading-[1.05] mb-8 drop-shadow-2xl">
+          <h1 className="font-outfit text-4xl md:text-6xl lg:text-7xl tracking-[-0.02em] font-black text-white leading-[1.1] mb-6 drop-shadow-2xl">
             {title}
           </h1>
 
           {/* Overview */}
-          <p className="text-zinc-400 text-base md:text-lg lg:text-xl mb-10 line-clamp-3 md:max-w-2xl leading-relaxed font-medium md:min-h-[84px]">
+          <p className="text-zinc-300 text-sm md:text-base lg:text-lg mb-8 line-clamp-2 md:line-clamp-3 md:max-w-2xl leading-relaxed font-medium">
             {currentItem.overview}
           </p>
 
@@ -139,10 +139,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
           <div className="flex flex-wrap items-center gap-4">
             <Link 
               href={href}
-              className="group/btn flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-500 ease-spring active:scale-[0.98] shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100"
+              className="group/btn relative flex items-center gap-4 pl-6 pr-2 py-2 bg-accent-red text-white rounded-full font-bold transition-all duration-500 ease-spring active:scale-[0.98] shadow-[0_0_30px_rgba(239,68,68,0.4)] hover:shadow-[0_0_50px_rgba(239,68,68,0.6)]"
             >
-              <span className="text-sm uppercase tracking-wide">Watch Now</span>
-              <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-500 ease-spring group-hover/btn:bg-accent-red group-hover/btn:text-white group-hover/btn:translate-x-1 group-hover/btn:scale-105 group-hover/btn:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
+              <div className="absolute inset-0 rounded-full bg-accent-red/20 blur-xl transition-all duration-500 group-hover/btn:bg-accent-red/40 group-hover/btn:blur-2xl"></div>
+              <span className="text-sm uppercase tracking-wide relative z-10">Watch Now</span>
+              <div className="relative z-10 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center transition-all duration-500 ease-spring group-hover/btn:bg-white group-hover/btn:text-accent-red group-hover/btn:translate-x-1 group-hover/btn:scale-105 shadow-md">
                 <Play fill="currentColor" size={18} className="ml-0.5" />
               </div>
             </Link>
@@ -154,7 +155,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
 
       {/* Navigation Controls (Grouped Bottom Right) */}
       {items.length > 1 && (
-        <div className="absolute bottom-6 md:bottom-10 right-6 md:right-12 z-30 flex flex-col md:flex-row gap-6 md:gap-8 items-end md:items-center pointer-events-auto">
+        <div className="absolute bottom-6 md:bottom-10 right-6 md:right-12 z-30 flex gap-6 md:gap-8 items-center pointer-events-auto">
           {/* Slide Indicators */}
           <div className="flex gap-2 items-center">
             {items.map((_, idx) => (
@@ -164,26 +165,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`h-1.5 rounded-full transition-all duration-700 ease-spring ${
                   idx === currentIndex 
-                    ? 'w-10 bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]' 
-                    : 'w-2 bg-white/20 hover:bg-white/50'
+                    ? 'w-12 bg-accent-red shadow-[0_0_15px_rgba(239,68,68,0.8)]' 
+                    : 'w-2 bg-white/20 hover:bg-white/50 hover:w-4'
                 }`}
               />
             ))}
           </div>
           
-          {/* Grouped Arrows */}
-          <div className="flex items-center gap-2">
+          {/* Grouped Arrows (Hidden on Mobile) */}
+          <div className="hidden md:flex items-center gap-2">
             <button 
               onClick={(e) => { e.stopPropagation(); prevSlide(); }}
               aria-label="Previous Slide"
-              className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-md border border-white/10 text-white transition-all duration-500 ease-spring hover:bg-white/20 hover:scale-105 active:scale-95"
+              className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-md border border-white/10 text-white transition-all duration-500 ease-spring hover:bg-white/20 hover:scale-105 hover:border-accent-red/50 hover:text-accent-red active:scale-95"
             >
               <ChevronLeft size={24} strokeWidth={2} />
             </button>
             <button 
               onClick={(e) => { e.stopPropagation(); nextSlide(); }}
               aria-label="Next Slide"
-              className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-md border border-white/10 text-white transition-all duration-500 ease-spring hover:bg-white/20 hover:scale-105 active:scale-95"
+              className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-md border border-white/10 text-white transition-all duration-500 ease-spring hover:bg-white/20 hover:scale-105 hover:border-accent-red/50 hover:text-accent-red active:scale-95"
             >
               <ChevronRight size={24} strokeWidth={2} />
             </button>

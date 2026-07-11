@@ -55,21 +55,21 @@ const Navbar = () => {
     { name: 'Movies', href: '/genre/movie/all' },
     { name: 'TV Shows', href: '/genre/tv/all' },
     { name: 'Genres', href: '/genres' },
+    { name: 'Anime', href: 'https://anime.flicmovies.me' },
   ];
 
   return (
     <>
       <div className="fixed top-0 w-full flex justify-center pt-6 px-4 transition-all duration-700 ease-spring pointer-events-none" style={{ zIndex: 9999 }}>
         <nav 
-          className={`pointer-events-auto transition-all duration-700 ease-spring rounded-full ${
-            isScrolled ? 'glass-navbar py-3 px-6' : 'bg-transparent py-4 px-6 w-full max-w-7xl'
+          className={`pointer-events-auto transition-all duration-700 ease-spring rounded-full w-full ${
+            isScrolled ? 'glass-navbar py-[10px] md:py-3 px-4 md:px-6 md:w-max' : 'bg-transparent py-[14px] md:py-4 px-4 md:px-6 max-w-7xl'
           }`}
-          style={{ width: isScrolled ? 'max-content' : '100%' }}
         >
           <div className="flex items-center justify-between gap-8">
             {/* Logo */}
             <Link href="/" className="z-50 relative shrink-0 transition-transform hover:scale-105 duration-500 ease-spring">
-              <Logo showText={!isScrolled} />
+              <Logo showText={true} />
             </Link>
 
             {/* Desktop Navigation */}
@@ -175,10 +175,8 @@ const Navbar = () => {
 
       {/* Mobile Search Dropdown */}
       {mobileSearchOpen && !mobileMenuOpen && (
-        <div className="fixed top-24 left-4 right-4 z-40 md:hidden animate-slide-up">
-          <div className="bg-bg-secondary/90 backdrop-blur-xl border border-white/10 rounded-2xl p-2 shadow-2xl">
-            <SearchBar variant="page" />
-          </div>
+        <div className="fixed top-[86px] left-4 right-4 z-40 md:hidden animate-slide-up">
+          <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
         </div>
       )}
 

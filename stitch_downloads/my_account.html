@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile | Flic Movies</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-tertiary-fixed": "#002113",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-container": "#00eaff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-container": "#00656f",
+                        "surface-card": "rgba(255, 255, 255, 0.05)",
+                        "primary": "#ffb3b2",
+                        "tertiary": "#4edea3",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface-variant": "#e9bcba",
+                        "on-tertiary-container": "#00311f",
+                        "on-tertiary": "#003824",
+                        "secondary-fixed-dim": "#00dbee",
+                        "on-error": "#690005",
+                        "on-primary": "#680012",
+                        "tertiary-container": "#00a572",
+                        "outline-variant": "#5f3e3e",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004f57",
+                        "outline": "#af8786",
+                        "inverse-primary": "#bf002a",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#001f23",
+                        "text-muted": "#A1A1AA",
+                        "surface": "#131313",
+                        "on-primary-container": "#5b000f",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-high": "#2a2a2a",
+                        "secondary": "#cdf8ff",
+                        "secondary-fixed": "#90f1ff",
+                        "surface-tint": "#ffb3b2",
+                        "surface-bright": "#3a3939",
+                        "surface-elevated": "#121212",
+                        "on-surface": "#e5e2e1",
+                        "primary-fixed": "#ffdad8",
+                        "background": "#131313",
+                        "inverse-surface": "#e5e2e1",
+                        "on-primary-fixed": "#410008",
+                        "primary-container": "#ff525c",
+                        "on-primary-fixed-variant": "#92001e",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed-dim": "#ffb3b2",
+                        "on-background": "#e5e2e1",
+                        "border-subtle": "rgba(255, 255, 255, 0.1)",
+                        "surface-variant": "#353534",
+                        "on-secondary": "#00363c",
+                        "surface-dim": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Outfit"],
+                        "label-md": ["Space Grotesk"],
+                        "body-md": ["Outfit"],
+                        "headline-xl": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "headline-xl-mobile": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "label-sm": ["Space Grotesk"],
+                        "display-lg-mobile": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-xl": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-xl-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col pt-[88px]">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-3xl bg-gradient-to-b from-black/80 to-transparent flat no shadows flex justify-between items-center px-margin-desktop py-4 w-full z-50">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-primary">Flic Movies</div>
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 scale-95 active:transition-transform" href="#">Home</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 scale-95 active:transition-transform" href="#">Movies</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 scale-95 active:transition-transform" href="#">TV Shows</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 scale-95 active:transition-transform" href="#">Genres</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 scale-95 active:transition-transform" href="#">Sports</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary scale-95 active:transition-transform cursor-pointer">search</span>
+<span class="material-symbols-outlined text-on-surface font-bold border-b-2 border-primary pb-1 scale-95 active:transition-transform cursor-pointer">account_circle</span>
+</div>
+</nav>
+<!-- Main Content Layout -->
+<div class="flex flex-1 w-full max-w-container-max mx-auto">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col w-64 border-r border-surface-card p-6 bg-surface-container-lowest">
+<div class="mb-10 text-center">
+<div class="w-24 h-24 rounded-full bg-surface-card mx-auto mb-4 border-2 border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-contrast portrait of a movie enthusiast in a dark room illuminated by the soft, colorful glow of a screen. The lighting highlights dramatic facial contours against a deep black background. The overall aesthetic is moody, premium, and perfectly aligns with a sophisticated noir cinematic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0nisZj50dcWLWYVlKwEpBzrrWJtqduNQo8nE1JiTU9ecRonWgSHN9KYCjHirUyb66KL78YfWkD5vVaH9zPyXOeHbNR3dFaqbJJR0DJQLAm6shWfuMngLJ8YAnRqdpNdQzRxv0590CHCRkscjODs1llep32fs-QPZR_nzUWG-dKxsqTvkLhlY8ErnFMiznL8PJ--lTTbJHKWuXG5G2QlCY3CfylbCA8VTPlOzV0woAZE51b3HP-WK4iA"/>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Alex Mercer</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Premium Member</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary font-label-md text-label-md transition-colors border border-primary/20" href="#">
+<span class="material-symbols-outlined filled">settings</span>
+                    Account Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-card hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">favorite</span>
+                    My Watchlist
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-card hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">payment</span>
+                    Billing &amp; Plan
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-card hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">devices</span>
+                    Devices
+                </a>
+<div class="mt-auto pt-8">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-error hover:bg-error/10 transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                        Sign Out
+                    </a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 md:p-10">
+<header class="mb-10">
+<h1 class="font-headline-xl text-headline-xl md:font-display-lg md:text-display-lg text-on-surface mb-2">My Profile</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage your account details and watchlist.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Settings Panel -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<div class="bg-surface-card rounded-xl p-6 backdrop-blur-[20px] border border-border-subtle">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Personal Info</h3>
+<div class="space-y-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Full Name</label>
+<input class="w-full bg-surface-container-lowest border border-border-subtle rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md" type="text" value="Alex Mercer"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Email Address</label>
+<input class="w-full bg-surface-container-lowest border border-border-subtle rounded-lg px-4 py-3 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md" type="email" value="alex.mercer@example.com"/>
+</div>
+<button class="w-full bg-[#FF003C] hover:bg-[#FF003C]/90 text-white font-label-md text-label-md py-3 rounded-lg transition-colors mt-4">
+                                Save Changes
+                            </button>
+</div>
+</div>
+<div class="bg-surface-card rounded-xl p-6 backdrop-blur-[20px] border border-border-subtle">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Subscription</h3>
+<div class="flex items-center justify-between mb-4">
+<div>
+<span class="font-label-md text-label-md text-primary bg-primary/10 px-2 py-1 rounded">Ultra HD Plan</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">$19.99 / month</p>
+</div>
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+<button class="w-full bg-surface-container border border-border-subtle hover:bg-surface-container-high text-on-surface font-label-md text-label-md py-3 rounded-lg transition-colors">
+                            Manage Plan
+                        </button>
+</div>
+</div>
+<!-- Watchlist Grid -->
+<div class="lg:col-span-2">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Watchlist</h3>
+<a class="font-label-md text-label-md text-primary hover:text-primary/80 transition-colors flex items-center gap-1" href="#">
+                            View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-4" style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));">
+<!-- Movie Card 1 -->
+<div class="group relative aspect-[2/3] rounded-lg overflow-hidden cursor-pointer transform transition-transform duration-300 hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(255,0,60,0.3)]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A stylized, neon-lit poster for a cyberpunk thriller movie. The scene depicts a dark, rain-slicked city street illuminated by vibrant pink and cyan neon signs. A mysterious silhouette stands in the foreground. The aesthetic is deep noir, highly cinematic, and perfectly aligned with a premium modern streaming platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBo8TIdCZtveveNetSnbXZnPgiIprpWImyyHO-AdFfm3knbEqykVJ_sL7CbrFytRE9o575t56t2UTxdzL_prHR7kvH7m-JgHS0wSG6J9FKkeoUjpk8Ixz2_ikqp15knDRE4PovEIJB54aQv5Ock4D5OmTkuRQULWCuwq3R4kqed7yu1xsU8DO_Nxh3bNA2Ko6SAhK-wXYgf5QU-XTXPmAMxl6Ej2Xfjhtm6Y-Hl_RsIiyBKInnkJzSRA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80"></div>
+<!-- Rating Badge -->
+<div class="absolute top-2 right-2 bg-surface-card backdrop-blur-md rounded border border-border-subtle px-2 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[14px] filled">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.8</span>
+</div>
+<div class="absolute bottom-0 w-full p-3 bg-surface-card/60 backdrop-blur-md border-t border-border-subtle">
+<h4 class="font-label-md text-label-md text-on-surface truncate">Neon Shadows</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Sci-Fi • 2024</p>
+</div>
+</div>
+<!-- Movie Card 2 -->
+<div class="group relative aspect-[2/3] rounded-lg overflow-hidden cursor-pointer transform transition-transform duration-300 hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(255,0,60,0.3)]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A minimalist, high-tension movie poster for a psychological drama. The image features an isolated cabin in a snow-covered landscape at dusk, rendered in deep blues and stark whites. A single window glows faintly yellow. The atmosphere is quiet, intense, and fits a high-end cinematic dark mode design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZeFJcJeYebnuyDs4vfaHpjOnAIlb5x6Iet_oFv2yK7TpaXZksDk_QtT-L1dQQ4PcD2AH_C4cDM2524LhVYObWA7UiX-8vtV6avbPInxDZ0Df_-AETZub1VMxf3BEmMfthU-h0MCh2P_d3YW5NHN3WcmbbukI19YKo-hapXwgLnSUhqrh0Gr0NLg8bUzxu2bOLE79XCH7cSvN6m4PftbWYXwVRtquJgJ6kNx7mT2ooiJ00Ix0Vb522bg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80"></div>
+<div class="absolute top-2 right-2 bg-surface-card backdrop-blur-md rounded border border-border-subtle px-2 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[14px] filled">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.5</span>
+</div>
+<div class="absolute bottom-0 w-full p-3 bg-surface-card/60 backdrop-blur-md border-t border-border-subtle">
+<h4 class="font-label-md text-label-md text-on-surface truncate">The Silence</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Drama • 2023</p>
+</div>
+</div>
+<!-- Movie Card 3 -->
+<div class="group relative aspect-[2/3] rounded-lg overflow-hidden cursor-pointer transform transition-transform duration-300 hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(255,0,60,0.3)]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="An action-packed, dynamic movie poster featuring a sleek sports car drifting through a desert canyon at sunset. Warm orange and red tones dominate the scene, contrasting with deep black shadows in the canyon walls. The image is hyper-realistic and tailored for a premium, lights-out movie viewing interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdK7O658l1elu9y1EX4sweMzMTSlDGBf0UQCJZRZn9BIbz105RGT5Prxsb0KJA5eHQJbq9K-OX5lg-aCiYH0uu2m1NPxSU39nhUzjPaaLQ-ObIFyeeiYMaV3wWkPBJxsVpzdjRF5wG3RVA4TSfiZmtJT_onnGfGIDJ7FhaIrRP2eobApZ-ddv6x9n3mJV-0G1Wk6ZxXGi-bSBbY5Z2fVrJ5Aw7YDP9k70oBEFHJvmqraLleXmzjDqSGg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80"></div>
+<div class="absolute top-2 right-2 bg-surface-card backdrop-blur-md rounded border border-border-subtle px-2 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[14px] filled">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.9</span>
+</div>
+<div class="absolute bottom-0 w-full p-3 bg-surface-card/60 backdrop-blur-md border-t border-border-subtle">
+<h4 class="font-label-md text-label-md text-on-surface truncate">Velocity</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Action • 2024</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface text-primary font-body-md text-body-md w-full py-12 border-t border-outline-variant flat no shadows mt-auto">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="font-headline-md text-headline-md font-bold text-primary opacity-80 hover:opacity-100">Flic Movies</div>
+<div class="text-on-surface-variant">© 2024 Flic Movies. All rights reserved.</div>
+<div class="flex gap-4 flex-wrap justify-center">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors opacity-80 hover:opacity-100" href="#">Help Center</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors opacity-80 hover:opacity-100" href="#">Cookie Settings</a>
+</div>
+</div>
+</footer>
+</body></html>

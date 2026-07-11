@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const SkeletonCard = () => (
-  <div className="w-full aspect-2/3 rounded-lg skeleton-shimmer"></div>
+  <div className="w-full rounded-lg skeleton-shimmer" style={{ aspectRatio: '2/3' }}></div>
 );
 
 export const SkeletonRow = () => (

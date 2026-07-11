@@ -149,9 +149,9 @@ export default async function Home() {
         <HeroSection items={heroCandidates} />
       ) : null}
 
-      <div className="relative z-20 space-y-12 md:space-y-16">
+      <div className="relative z-20 space-y-8 md:space-y-10">
         {/* Continue Watching */}
-        <div className="animate-slide-up mt-8 md:mt-12" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
+        <div className="animate-slide-up mt-4 md:mt-6" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
           <ContinueWatchingRow />
         </div>
 

@@ -85,23 +85,23 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row gap-10 lg:gap-16 items-center md:items-start animate-slide-up" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>
           
-          {/* Poster (Double-Bezel) */}
-          <div className="shrink-0 w-[220px] md:w-[320px] relative outline-none perspective-1000">
-            <div className="bg-white/5 p-2 rounded-4xl border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.05)] transform transition-transform duration-700 hover:rotate-y-6 hover:-translate-y-2 ease-spring">
-              <div className="relative w-full aspect-2/3 rounded-3xl overflow-hidden bg-[#0a0a0a] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
-                {posterPath ? (
-                  <img
-                    src={getImageUrl(posterPath, 'w500')}
-                    alt={title}
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[#0a0a0a] flex items-center justify-center text-zinc-500 font-medium">
-                    No Poster
-                  </div>
-                )}
-              </div>
+          {/* Poster Image */}
+          <div className="shrink-0 w-[200px] md:w-[280px] relative rounded-lg overflow-hidden bg-[#09090b] border border-white/10 hover:border-accent-red transition-all duration-300 shadow-2xl hidden md:block">
+            <div className="relative w-full" style={{ aspectRatio: '2/3' }}>
+              {posterPath ? (
+                <img
+                  src={getImageUrl(posterPath, 'w500')}
+                  alt={title}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-zinc-500 font-medium bg-zinc-900">
+                  No Poster
+                </div>
+              )}
             </div>
+            {/* Gradient Overlay on Hover */}
+            <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
           </div>
 
           {/* Details */}

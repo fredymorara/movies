@@ -10,17 +10,26 @@ const Footer = () => {
     { name: 'Movies', href: '/genre/movie/all' },
     { name: 'TV Shows', href: '/genre/tv/all' },
     { name: 'Genres', href: '/genres' },
+    { name: 'Anime', href: 'https://anime.flicmovies.me' },
     { name: 'Sports', href: 'https://mpira.vercel.app' },
   ];
 
   return (
-    <footer aria-label="Site Footer" className="w-full bg-bg-primary border-t border-border mt-auto">
-      <div className="max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col items-center gap-8 text-center">
-        <Link href="/" className="transition-transform hover:scale-105 duration-500 ease-spring">
-          <Logo showText={true} />
-        </Link>
+    <footer aria-label="Site Footer" className="w-full bg-bg-primary border-t border-white/5 mt-auto py-12">
+      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
         
-        <div className="flex flex-wrap items-center justify-center gap-6">
+        {/* Logo Section */}
+        <div className="flex flex-col items-center md:items-start gap-4 mb-4 md:mb-0">
+          <Link href="/" className="transition-transform hover:scale-105 duration-500 ease-spring opacity-90 hover:opacity-100">
+            <Logo showText={true} />
+          </Link>
+          <div className="text-zinc-500 text-xs text-center md:text-left max-w-xs">
+            © {new Date().getFullYear()} Flic Movies. All rights reserved.
+          </div>
+        </div>
+        
+        {/* Links Section */}
+        <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-8 gap-y-4">
           {footerLinks.map((link) => {
             const isExternal = link.href.startsWith('http');
             return (
@@ -29,22 +38,21 @@ const Footer = () => {
                 href={link.href}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer" : undefined}
-                className="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-300"
+                className="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-300 relative group"
               >
                 {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent-red transition-all duration-300 ease-out group-hover:w-full rounded-full opacity-0 group-hover:opacity-100" />
               </Link>
             );
           })}
         </div>
-
-        <div className="max-w-3xl space-y-4 border-t border-white/5 pt-8">
-          <p className="text-text-muted text-sm leading-relaxed">
-            Free movies online, here you can watch movies online in high quality for free without annoying of advertising, just come and enjoy your movies online.
-          </p>
-          <p className="text-zinc-500 text-xs leading-relaxed">
-            Disclaimer: This site does not store any files on its server. All contents are provided by non-affiliated third parties.
-          </p>
-        </div>
+      </div>
+      
+      {/* Disclaimer Section */}
+      <div className="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-white/5">
+        <p className="text-zinc-600 text-[11px] leading-relaxed text-center">
+          Disclaimer: This site does not store any files on its server. All contents are provided by non-affiliated third parties.
+        </p>
       </div>
     </footer>
   );

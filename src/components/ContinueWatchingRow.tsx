@@ -48,7 +48,7 @@ export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filter
             : getImageUrl(item.posterPath, 'w500');
             
           return (
-            <div key={`${item.mediaType}-${item.id}`} className="shrink-0 snap-start w-[260px] md:w-[320px] lg:w-[360px] group/item relative outline-none">
+            <div key={`${item.mediaType}-${item.id}`} className="shrink-0 snap-start w-[220px] md:w-[280px] lg:w-[320px] group/item relative outline-none">
               
               {/* Delete Button */}
               <button 

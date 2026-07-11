@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { Star } from 'lucide-react';
 import { getImageUrl } from '@/lib/tmdb';
-import { RatingBadge } from './RatingBadge';
 import { useQueryClient } from '@tanstack/react-query';
 import { CinematicImage } from './CinematicImage';
 
@@ -44,45 +44,44 @@ export const MediaCard: React.FC<MediaCardProps> = ({
   return (
     <Link 
       href={href}
-      className="group relative block w-full outline-none"
+      className="group relative block w-full rounded-lg overflow-hidden bg-bg-secondary transition-all duration-700 ease-spring hover:shadow-[0_0_30px_rgba(239,68,68,0.3)] hover:-translate-y-2 cursor-pointer border border-white/5 hover:border-accent-red/50 focus-within:outline-none focus-within:ring-2 focus-within:ring-accent-red"
+      style={{ aspectRatio: '2/3' }}
       onMouseEnter={handleMouseEnter}
     >
-      {/* Sleek Glass Card */}
-      <div className="relative w-full aspect-2/3 rounded-3xl overflow-hidden bg-bg-secondary border border-white/5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-600 ease-spring group-hover:-translate-y-3 group-hover:scale-[1.05] group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(225,29,72,0.15)] group-hover:border-white/20 group-active:scale-[0.98] group-active:translate-y-0">
-        
-        {posterPath ? (
-          <CinematicImage
-            src={getImageUrl(posterPath, 'w500')}
-            alt={title}
-            className="absolute inset-0 w-full h-full transition-transform duration-700 ease-spring group-hover:scale-110"
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-bg-tertiary">
-            <span className="text-zinc-600 text-sm font-medium">No Image</span>
-          </div>
-        )}
-
-        {/* Persistent Bottom Overlay */}
-        <div className="absolute inset-0 bg-linear-to-t from-bg-primary/95 via-bg-primary/40 to-transparent flex flex-col justify-end p-4">
-          <div className="transform transition-all duration-500 ease-spring">
-            <h3 className="text-white font-bold text-base md:text-lg line-clamp-2 leading-tight mb-2 tracking-tight group-hover:text-white/80">
-              {title}
-            </h3>
-            <div className="flex items-center justify-between text-xs text-zinc-400 font-medium tabular-nums">
-              <span>{year}</span>
-              <span className="capitalize px-2 py-0.5 bg-white/10 text-white rounded-full text-[10px] tracking-wider border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
-                {mediaType}
-              </span>
-            </div>
-          </div>
+      {/* Poster Image */}
+      {posterPath ? (
+        <CinematicImage
+          src={getImageUrl(posterPath, 'w500')}
+          alt={title}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center bg-zinc-900">
+          <span className="text-zinc-400 text-sm font-medium">No Image</span>
         </div>
+      )}
 
-        {/* Rating Badge (Always visible) */}
-        {voteAverage > 0 && (
-          <div className="absolute top-3 right-3 shadow-2xl z-10 scale-90 origin-top-right transition-transform duration-500 ease-spring group-hover:scale-100">
-            <RatingBadge rating={voteAverage} size="sm" />
-          </div>
-        )}
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+
+      {/* Rating Badge */}
+      {voteAverage > 0 && (
+        <div className="absolute top-2 right-2 bg-black/80 backdrop-blur-md px-2 py-1 rounded-sm border border-white/10 flex items-center gap-1 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <Star className="w-3 h-3 text-accent-red fill-accent-red" />
+          <span className="text-xs font-bold text-white">{voteAverage.toFixed(1)}</span>
+        </div>
+      )}
+
+      {/* Content */}
+      <div className="absolute bottom-0 w-full p-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 z-10 flex flex-col justify-end">
+        <h3 className="text-lg font-bold font-outfit text-white mb-1 truncate drop-shadow-md">
+          {title}
+        </h3>
+        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+          {year && <span>{year}</span>}
+          {year && <span>•</span>}
+          <span className="text-accent-red">{mediaType}</span>
+        </div>
       </div>
     </Link>
   );

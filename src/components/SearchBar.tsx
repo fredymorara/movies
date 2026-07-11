@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Search } from 'lucide-react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSearchMulti } from '@/hooks/useTMDB';
 import { getImageUrl } from '@/lib/tmdb';
@@ -81,8 +81,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
           }}
           onFocus={handleFocus}
           placeholder="Search movies, TV shows..."
-          className={`block w-full pl-10 pr-3 rounded-full bg-bg-tertiary border border-border focus:border-accent-red focus-visible:ring-1 focus-visible:ring-accent-red text-white placeholder-zinc-500 sm:text-sm transition-colors
-            ${variant === 'page' ? 'py-4 text-lg' : 'py-2'}`}
+          className={`block w-full pl-11 pr-4 rounded-full bg-bg-tertiary/50 border border-white/10 focus:border-accent-red focus:bg-bg-tertiary focus:outline-none focus:ring-1 focus:ring-accent-red text-white placeholder-zinc-500 transition-all duration-300
+            ${variant === 'page' ? 'py-3 md:py-4 text-base md:text-lg' : 'py-2 text-sm'}`}
         />
         {isLoading && query && (
           <div className="absolute inset-y-0 right-0 pr-3 flex items-center">

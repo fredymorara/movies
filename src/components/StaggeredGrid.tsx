@@ -38,9 +38,9 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
             return (
               <div 
                 key={`staggered-${item.id}-${index}`} 
-                className={`w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
+                className={`w-[calc(50%-0.5rem)] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
               >
-                <div className="rounded-[1.875rem] overflow-hidden bg-bg-secondary shadow-2xl">
+                <div className="w-full h-full shadow-2xl">
                   <MediaCard
                     id={item.id}
                     title={item.media_type === 'movie' ? (item.title || '') : (item.name || '')}

@@ -89,7 +89,7 @@ export const ProfileSettings = () => {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+                className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red focus-visible:ring-1 focus-visible:ring-accent-red transition-all duration-300 hover:border-white/30"
               />
             </div>
             
@@ -105,7 +105,7 @@ export const ProfileSettings = () => {
                 value={formData.avatarUrl}
                 onChange={handleChange}
                 placeholder="https://example.com/avatar.jpg"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+                className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red focus-visible:ring-1 focus-visible:ring-accent-red transition-all duration-300 hover:border-white/30"
               />
             </div>
           </div>
@@ -143,7 +143,7 @@ export const ProfileSettings = () => {
                 onChange={handleChange}
                 minLength={6}
                 placeholder="••••••"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+                className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red focus-visible:ring-1 focus-visible:ring-accent-red transition-all duration-300 hover:border-white/30"
               />
             </div>
             
@@ -157,7 +157,7 @@ export const ProfileSettings = () => {
                 onChange={handleChange}
                 minLength={6}
                 placeholder="••••••"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all duration-300 hover:border-white/20"
+                className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-red focus-visible:ring-1 focus-visible:ring-accent-red transition-all duration-300 hover:border-white/30"
               />
             </div>
           </div>
@@ -167,7 +167,7 @@ export const ProfileSettings = () => {
           <button
             type="submit"
             disabled={loading}
-            className="group bg-white hover:bg-zinc-200 text-black font-bold px-8 py-3 rounded-xl transition-all duration-300 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
+            className="group bg-accent-red hover:bg-accent-red/90 text-white font-bold px-8 py-3 rounded-full transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:shadow-[0_0_30px_rgba(239,68,68,0.3)] hover:scale-105"
           >
             {loading ? <Loader2 className="animate-spin w-5 h-5" /> : <Save className="w-5 h-5 transition-transform group-hover:scale-110" />}
             Save Changes

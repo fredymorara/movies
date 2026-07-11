@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React, { useState } from 'react';
@@ -37,7 +38,7 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
       const activeIndex = episodes.findIndex(e => e.episode_number === activeEpisode);
       if (activeIndex !== -1) {
         const expectedPage = Math.floor(activeIndex / itemsPerPage) + 1;
-        setCurrentPage(expectedPage);
+        setTimeout(() => setCurrentPage(expectedPage), 0);
       }
     }
   }, [activeEpisode, episodes]);
@@ -97,7 +98,7 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
           })}
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2 p-2">
           {paginatedEpisodes.map((episode) => {
             const isExpanded = expandedId === episode.id;
             const isActive = activeEpisode === episode.episode_number;
@@ -105,77 +106,100 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
           return (
             <div 
               key={episode.id}
-              className={`flex flex-row gap-3 md:gap-4 p-2 rounded-xl md:rounded-2xl border transition-all duration-700 ease-spring
+              className={`flex flex-col gap-0 rounded-xl transition-all duration-300 ease-spring group/item
               ${isActive 
-                ? 'bg-accent-red/5 border-accent-red/30 shadow-[0_0_20px_rgba(239,68,68,0.1)]' 
-                : 'bg-white/5 border-white/10 hover:border-white/20 hover:bg-white/10 hover:-translate-y-1'
+                ? 'bg-accent-red/10 border border-accent-red/30 shadow-[0_0_20px_rgba(239,68,68,0.1)]' 
+                : 'bg-transparent border border-transparent hover:bg-white/5 hover:border-white/5'
               }`}
             >
-              {/* Still Image */}
-              <button 
-                type="button"
-                className="relative shrink-0 w-[110px] sm:w-[130px] md:w-[160px] aspect-video rounded-lg md:rounded-xl overflow-hidden bg-[#0a0a0a] group cursor-pointer shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] block p-0 border-0"
-                onClick={() => onPlayEpisode?.(episode.episode_number)}
-              >
-                {episode.still_path ? (
-                  <img
-                    src={getImageUrl(episode.still_path, 'w300')}
-                    alt={episode.name}
-                    className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-105 ${isActive ? 'opacity-80' : ''}`}
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center text-zinc-600 text-xs font-medium bg-[#050505]">
-                    No Image
-                  </div>
-                )}
-                
-                {/* Play Overlay */}
-                <div className={`absolute inset-0 flex items-center justify-center bg-black/40 transition-opacity duration-500 ease-spring
-                  ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-                >
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center pl-0.5 border transition-transform duration-500 ease-spring
-                    ${isActive ? 'border-accent-red/50 bg-accent-red text-white scale-110' : 'border-white/30 bg-white/10 backdrop-blur-md text-white group-hover:scale-110'}`}
-                  >
-                    <Play fill="currentColor" size={16} />
-                  </div>
-                </div>
-              </button>
-
-              {/* Info */}
-              <div className="flex flex-col flex-1 min-w-0 py-0.5 md:py-1 pr-1 md:pr-2">
-                <div className="flex flex-col mb-0.5 md:mb-1">
-                  <h3 className={`text-sm md:text-base font-bold flex items-center gap-2 tracking-tight line-clamp-2 leading-tight md:leading-normal
-                    ${isActive ? 'text-accent-red' : 'text-white'}`}
-                  >
-                    <span className="text-zinc-500 font-medium bg-black/40 px-1 md:px-1.5 py-0.5 rounded text-[10px] md:text-xs">{episode.episode_number}</span>
-                    {episode.name}
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-x-2 text-[10px] md:text-xs text-zinc-400 mt-1 font-medium">
-                    <span>{episode.air_date}</span>
-                    {episode.runtime && <span className="flex items-center gap-1"><span className="w-1 h-1 rounded-full bg-zinc-700" />{formatRuntime(episode.runtime)}</span>}
-                  </div>
-                </div>
-
+              <div className="flex flex-row gap-4 p-3">
+                {/* Still Image */}
                 <button 
                   type="button"
-                  className="text-left mt-0.5 md:mt-1 text-zinc-400 text-[10px] md:text-xs cursor-pointer hover:text-white transition-colors flex flex-col items-start font-medium w-full bg-transparent border-0 p-0"
-                  onClick={() => setExpandedId(isExpanded ? null : episode.id)}
+                  className="relative shrink-0 w-[120px] sm:w-[140px] md:w-[160px] aspect-video rounded-lg overflow-hidden bg-[#0a0a0a] group/img cursor-pointer shadow-md block p-0 border-0"
+                  onClick={() => onPlayEpisode?.(episode.episode_number)}
                 >
-                  <p className={`leading-relaxed ${isExpanded ? '' : 'line-clamp-1 md:line-clamp-2'}`}>
-                    {episode.overview || "No overview available."}
-                  </p>
-                  {episode.overview && episode.overview.length > 80 && (
-                    <span className="flex items-center gap-1 text-accent-red text-[10px] font-bold uppercase tracking-wider mt-1 hover:text-white transition-colors">
-                      {isExpanded ? (
-                        <>Less <ChevronUp size={12} /></>
-                      ) : (
-                        <>More <ChevronDown size={12} /></>
-                      )}
+                  {episode.still_path ? (
+                    <img
+                      src={getImageUrl(episode.still_path, 'w300')}
+                      alt={episode.name}
+                      className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-spring group-hover/img:scale-105 ${isActive ? 'opacity-90' : 'opacity-80 group-hover/img:opacity-100'}`}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-zinc-600 text-xs font-medium bg-bg-secondary">
+                      No Image
+                    </div>
+                  )}
+                  
+                  {/* Runtime Badge (Inside Image) */}
+                  {episode.runtime && (
+                    <span className="absolute bottom-1 right-1 bg-black/80 px-1.5 py-0.5 rounded text-[10px] text-white font-medium backdrop-blur-sm z-10">
+                      {formatRuntime(episode.runtime)}
                     </span>
                   )}
+                  
+                  {/* Play Overlay */}
+                  <div className={`absolute inset-0 flex items-center justify-center bg-black/40 transition-opacity duration-300 ease-spring z-10
+                    ${isActive ? 'opacity-100' : 'opacity-0 group-hover/img:opacity-100'}`}
+                  >
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center pl-0.5 transition-transform duration-300 ease-spring
+                      ${isActive ? 'bg-accent-red/90 text-white scale-110 shadow-[0_0_15px_rgba(239,68,68,0.5)]' : 'bg-white/20 backdrop-blur-md text-white group-hover/img:scale-110 group-hover/img:bg-accent-red group-hover/img:border-transparent'}`}
+                    >
+                      <Play fill="currentColor" size={18} />
+                    </div>
+                  </div>
                 </button>
+
+                {/* Info */}
+                <div className="flex flex-col justify-center flex-1 min-w-0">
+                  <div className="flex flex-col">
+                    <span className={`text-xs md:text-sm font-bold tracking-wide mb-1 transition-colors
+                      ${isActive ? 'text-accent-red' : 'text-zinc-400 group-hover/item:text-zinc-300'}`}>
+                      Episode {episode.episode_number}
+                    </span>
+                    
+                    <button 
+                      type="button" 
+                      onClick={() => onPlayEpisode?.(episode.episode_number)}
+                      className={`text-left text-sm md:text-base font-bold tracking-tight line-clamp-2 leading-tight md:leading-normal transition-colors cursor-pointer outline-none
+                        ${isActive ? 'text-white' : 'text-zinc-200 group-hover/item:text-white'}`}
+                    >
+                      {episode.name}
+                    </button>
+                    
+                    {episode.air_date && (
+                      <span className="text-[10px] md:text-xs text-zinc-500 mt-1 font-medium">
+                        {new Date(episode.air_date).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Overview Toggle Button */}
+                {episode.overview && (
+                  <div className="flex items-center shrink-0">
+                    <button 
+                      type="button"
+                      onClick={() => setExpandedId(isExpanded ? null : episode.id)}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors border
+                        ${isActive 
+                          ? 'border-accent-red/30 text-accent-red hover:bg-accent-red/10' 
+                          : 'border-white/10 text-zinc-400 hover:text-white hover:bg-white/10'}`}
+                      aria-label="Toggle details"
+                    >
+                      {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                    </button>
+                  </div>
+                )}
               </div>
+
+              {/* Expandable Overview */}
+              {isExpanded && episode.overview && (
+                <div className="px-4 pb-4 pt-1 text-sm md:text-base text-zinc-300 leading-relaxed font-medium animate-fade-in border-t border-white/5 mt-1 ml-2">
+                  <p className="pt-3">{episode.overview}</p>
+                </div>
+              )}
             </div>
           );
         })}
