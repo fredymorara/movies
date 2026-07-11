@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Play } from "lucide-react";
+import { Play, Maximize } from "lucide-react";
 import {
   availableAdapters,
   activeAdapter as defaultAdapter,
@@ -26,8 +26,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   posterPath = null,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isCssFullscreen, setIsCssFullscreen] = useState(false);
-  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const filteredAdapters = availableAdapters;
   const [selectedAdapter, setSelectedAdapter] = useState(() =>
     filteredAdapters.length > 0 ? filteredAdapters[0] : defaultAdapter,
@@ -198,25 +196,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
 
 
-        // Fullscreen capture for videasy and vidnest
-        if (
-          data === "fullscreen" ||
-          data?.type === "fullscreen" ||
-          data?.event === "fullscreen" ||
-          data?.data?.event === "fullscreen" ||
-          data?.action === "fullscreen" ||
-          data?.name === "fullscreen"
-        ) {
-          if (document.fullscreenElement) {
-            document.exitFullscreen?.().catch(console.error);
-          } else {
-            containerRef.current?.requestFullscreen?.().catch((err) => {
-              console.warn("Native fullscreen failed", err);
-              setIsCssFullscreen((prev) => !prev);
-            });
-          }
-          return;
-        }
+
 
         if (
           selectedAdapter.name === "videasy" &&
@@ -234,23 +214,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       }
     };
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsCssFullscreen(false);
-      }
-    };
-
-    const handleFullscreenChange = () => {
-      setIsNativeFullscreen(!!document.fullscreenElement);
-    };
-
     window.addEventListener("message", handleMessage);
-    window.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("fullscreenchange", handleFullscreenChange);
     return () => {
       window.removeEventListener("message", handleMessage);
-      window.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("fullscreenchange", handleFullscreenChange);
     };
   }, [
     isPlaying,
@@ -282,11 +248,28 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     <div className="relative z-50 w-full mt-6 animate-fade-in flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
       <div className="flex-1 w-full">
         <div className="flex flex-col gap-2 mb-4">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
-            <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">
-              Available Servers
-            </span>
+          <div className="flex items-center justify-between w-full">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
+              <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">
+                Available Servers
+              </span>
+            </div>
+            {isPlaying && (
+              <button
+                onClick={() => {
+                  const iframe = containerRef.current?.querySelector('iframe');
+                  if (!document.fullscreenElement) {
+                    iframe?.requestFullscreen?.().catch(console.error);
+                  }
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 bg-[#111111] hover:bg-white/10 border border-white/10 rounded-lg text-zinc-400 hover:text-white transition-colors"
+                title="Fullscreen"
+              >
+                <Maximize size={14} />
+                <span className="text-xs font-bold tracking-wider uppercase">Fullscreen</span>
+              </button>
+            )}
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -382,11 +365,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     <div className="w-full animate-fade-in">
       <div
         ref={containerRef}
-        className={
-          isCssFullscreen || isNativeFullscreen
-            ? "fixed inset-0 z-[9999] bg-black w-screen h-screen flex items-center justify-center"
-            : "relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border-2 border-accent-red/50 shadow-[0_0_30px_rgba(239,68,68,0.4)] transition-all duration-700 ease-spring hover:shadow-[0_0_50px_rgba(239,68,68,0.6)] hover:border-accent-red mb-8"
-        }
+        className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border-2 border-accent-red/50 shadow-[0_0_30px_rgba(239,68,68,0.4)] transition-all duration-700 ease-spring hover:shadow-[0_0_50px_rgba(239,68,68,0.6)] hover:border-accent-red mb-8"
       >
           <iframe
             src={embedUrl}
