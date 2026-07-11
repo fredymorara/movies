@@ -38,9 +38,9 @@ const videasyAdapter: PlayerAdapter = {
 const vidlinkAdapter: PlayerAdapter = {
   name: 'vidlink',
   displayName: 'Server 3',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp, autoPlay }) => {
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
     let url = '';
-    const colors = 'primaryColor=10b981&secondaryColor=a2a2a2&iconColor=eefdec';
+    const colors = 'primaryColor=ef4444&secondaryColor=a2a2a2&iconColor=eefdec&muted=false';
     
     if (mediaType === 'tv' && season && episode) {
       url = `https://vidlink.pro/tv/${tmdbId}/${season}/${episode}?${colors}&nextbutton=true`;
@@ -51,9 +51,7 @@ const vidlinkAdapter: PlayerAdapter = {
     if (timestamp) {
       url += `&startAt=${Math.floor(timestamp)}`;
     }
-    if (autoPlay !== undefined) {
-      url += `&autoplay=${autoPlay}`;
-    }
+    url += `&autoplay=false`;
     
     return url;
   },

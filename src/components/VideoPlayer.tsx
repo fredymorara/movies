@@ -26,6 +26,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   posterPath = null,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isCssFullscreen, setIsCssFullscreen] = useState(false);
+  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const filteredAdapters = availableAdapters;
   const [selectedAdapter, setSelectedAdapter] = useState(() =>
     filteredAdapters.length > 0 ? filteredAdapters[0] : defaultAdapter,
@@ -140,7 +142,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       );
     };
 
-    const handleVidnestMessage = (data: {
+    const handleVidlinkMessage = (data: {
       type?: string;
       data?: {
         event?: string;
@@ -183,8 +185,18 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
     const handleMessage = (event: MessageEvent) => {
       try {
-        const data =
-          typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        let data;
+        if (typeof event.data === "string") {
+          try {
+            data = JSON.parse(event.data);
+          } catch {
+            data = event.data;
+          }
+        } else {
+          data = event.data;
+        }
+
+
 
         // Fullscreen capture for videasy and vidnest
         if (
@@ -198,7 +210,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           if (document.fullscreenElement) {
             document.exitFullscreen?.().catch(console.error);
           } else {
-            containerRef.current?.requestFullscreen?.().catch(console.error);
+            containerRef.current?.requestFullscreen?.().catch((err) => {
+              console.warn("Native fullscreen failed", err);
+              setIsCssFullscreen((prev) => !prev);
+            });
           }
           return;
         }
@@ -209,23 +224,34 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         ) {
           handleVideasyMessage(data);
         } else if (
-          selectedAdapter.name === "vidnest" &&
-          event.origin === "https://vidnest.fun"
-        ) {
-          handleVidnestMessage(data);
-        } else if (
           selectedAdapter.name === "vidlink" &&
           event.origin === "https://vidlink.pro"
         ) {
-          handleVidnestMessage(data);
+          handleVidlinkMessage(data);
         }
       } catch (err) {
         console.error("Failed to parse player message:", err);
       }
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsCssFullscreen(false);
+      }
+    };
+
+    const handleFullscreenChange = () => {
+      setIsNativeFullscreen(!!document.fullscreenElement);
+    };
+
     window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => {
+      window.removeEventListener("message", handleMessage);
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
   }, [
     isPlaying,
     isPlaceholder,
@@ -356,7 +382,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     <div className="w-full animate-fade-in">
       <div
         ref={containerRef}
-        className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border-2 border-accent-red/50 shadow-[0_0_30px_rgba(239,68,68,0.4)] transition-all duration-700 ease-spring hover:shadow-[0_0_50px_rgba(239,68,68,0.6)] hover:border-accent-red mb-8"
+        className={
+          isCssFullscreen || isNativeFullscreen
+            ? "fixed inset-0 z-[9999] bg-black w-screen h-screen flex items-center justify-center"
+            : "relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border-2 border-accent-red/50 shadow-[0_0_30px_rgba(239,68,68,0.4)] transition-all duration-700 ease-spring hover:shadow-[0_0_50px_rgba(239,68,68,0.6)] hover:border-accent-red mb-8"
+        }
       >
           <iframe
             src={embedUrl}
@@ -369,15 +399,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               height: "100%",
             }}
             frameBorder="0"
-            scrolling="no"
-            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-            loading="lazy"
+            allow="encrypted-media"
             allowFullScreen
-            {...({
-              webkitallowfullscreen: "true",
-              mozallowfullscreen: "true",
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            } as any)}
           ></iframe>
 
 
