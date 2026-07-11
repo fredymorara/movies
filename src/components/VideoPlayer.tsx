@@ -181,6 +181,27 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       }
     };
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const handleVidsrcMessage = (data: any) => {
+      if (!data) return;
+      const payload = data.data || data;
+      const currentTime = payload.currentTime ?? payload.position ?? payload.time ?? payload.current_time;
+      const duration = payload.duration ?? payload.length;
+      
+      if (typeof currentTime === "number" && typeof duration === "number" && duration > 0) {
+        const progressPct = (currentTime / duration) * 100;
+        updateProgress(
+          tmdbId,
+          mediaType,
+          progressPct,
+          currentTime,
+          duration,
+          season,
+          episode,
+        );
+      }
+    };
+
     const handleMessage = (event: MessageEvent) => {
       try {
         let data;
@@ -208,6 +229,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           event.origin === "https://vidlink.pro"
         ) {
           handleVidlinkMessage(data);
+        } else if (
+          selectedAdapter.name === "vidsrc" &&
+          event.origin.includes("vidsrc")
+        ) {
+          handleVidsrcMessage(data);
         }
       } catch (err) {
         console.error("Failed to parse player message:", err);

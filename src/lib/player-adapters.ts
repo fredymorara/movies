@@ -63,7 +63,7 @@ const vidlinkAdapter: PlayerAdapter = {
 const vidsrcAdapter: PlayerAdapter = {
   name: 'vidsrc',
   displayName: 'Server 4',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay }) => {
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, timestamp }) => {
     let url = '';
     const params = [];
     
@@ -76,6 +76,12 @@ const vidsrcAdapter: PlayerAdapter = {
       url = `https://vidsrc-embed.ru/embed/movie?tmdb=${tmdbId}`;
     }
     
+    if (timestamp) {
+      params.push(`t=${Math.floor(timestamp)}`);
+      params.push(`time=${Math.floor(timestamp)}`);
+      params.push(`start=${Math.floor(timestamp)}`);
+    }
+
     if (params.length > 0) {
       url += `&${params.join('&')}`;
     }
