@@ -5,8 +5,6 @@ import type {
   MediaItem,
   MovieDetails,
   TVShowDetails,
-  SeasonDetails,
-  Genre,
 } from './tmdb-types';
 
 const BASE_URL = 'https://api.themoviedb.org/3';

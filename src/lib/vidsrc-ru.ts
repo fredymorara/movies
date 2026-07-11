@@ -10,10 +10,6 @@ export interface VidsrcRuItem {
   embed_url_tmdb?: string;
 }
 
-interface VidsrcRuResponse {
-  result?: VidsrcRuItem[];
-  pages?: number;
-}
 
 /**
  * Fetch list of items from vidsrc-embed.ru API.

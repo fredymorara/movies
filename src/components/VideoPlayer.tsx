@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Play, Server } from "lucide-react";
+import { Play } from "lucide-react";
 import {
   availableAdapters,
   activeAdapter as defaultAdapter,
