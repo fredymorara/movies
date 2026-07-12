@@ -71,22 +71,22 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
           <img
             src={getBackdropUrl(backdropPath, 'w1280')}
             alt={title}
-            className="absolute inset-0 w-full h-full object-cover object-top opacity-30 mix-blend-screen scale-105 group-hover:scale-110 transition-transform duration-1000 ease-spring"
+            className="absolute inset-0 w-full h-full object-cover object-top opacity-30 mix-blend-screen animate-ken-burns origin-center"
           />
           {/* Radial Mesh Gradients */}
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary" />
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
+          <div className="absolute -inset-[50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary animate-float-ambient" />
+          <div className="absolute -inset-[50%] z-0 bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
           <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/50 to-transparent opacity-90" />
         </div>
       )}
 
       {/* Content Container */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row gap-10 lg:gap-16 items-center md:items-start animate-slide-up" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>
+        <div className="flex flex-col md:flex-row gap-10 lg:gap-16 items-center md:items-start">
           
           {/* Poster Image */}
-          <div className="shrink-0 w-[200px] md:w-[280px] relative rounded-lg overflow-hidden bg-[#09090b] border border-white/10 hover:border-accent-red transition-all duration-300 shadow-2xl hidden md:block">
-            <div className="relative w-full" style={{ aspectRatio: '2/3' }}>
+          <div className="shrink-0 w-[200px] md:w-[280px] perspective-1000 hidden md:block animate-slide-up opacity-0" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
+            <div className="relative w-full rounded-lg overflow-hidden bg-[#09090b] border border-white/10 hover:border-accent-red shadow-2xl hover-3d-lift group" style={{ aspectRatio: '2/3' }}>
               {posterPath ? (
                 <img
                   src={getImageUrl(posterPath, 'w500')}
@@ -98,23 +98,23 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                   No Poster
                 </div>
               )}
+              {/* Gradient Overlay on Hover */}
+              <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
             </div>
-            {/* Gradient Overlay on Hover */}
-            <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
           </div>
 
           {/* Details */}
           <div className="flex flex-col flex-1 max-w-3xl text-center md:text-left pt-6">
-            <h1 className="font-outfit text-4xl md:text-6xl lg:text-[4rem] font-black text-white tracking-[-0.03em] leading-[1.05] mb-4 drop-shadow-2xl">
+            <h1 className="font-outfit text-4xl md:text-6xl lg:text-[4rem] font-black text-white tracking-[-0.03em] leading-[1.05] mb-4 drop-shadow-2xl animate-slide-up opacity-0" style={{ animationDelay: '150ms', animationFillMode: 'both' }}>
               {title} <span className="font-normal text-zinc-400 tracking-normal">({year})</span>
             </h1>
             
             {tagline && (
-              <p className="text-zinc-400 text-xl font-medium italic mb-8">{tagline}</p>
+              <p className="text-zinc-400 text-xl font-medium italic mb-8 animate-slide-up opacity-0" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>{tagline}</p>
             )}
 
             {/* Meta Row */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-10">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-10 animate-slide-up opacity-0" style={{ animationDelay: '250ms', animationFillMode: 'both' }}>
               {voteAverage > 0 && (
                 <div className="scale-90 origin-left">
                   <RatingBadge rating={voteAverage} showRing={true} size="md" />
@@ -141,7 +141,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             </div>
 
             {/* Island Actions */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-12">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-12 animate-slide-up opacity-0" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
               {playUrl ? (
                 <Link href={playUrl}>
                   <div 
@@ -183,7 +183,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             </div>
 
             {/* Overview */}
-            <div className="mb-4">
+            <div className="mb-4 animate-slide-up opacity-0" style={{ animationDelay: '350ms', animationFillMode: 'both' }}>
               <h3 className="text-lg font-bold text-white mb-3 tracking-wide">Overview</h3>
               <p className="text-zinc-400 leading-relaxed text-base font-medium max-w-3xl">
                 {overview || "No overview available."}

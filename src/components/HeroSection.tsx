@@ -86,11 +86,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                   <img
                     src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
                     alt={title || 'Hero'}
-                    className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-normal md:mix-blend-screen"
+                    className={`absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-normal md:mix-blend-screen origin-center ${index === currentIndex ? 'animate-ken-burns' : ''}`}
                     draggable={false}
                   />
                   {/* Radial Mesh Gradients */}
-                  <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary opacity-60" />
+                  <div className={`absolute -inset-[50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary opacity-60 ${index === currentIndex ? 'animate-float-ambient' : ''}`} />
                   
                   {/* Heavy Readability Fade (Fade to Black) */}
                   <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/60 to-transparent opacity-100" />
@@ -103,7 +103,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                 <div className="max-w-3xl pointer-events-auto">
                 
                   {/* Eyebrow Tag */}
-                  <div className="flex items-center gap-3 mb-6 flex-wrap">
+                  <div className={`flex items-center gap-3 mb-6 flex-wrap ${index === currentIndex ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '100ms' }}>
                     <span className="px-3 py-1 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
                       Latest {currentItem.media_type === 'movie' ? 'Film' : 'Series'}
                     </span>
@@ -116,17 +116,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                   </div>
 
                   {/* Title */}
-                  <h1 className="font-outfit text-4xl md:text-6xl lg:text-7xl tracking-[-0.02em] font-black text-white leading-[1.1] mb-6 drop-shadow-2xl">
+                  <h1 className={`font-outfit text-4xl md:text-6xl lg:text-7xl tracking-[-0.02em] font-black text-white leading-[1.1] mb-6 drop-shadow-2xl ${index === currentIndex ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '200ms' }}>
                     {title}
                   </h1>
 
                   {/* Overview */}
-                  <p className="text-zinc-300 text-sm md:text-base lg:text-lg mb-8 line-clamp-2 md:line-clamp-3 md:max-w-2xl leading-relaxed font-medium">
+                  <p className={`text-zinc-300 text-sm md:text-base lg:text-lg mb-8 line-clamp-2 md:line-clamp-3 md:max-w-2xl leading-relaxed font-medium ${index === currentIndex ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '300ms' }}>
                     {currentItem.overview}
                   </p>
 
                   {/* Island Buttons */}
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className={`flex flex-wrap items-center gap-4 ${index === currentIndex ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '400ms' }}>
                     <Link 
                       href={href}
                       className="group/btn relative flex items-center gap-4 pl-6 pr-2 py-2 bg-accent-red text-white rounded-full font-bold transition-all duration-500 ease-spring active:scale-[0.98] shadow-[0_0_30px_rgba(239,68,68,0.4)] hover:shadow-[0_0_50px_rgba(239,68,68,0.6)]"
