@@ -58,16 +58,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
     >
       
       {/* Slider Track */}
-      <div 
-        className="flex w-full h-full transition-transform duration-700 ease-spring will-change-transform"
-        style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-      >
+      <div className="relative w-full h-full">
         {items.map((currentItem, index) => {
           const title = currentItem.media_type === 'movie' ? currentItem.title : currentItem.name;
           const href = `/${currentItem.media_type}/${currentItem.id}`;
           
           return (
-            <div key={currentItem.id} className="w-full h-full shrink-0 relative flex flex-col justify-center md:justify-end pb-8 md:pb-24 pt-24 md:pt-32">
+            <div 
+              key={currentItem.id} 
+              className={`absolute inset-0 w-full h-full flex flex-col justify-center md:justify-end pb-8 md:pb-24 pt-24 md:pt-32 transition-opacity duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
+            >
               
               {/* Dynamic Ambient Bloom (Hidden on Mobile for Performance) */}
               {currentItem.backdrop_path && (
