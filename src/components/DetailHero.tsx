@@ -4,7 +4,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { Play, Plus, Check } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
 import { useWatchlist } from '@/hooks/useWatchlist';
@@ -145,36 +144,30 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-12">
               {playUrl ? (
                 <Link href={playUrl}>
-                  <motion.div 
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-shadow duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100"
+                  <div 
+                    className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100 hover:scale-105 active:scale-95"
                   >
                     <span className="text-sm uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Play Now</span>
                     <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-300 group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
                       <Play fill="currentColor" size={18} className="ml-0.5" />
                     </div>
-                  </motion.div>
+                  </div>
                 </Link>
               ) : (
-                <motion.button 
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                <button 
                   onClick={onPlay}
-                  className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-shadow duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100"
+                  className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100 hover:scale-105 active:scale-95"
                 >
                   <span className="text-sm uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Play Now</span>
                   <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-300 group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
                     <Play fill="currentColor" size={18} className="ml-0.5" />
                   </div>
-                </motion.button>
+                </button>
               )}
               
-              <motion.button 
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button 
                 onClick={handleListToggle}
-                className={`group flex items-center gap-4 pl-6 pr-2 py-2 rounded-full font-bold transition-all duration-300 border
+                className={`group flex items-center gap-4 pl-6 pr-2 py-2 rounded-full font-bold transition-all duration-300 border hover:scale-105 active:scale-95
                   ${isSaved 
                     ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' 
                     : 'glass-panel text-white hover:bg-white/10 hover:border-white/20'
@@ -186,7 +179,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                   ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/40' : 'bg-white/5 group-hover:bg-white/20'}`}>
                   {isSaved ? <Check size={18} /> : <Plus size={18} />}
                 </div>
-              </motion.button>
+              </button>
             </div>
 
             {/* Overview */}
