@@ -74,8 +74,8 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             className="absolute inset-0 w-full h-full object-cover object-top opacity-30 mix-blend-screen animate-ken-burns origin-center"
           />
           {/* Radial Mesh Gradients */}
-          <div className="absolute -inset-[50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary animate-float-ambient" />
-          <div className="absolute -inset-[50%] z-0 bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
+          <div className="absolute inset-[-50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary animate-float-ambient" />
+          <div className="absolute inset-[-50%] z-0 bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
           <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/50 to-transparent opacity-90" />
         </div>
       )}

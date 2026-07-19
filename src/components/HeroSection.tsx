@@ -90,7 +90,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                     draggable={false}
                   />
                   {/* Radial Mesh Gradients */}
-                  <div className={`absolute -inset-[50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary opacity-60 ${index === currentIndex ? 'animate-float-ambient' : ''}`} />
+                  <div className={`absolute inset-[-50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary opacity-60 ${index === currentIndex ? 'animate-float-ambient' : ''}`} />
                   
                   {/* Heavy Readability Fade (Fade to Black) */}
                   <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/60 to-transparent opacity-100" />
