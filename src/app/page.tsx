@@ -14,6 +14,20 @@ import { StaggeredGrid } from '@/components/StaggeredGrid';
 import { ContinueWatchingRow } from '@/components/ContinueWatchingRow';
 import { MediaItem } from '@/lib/tmdb-types';
 
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+};
+
 export const revalidate = 3600;
 
 const isStrictlySafeForMainPage = (item: Partial<MediaItem> & { adult?: boolean; genre_ids?: number[]; genres?: { id: number }[]; original_language?: string; original_name?: string }) => {
