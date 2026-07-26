@@ -63,7 +63,7 @@ const Navbar = () => {
       <div className={`fixed top-0 w-full flex justify-center transition-all duration-700 ease-spring pointer-events-none ${isScrolled ? 'pt-0 px-0 md:pt-6 md:px-4' : 'pt-6 px-4'}`} style={{ zIndex: 9999 }}>
         <nav 
           className={`pointer-events-auto transition-all duration-700 ease-spring w-full ${
-            isScrolled ? 'glass-navbar py-[10px] md:py-3 px-4 md:px-6 lg:w-max rounded-none md:rounded-full' : 'bg-transparent border border-transparent py-[14px] md:py-4 px-4 md:px-6 max-w-7xl rounded-full'
+            isScrolled ? 'glass-navbar py-2.5 md:py-3 px-4 md:px-6 lg:w-max rounded-none md:rounded-full' : 'bg-transparent border border-transparent py-3.5 md:py-4 px-4 md:px-6 max-w-7xl rounded-full'
           }`}
         >
           <div className="flex items-center justify-between gap-4 lg:gap-8">
@@ -175,7 +175,7 @@ const Navbar = () => {
 
       {/* Mobile Search Dropdown */}
       {mobileSearchOpen && !mobileMenuOpen && (
-        <div className={`fixed left-4 right-4 z-40 lg:hidden animate-slide-up transition-all duration-700 ease-spring ${isScrolled ? 'top-[76px]' : 'top-[100px]'}`}>
+        <div className={`fixed left-4 right-4 z-40 lg:hidden animate-slide-up transition-all duration-700 ease-spring ${isScrolled ? 'top-19' : 'top-25'}`}>
           <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
         </div>
       )}
