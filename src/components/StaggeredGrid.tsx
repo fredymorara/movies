@@ -11,7 +11,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title }) =>
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="w-full py-8 md:py-16 relative">
+    <div className="w-full pt-2 md:pt-4 pb-16 relative">
       <div className="w-full px-4 md:px-12 flex flex-col gap-8 lg:gap-12">
         {/* Editorial Header */}
         <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto space-y-4">

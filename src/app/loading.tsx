@@ -28,7 +28,7 @@ export default function Loading() {
 
       {/* Grid Skeletons */}
       <div className="py-8 space-y-10 md:space-y-12 overflow-hidden relative z-20">
-        {[1, 2, 3].map((row) => (
+        {[1, 2, 3, 4, 5].map((row) => (
           <div key={row} className="w-full relative py-2">
             <div className="flex items-center justify-between mb-4 px-4 md:px-12">
               <div className="w-48 md:w-64 h-8 md:h-10 bg-white/10 rounded-xl animate-pulse" />
