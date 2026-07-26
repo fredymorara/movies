@@ -145,9 +145,8 @@ const multiEmbedAdapter: PlayerAdapter = {
   name: 'multiembed',
   displayName: 'Multi',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
-    // Use VIP directstream on production, fallback to standard on localhost to bypass CORS blocks
-    const isDev = process.env.NODE_ENV === 'development';
-    const baseUrl = isDev ? 'https://multiembed.mov/' : 'https://multiembed.mov/directstream.php';
+    // Standard endpoint is used universally for maximum reliability
+    const baseUrl = 'https://multiembed.mov/';
 
     if (mediaType === 'tv' && season && episode) {
       return `${baseUrl}?video_id=${tmdbId}&tmdb=1&s=${season}&e=${episode}`;
