@@ -125,7 +125,21 @@ const peachifyAdapter: PlayerAdapter = {
 };
 
 // ---------------------------------------------------------------------------
+// 2Embed Adapter (https://www.2embed.online)
+// ---------------------------------------------------------------------------
+const twoEmbedAdapter: PlayerAdapter = {
+  name: '2embed',
+  displayName: 'Server 5',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
+    if (mediaType === 'tv' && season && episode) {
+      return `https://www.2embed.online/embed/tv/${tmdbId}/${season}/${episode}`;
+    }
+    return `https://www.2embed.online/embed/movie/${tmdbId}`;
+  },
+};
+
+// ---------------------------------------------------------------------------
 // Available adapters and default
 // ---------------------------------------------------------------------------
-export const availableAdapters: PlayerAdapter[] = [videasyAdapter, peachifyAdapter, vidlinkAdapter, vidsrcAdapter];
+export const availableAdapters: PlayerAdapter[] = [videasyAdapter, peachifyAdapter, vidlinkAdapter, vidsrcAdapter, twoEmbedAdapter];
 export const activeAdapter: PlayerAdapter = videasyAdapter;
