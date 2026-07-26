@@ -41,16 +41,6 @@ async function fetchVidsrcRuAPI(endpoint: string): Promise<VidsrcRuItem[]> {
   }
 }
 
-export async function getVidsrcRuLatestMovies(page: number = 1): Promise<VidsrcRuItem[]> {
-  const endpoint = `/movies/latest/page-${page}.json`;
-  return fetchVidsrcRuAPI(endpoint);
-}
-
-export async function getVidsrcRuLatestTvShows(page: number = 1): Promise<VidsrcRuItem[]> {
-  const endpoint = `/tvshows/latest/page-${page}.json`;
-  return fetchVidsrcRuAPI(endpoint);
-}
-
 export async function getVidsrcRuLatestEpisodes(page: number = 1): Promise<VidsrcRuItem[]> {
   const endpoint = `/episodes/latest/page-${page}.json`;
   return fetchVidsrcRuAPI(endpoint);
