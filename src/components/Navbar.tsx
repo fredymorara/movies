@@ -175,7 +175,7 @@ const Navbar = () => {
 
       {/* Mobile Search Dropdown */}
       {mobileSearchOpen && !mobileMenuOpen && (
-        <div className="fixed top-[86px] left-4 right-4 z-40 lg:hidden animate-slide-up">
+        <div className={`fixed left-4 right-4 z-40 lg:hidden animate-slide-up transition-all duration-700 ease-spring ${isScrolled ? 'top-[76px]' : 'top-[100px]'}`}>
           <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
         </div>
       )}
