@@ -47,9 +47,16 @@ export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filter
   if (loading) {
     return (
       <div className="py-2">
-        <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-4 md:pl-12 tracking-tight">
-          Continue Watching
-        </h2>
+        <div className="flex items-end justify-between mb-4 px-4 md:px-12">
+          <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight leading-none">
+            Continue Watching
+          </h2>
+          {/* Fake Navigation Buttons for Loading State */}
+          <div className="flex items-center gap-2 opacity-50">
+            <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border border-white/5 bg-transparent" />
+            <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border border-white/5 bg-transparent" />
+          </div>
+        </div>
         <SkeletonRow />
       </div>
     );
