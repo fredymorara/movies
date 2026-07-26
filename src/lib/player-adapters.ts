@@ -17,7 +17,7 @@ export interface PlayerAdapter {
 // ---------------------------------------------------------------------------
 const videasyAdapter: PlayerAdapter = {
   name: 'videasy',
-  displayName: 'Server 1',
+  displayName: 'Easee',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
     // We append the color EF4444 (Matte Red theme), nextEpisode, episodeSelector, overlay
     let baseParams = '?color=EF4444&overlay=true';
@@ -37,7 +37,7 @@ const videasyAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 const vidlinkAdapter: PlayerAdapter = {
   name: 'vidlink',
-  displayName: 'Server 3',
+  displayName: 'Link',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
     let url = '';
     const colors = 'primaryColor=ef4444&secondaryColor=a2a2a2&iconColor=eefdec&muted=false';
@@ -62,7 +62,7 @@ const vidlinkAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 const vidsrcAdapter: PlayerAdapter = {
   name: 'vidsrc',
-  displayName: 'Server 4',
+  displayName: 'Source',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, timestamp }) => {
     let url = '';
     const params = [];
@@ -95,7 +95,7 @@ const vidsrcAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 const peachifyAdapter: PlayerAdapter = {
   name: 'peachify',
-  displayName: 'Server 2',
+  displayName: 'Peach',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, timestamp }) => {
     let url = '';
     const params = [];
@@ -129,7 +129,7 @@ const peachifyAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 const twoEmbedAdapter: PlayerAdapter = {
   name: '2embed',
-  displayName: 'Server 5',
+  displayName: 'Dual',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
     if (mediaType === 'tv' && season && episode) {
       return `https://www.2embed.online/embed/tv/${tmdbId}/${season}/${episode}`;
@@ -139,7 +139,25 @@ const twoEmbedAdapter: PlayerAdapter = {
 };
 
 // ---------------------------------------------------------------------------
+// MultiEmbed Adapter (https://multiembed.mov)
+// ---------------------------------------------------------------------------
+const multiEmbedAdapter: PlayerAdapter = {
+  name: 'multiembed',
+  displayName: 'Multi',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
+    // Use VIP directstream on production, fallback to standard on localhost to bypass CORS blocks
+    const isDev = process.env.NODE_ENV === 'development';
+    const baseUrl = isDev ? 'https://multiembed.mov/' : 'https://multiembed.mov/directstream.php';
+
+    if (mediaType === 'tv' && season && episode) {
+      return `${baseUrl}?video_id=${tmdbId}&tmdb=1&s=${season}&e=${episode}`;
+    }
+    return `${baseUrl}?video_id=${tmdbId}&tmdb=1`;
+  },
+};
+
+// ---------------------------------------------------------------------------
 // Available adapters and default
 // ---------------------------------------------------------------------------
-export const availableAdapters: PlayerAdapter[] = [videasyAdapter, peachifyAdapter, vidlinkAdapter, vidsrcAdapter, twoEmbedAdapter];
+export const availableAdapters: PlayerAdapter[] = [videasyAdapter, peachifyAdapter, vidlinkAdapter, vidsrcAdapter, twoEmbedAdapter, multiEmbedAdapter];
 export const activeAdapter: PlayerAdapter = videasyAdapter;

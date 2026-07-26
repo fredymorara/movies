@@ -349,7 +349,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         <div className="flex flex-wrap gap-3">
           {filteredAdapters.map((adapter, index) => {
             const isActive = selectedAdapter.name === adapter.name;
-            const display = `Server ${index + 1}`;
+            const display = adapter.displayName || `Server ${index + 1}`;
             return (
               <button
                 key={adapter.name}
