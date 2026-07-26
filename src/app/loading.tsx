@@ -4,11 +4,11 @@ export default function Loading() {
   return (
     <div className="w-full bg-bg-primary min-h-screen">
       {/* Hero Skeleton */}
-      <div className="relative w-full h-[75vh] lg:h-[85vh] min-h-[500px] lg:min-h-[600px] flex flex-col justify-end pb-16 md:pb-24 pt-32 px-6 md:px-12 overflow-hidden">
+      <div className="relative w-full h-[75vh] lg:h-[85vh] min-h-125 lg:min-h-150 flex flex-col justify-end pb-16 md:pb-24 pt-32 px-6 md:px-12 overflow-hidden">
         {/* Abstract Bloom Approximation */}
         <div className="absolute inset-0 z-0 bg-linear-to-br from-bg-primary via-bg-primary to-bg-primary opacity-50" />
         
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto space-y-6">
+        <div className="relative z-10 w-full max-w-350 mx-auto space-y-6">
           {/* Eyebrow */}
           <div className="w-32 h-6 bg-white/10 rounded-full" />
           {/* Title */}
@@ -44,7 +44,7 @@ export default function Loading() {
               {[1, 2, 3, 4, 5, 6, 7].map((card) => (
                 <div 
                   key={card} 
-                  className="w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 bg-white/5 rounded-[1.625rem] animate-pulse border border-white/5"
+                  className="w-35 sm:w-40 md:w-45 lg:w-50 shrink-0 bg-white/5 rounded-[1.625rem] animate-pulse border border-white/5"
                   style={{ aspectRatio: '2/3' }}
                 />
               ))}

@@ -50,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
 
   return (
     <div 
-      className="relative w-full h-[75vh] lg:h-[85vh] min-h-[500px] lg:min-h-[600px] bg-bg-primary overflow-hidden group"
+      className="relative w-full h-[75vh] lg:h-[85vh] min-h-125 lg:min-h-150 bg-bg-primary overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}

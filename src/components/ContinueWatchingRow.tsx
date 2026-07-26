@@ -118,7 +118,7 @@ export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filter
               : getImageUrl(item.posterPath, 'w500');
               
             return (
-              <div key={`${item.mediaType}-${item.id}`} className="shrink-0 snap-start w-[220px] md:w-[280px] lg:w-[320px] group/item relative outline-none">
+              <div key={`${item.mediaType}-${item.id}`} className="shrink-0 snap-start w-55 md:w-70 lg:w-[320px] group/item relative outline-none">
                 
                 {/* Delete Button */}
                 <button 
@@ -156,12 +156,12 @@ export const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ filter
                     </div>
 
                     {/* Glowing Hairline Progress Bar */}
-                    <div className="absolute bottom-0 left-0 w-full h-[2px] bg-black/60 backdrop-blur-sm z-20">
+                    <div className="absolute bottom-0 left-0 w-full h-0.5 bg-black/60 backdrop-blur-sm z-20">
                       <div 
                         className="h-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] relative"
                         style={{ width: `${Math.max(2, item.progress)}%` }}
                       >
-                        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[4px] h-[4px] bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,1)]" />
+                        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-1 bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,1)]" />
                       </div>
                     </div>
                   </div>

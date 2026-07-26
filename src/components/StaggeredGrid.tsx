@@ -38,7 +38,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
             return (
               <div 
                 key={`staggered-${item.id}-${index}`} 
-                className={`w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
+                className={`w-35 sm:w-40 md:w-45 lg:w-50 shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
               >
                 <div className="w-full h-full shadow-2xl">
                   <MediaCard

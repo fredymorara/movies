@@ -37,7 +37,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
 
   const memoizedChildren = React.useMemo(() => {
     return React.Children.map(children, (child) => (
-      <div className="shrink-0 snap-start w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px]">
+      <div className="shrink-0 snap-start w-35 sm:w-40 md:w-45 lg:w-50">
         {child}
       </div>
     ));

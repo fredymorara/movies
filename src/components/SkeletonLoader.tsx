@@ -7,7 +7,7 @@ export const SkeletonCard = () => (
 export const SkeletonRow = () => (
   <div className="flex gap-4 md:gap-6 overflow-hidden px-4 md:px-12">
     {[1, 2, 3, 4, 5, 6].map((i) => (
-      <div key={i} className="shrink-0 w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px]">
+      <div key={i} className="shrink-0 w-35 sm:w-40 md:w-45 lg:w-50">
         <SkeletonCard />
       </div>
     ))}
