@@ -60,20 +60,20 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="fixed top-0 w-full flex justify-center pt-6 px-4 transition-all duration-700 ease-spring pointer-events-none" style={{ zIndex: 9999 }}>
+      <div className={`fixed top-0 w-full flex justify-center transition-all duration-700 ease-spring pointer-events-none ${isScrolled ? 'pt-0 px-0 md:pt-6 md:px-4' : 'pt-6 px-4'}`} style={{ zIndex: 9999 }}>
         <nav 
-          className={`pointer-events-auto transition-all duration-700 ease-spring rounded-full w-full ${
-            isScrolled ? 'glass-navbar py-[10px] md:py-3 px-4 md:px-6 md:w-max' : 'bg-transparent py-[14px] md:py-4 px-4 md:px-6 max-w-7xl'
+          className={`pointer-events-auto transition-all duration-700 ease-spring w-full ${
+            isScrolled ? 'glass-navbar py-[10px] md:py-3 px-4 md:px-6 lg:w-max rounded-none md:rounded-full' : 'bg-transparent border border-transparent py-[14px] md:py-4 px-4 md:px-6 max-w-7xl rounded-full'
           }`}
         >
-          <div className="flex items-center justify-between gap-8">
+          <div className="flex items-center justify-between gap-4 lg:gap-8">
             {/* Logo */}
             <Link href="/" className="z-50 relative shrink-0 transition-transform hover:scale-105 duration-500 ease-spring">
               <Logo showText={true} />
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
+            <div className="hidden lg:flex items-center space-x-1 lg:space-x-2">
               {navLinks.map((link) => {
                 const isExternal = link.href.startsWith('http');
                 return (
@@ -94,12 +94,12 @@ const Navbar = () => {
 
             {/* Right Side: Search, User Menu & Mobile Toggle */}
             <div className="flex items-center gap-2 md:gap-4 shrink-0">
-              <div className={`hidden md:block transition-all duration-500 ease-spring ${isScrolled ? 'w-48 lg:w-64' : 'w-64'}`}>
+              <div className={`hidden lg:block transition-all duration-500 ease-spring ${isScrolled ? 'w-48 lg:w-64' : 'w-64'}`}>
                 <SearchBar variant="navbar" />
               </div>
               
               {/* User Menu Desktop */}
-              <div className="hidden md:block relative">
+              <div className="hidden lg:block relative">
                 {user ? (
                   <motion.button 
                     aria-expanded={userMenuOpen}
@@ -152,7 +152,7 @@ const Navbar = () => {
 
               <button 
                 aria-label="Toggle Search"
-                className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+                className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
                 onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
               >
                 <SearchIcon className="w-5 h-5" strokeWidth={1.5} />
@@ -160,7 +160,7 @@ const Navbar = () => {
 
               <button 
                 aria-label="Toggle Mobile Menu"
-                className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors z-50 relative"
+                className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors z-50 relative"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
                 <div className="relative w-5 h-5">
@@ -175,7 +175,7 @@ const Navbar = () => {
 
       {/* Mobile Search Dropdown */}
       {mobileSearchOpen && !mobileMenuOpen && (
-        <div className="fixed top-[86px] left-4 right-4 z-40 md:hidden animate-slide-up">
+        <div className="fixed top-[86px] left-4 right-4 z-40 lg:hidden animate-slide-up">
           <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
         </div>
       )}
@@ -186,7 +186,7 @@ const Navbar = () => {
           <div className="mb-10 animate-slide-up" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
             <SearchBar variant="page" onClose={() => setMobileMenuOpen(false)} />
           </div>
-          <div className="flex flex-col space-y-6 flex-1">
+          <div className="flex flex-col items-center space-y-6 flex-1 text-center">
             {navLinks.map((link, index) => {
               const isExternal = link.href.startsWith('http');
               return (
@@ -212,8 +212,8 @@ const Navbar = () => {
           {/* Mobile User Section */}
           <div className="mt-8 pt-8 border-t border-white/10 animate-slide-up" style={{ animationDelay: '350ms', animationFillMode: 'both' }}>
             {user ? (
-              <div className="flex flex-col space-y-6">
-                <div className="flex items-center gap-4 mb-2">
+              <div className="flex flex-col items-center space-y-6 text-center">
+                <div className="flex flex-col items-center gap-4 mb-2">
                   <div className="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden border border-white/10 shrink-0">
                     {user.avatarUrl ? (
                       <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
@@ -228,7 +228,7 @@ const Navbar = () => {
                 </div>
                 <Link href="/profile" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>Account Settings</Link>
                 <Link href="/profile?tab=watchlist" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>My Watchlist</Link>
-                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="text-2xl font-outfit font-bold text-accent-red text-left mt-4">Sign Out</button>
+                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="text-2xl font-outfit font-bold text-accent-red mt-4">Sign Out</button>
               </div>
             ) : (
               <button 
