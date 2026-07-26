@@ -71,12 +71,13 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
           <img
             src={getBackdropUrl(backdropPath, 'w1280')}
             alt={title}
-            className="absolute inset-0 w-full h-full object-cover object-top opacity-30 mix-blend-screen animate-ken-burns origin-center"
+            className="absolute inset-0 w-full h-full object-cover object-top opacity-40 animate-ken-burns origin-center will-change-transform"
+            fetchPriority="high"
           />
           {/* Radial Mesh Gradients */}
-          <div className="absolute inset-[-50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary animate-float-ambient" />
+          <div className="absolute inset-[-50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary animate-float-ambient md:opacity-100 opacity-60" />
           <div className="absolute inset-[-50%] z-0 bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
-          <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/50 to-transparent opacity-90" />
+          <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/60 to-transparent opacity-100" />
         </div>
       )}
 
@@ -86,12 +87,13 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
           
           {/* Poster Image */}
           <div className="shrink-0 w-50 md:w-70 perspective-1000 hidden md:block animate-slide-up opacity-0" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
-            <div className="relative w-full rounded-lg overflow-hidden bg-[#09090b] border border-white/10 hover:border-accent-red shadow-2xl hover-3d-lift group" style={{ aspectRatio: '2/3' }}>
+            <div className="relative w-full rounded-lg overflow-hidden bg-bg-secondary border border-white/10 hover:border-accent-red shadow-2xl hover-3d-lift group" style={{ aspectRatio: '2/3' }}>
               {posterPath ? (
                 <img
                   src={getImageUrl(posterPath, 'w500')}
                   alt={title}
                   className="absolute inset-0 w-full h-full object-cover"
+                  fetchPriority="high"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-zinc-500 font-medium bg-zinc-900">
@@ -145,29 +147,29 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
               {playUrl ? (
                 <Link href={playUrl}>
                   <div 
-                    className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100 hover:scale-105 active:scale-95"
+                    className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100 active:scale-95"
                   >
                     <span className="text-sm uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Play Now</span>
                     <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-300 group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
-                      <Play fill="currentColor" size={18} className="ml-0.5" />
+                      <Play fill="currentColor" size={18} className="ml-0.5" aria-hidden="true" />
                     </div>
                   </div>
                 </Link>
               ) : (
                 <button 
                   onClick={onPlay}
-                  className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100 hover:scale-105 active:scale-95"
+                  className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100 active:scale-95"
                 >
                   <span className="text-sm uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Play Now</span>
                   <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-300 group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
-                    <Play fill="currentColor" size={18} className="ml-0.5" />
+                    <Play fill="currentColor" size={18} className="ml-0.5" aria-hidden="true" />
                   </div>
                 </button>
               )}
               
               <button 
                 onClick={handleListToggle}
-                className={`group flex items-center gap-4 pl-6 pr-2 py-2 rounded-full font-bold transition-all duration-300 border hover:scale-105 active:scale-95
+                className={`group flex items-center gap-4 pl-6 pr-2 py-2 rounded-full font-bold transition-all duration-300 border active:scale-95
                   ${isSaved 
                     ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' 
                     : 'glass-panel text-white hover:bg-white/10 hover:border-white/20'
@@ -177,7 +179,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                 <span className="text-sm uppercase tracking-wide group-hover:text-white transition-colors duration-300">{isSaved ? 'Saved' : 'My List'}</span>
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300
                   ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/40' : 'bg-white/5 group-hover:bg-white/20'}`}>
-                  {isSaved ? <Check size={18} /> : <Plus size={18} />}
+                  {isSaved ? <Check size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
                 </div>
               </button>
             </div>
@@ -185,7 +187,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             {/* Overview */}
             <div className="mb-4 animate-slide-up opacity-0" style={{ animationDelay: '350ms', animationFillMode: 'both' }}>
               <h3 className="text-lg font-bold text-white mb-3 tracking-wide">Overview</h3>
-              <p className="text-zinc-400 leading-relaxed text-base font-medium max-w-3xl">
+              <p className="text-zinc-400 leading-normal text-base font-medium max-w-3xl">
                 {overview || "No overview available."}
               </p>
             </div>
