@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useTVDetails, useTVSeasonDetails } from '@/hooks/useTMDB';
 import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
-import { DetailHero } from '@/components/DetailHero';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { ChevronLeft } from 'lucide-react';
 
 const VideoPlayer = dynamic(() => import('@/components/VideoPlayer').then(mod => mod.VideoPlayer), { ssr: false });
 const CommentsSection = dynamic(() => import('@/components/CommentsSection').then(mod => mod.CommentsSection));
@@ -27,7 +28,6 @@ export default function TVPage() {
 
   const [selectedSeason, setSelectedSeason] = useState<number>(historyItem?.season || 1);
   const [activeEpisode, setActiveEpisode] = useState<number>(historyItem?.episode || 1);
-  const playerRef = useRef<HTMLDivElement>(null);
 
   const { data: tvShow, isLoading: isLoadingTV, error: errorTV } = useTVDetails(id);
   const { data: seasonData, isLoading: isLoadingSeason } = useTVSeasonDetails(id, selectedSeason);
@@ -47,18 +47,9 @@ export default function TVPage() {
 
   const handlePlayEpisode = (episodeNumber: number) => {
     setActiveEpisode(episodeNumber);
-    if (playerRef.current) {
-      playerRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
-  const handleMainPlay = () => {
-    // If no episode is active, default to episode 1 of the currently selected season
-    if (!activeEpisode && seasonData?.episodes && seasonData.episodes.length > 0) {
-      setActiveEpisode(seasonData.episodes[0].episode_number);
-    }
-    if (playerRef.current) {
-      playerRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Smooth scroll to top of player if on mobile
+    if (window.innerWidth < 1280) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -68,12 +59,20 @@ export default function TVPage() {
 
   if (errorTV || !tvShow) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-accent-red mb-4">Error Loading TV Show</h1>
+      <div className="min-h-[70vh] flex flex-col items-center justify-center bg-bg-primary px-4 animate-fade-in">
+        <div className="text-center max-w-md">
+          <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-6 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-zinc-500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h1 className="text-3xl font-outfit font-bold text-white mb-3 tracking-tight">TV Show Not Found</h1>
+          <p className="text-zinc-400 mb-8 font-medium">We couldn&apos;t load the details for this show. It may have been removed or the ID is invalid.</p>
           <button 
             onClick={() => globalThis.window.history.back()}
-            className="px-6 py-2 bg-bg-secondary hover:bg-bg-hover text-white rounded transition-colors"
+            className="px-6 py-3 bg-white text-black font-bold rounded-full hover:bg-zinc-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:scale-105 active:scale-95"
           >
             Go Back
           </button>
@@ -83,27 +82,26 @@ export default function TVPage() {
   }
 
   return (
-    <div className="min-h-screen pb-12 animate-fade-in">
-      <DetailHero
-        id={tvShow.id}
-        title={tvShow.name}
-        tagline={tvShow.tagline}
-        backdropPath={tvShow.backdrop_path}
-        posterPath={tvShow.poster_path}
-        voteAverage={tvShow.vote_average}
-        releaseDate={tvShow.first_air_date}
-        genres={tvShow.genres || []}
-        overview={tvShow.overview}
-        mediaType="tv"
-        onPlay={handleMainPlay}
-      />
+    <div className="min-h-screen pb-12 bg-black animate-fade-in">
+      {/* Theater Mode Top Bar */}
+      <div className="pt-24 pb-4 px-4 md:px-8 max-w-400 mx-auto w-full flex items-center">
+        <Link 
+          href={`/tv/${id}`}
+          className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+        >
+          <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white/10 transition-colors">
+            <ChevronLeft size={20} aria-hidden="true" />
+          </div>
+          <span className="text-sm font-medium tracking-wide">Back to Details</span>
+        </Link>
+      </div>
 
-      <div className="max-w-[1400px] mx-auto mt-8 px-4 md:px-8 space-y-12">
+      <div className="max-w-400 mx-auto px-4 md:px-8 space-y-8">
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
           
           {/* Left Column: Player & Comments */}
           <div className="xl:col-span-2 space-y-8">
-            <div ref={playerRef}>
+            <div className="w-full bg-black">
               <VideoPlayer
                 mediaType="tv"
                 tmdbId={tvShow.id}
@@ -112,6 +110,16 @@ export default function TVPage() {
                 title={tvShow.name}
                 posterPath={tvShow.poster_path}
               />
+            </div>
+            
+            {/* Compact Metadata */}
+            <div className="space-y-4 pt-2">
+              <h1 className="text-3xl md:text-4xl font-outfit font-bold text-white tracking-tight">
+                {tvShow.name}
+              </h1>
+              <p className="text-zinc-400 text-base leading-relaxed max-w-3xl">
+                {tvShow.overview}
+              </p>
             </div>
 
             {/* Comments on Desktop */}
@@ -127,9 +135,9 @@ export default function TVPage() {
 
           {/* Right Column (Desktop) / Middle Column (Mobile): Playlist UI */}
           <div className="xl:col-span-1">
-            <div className="bg-[#111] border border-white/5 rounded-2xl flex flex-col overflow-hidden shadow-xl">
+            <div className="bg-bg-secondary border border-white/5 rounded-2xl flex flex-col overflow-hidden shadow-xl">
               {/* Season Selector Header */}
-              <div className="p-4 border-b border-white/5 bg-[#0a0a0a]">
+              <div className="p-4 border-b border-white/5 bg-bg-tertiary">
                 {tvShow.seasons && (
                   <SeasonSelector 
                     seasons={tvShow.seasons} 
@@ -143,7 +151,7 @@ export default function TVPage() {
               </div>
 
               {/* Episode List Body */}
-              <div className="p-4 max-h-[700px] overflow-y-auto custom-scrollbar">
+              <div className="p-4 max-h-175 overflow-y-auto custom-scrollbar">
                 {(() => {
                   if (isLoadingSeason) {
                     return (
@@ -184,25 +192,31 @@ export default function TVPage() {
 
         </div>
 
-        {tvShow.credits?.cast && tvShow.credits.cast.length > 0 && (
-          <CastCarousel cast={tvShow.credits.cast} />
-        )}
+        <div className="pt-8">
+          {tvShow.credits?.cast && tvShow.credits.cast.length > 0 && (
+            <div className="-mx-4 md:-mx-8">
+              <CastCarousel cast={tvShow.credits.cast} />
+            </div>
+          )}
 
-        {tvShow.recommendations?.results && tvShow.recommendations.results.length > 0 && (
-          <ContentRow title="Recommended For You">
-            {tvShow.recommendations.results.map((item: MediaItem) => (
-              <MediaCard
-                key={`rec-${item.id}`}
-                id={item.id}
-                title={item.name || ''}
-                posterPath={item.poster_path}
-                voteAverage={item.vote_average}
-                releaseDate={item.first_air_date}
-                mediaType="tv"
-              />
-            ))}
-          </ContentRow>
-        )}
+          {tvShow.recommendations?.results && tvShow.recommendations.results.length > 0 && (
+            <div className="mt-12 -mx-4 md:-mx-8">
+              <ContentRow title="Recommended For You">
+                {tvShow.recommendations.results.map((item: MediaItem) => (
+                  <MediaCard
+                    key={`rec-${item.id}`}
+                    id={item.id}
+                    title={item.name || ''}
+                    posterPath={item.poster_path}
+                    voteAverage={item.vote_average}
+                    releaseDate={item.first_air_date}
+                    mediaType="tv"
+                  />
+                ))}
+              </ContentRow>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
