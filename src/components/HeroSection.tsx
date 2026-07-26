@@ -86,20 +86,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                   <img
                     src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
                     alt={title || 'Hero'}
-                    className={`absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-normal md:mix-blend-screen origin-center ${index === currentIndex ? 'animate-ken-burns' : ''}`}
+                    className={`absolute inset-0 w-full h-full object-cover object-top md:object-center opacity-80 md:opacity-60 mix-blend-normal md:mix-blend-screen origin-center ${index === currentIndex ? 'animate-ken-burns' : ''}`}
                     draggable={false}
                   />
-                  {/* Radial Mesh Gradients */}
-                  <div className={`absolute inset-[-50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary opacity-60 ${index === currentIndex ? 'animate-float-ambient' : ''}`} />
+                  {/* Desktop Radial Mesh Gradients */}
+                  <div className={`hidden md:block absolute inset-[-50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/20 via-bg-primary/80 to-bg-primary opacity-60 ${index === currentIndex ? 'animate-float-ambient' : ''}`} />
                   
-                  {/* Heavy Readability Fade (Fade to Black) */}
-                  <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/60 to-transparent opacity-100" />
-                  <div className="absolute bottom-0 w-full h-2/3 bg-linear-to-t from-bg-primary via-bg-primary/80 to-transparent z-0" />
+                  {/* Mobile Text Protector (Center) */}
+                  <div className="md:hidden absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-bg-primary/80 via-bg-primary/40 to-transparent" />
+
+                  {/* Bottom Blend into Page */}
+                  <div className="absolute bottom-0 w-full h-24 md:h-2/3 bg-linear-to-t from-bg-primary via-bg-primary/60 md:via-bg-primary/80 to-transparent z-0" />
                 </div>
               )}
 
-              {/* Content */}
-              <div className="relative z-20 w-full max-w-[1400px] mx-auto px-6 md:px-12 pointer-events-none">
+              <div className="relative z-20 w-full max-w-350 mx-auto px-6 md:px-12 pointer-events-none">
                 <div className="max-w-3xl pointer-events-auto">
                 
                   {/* Eyebrow Tag */}
