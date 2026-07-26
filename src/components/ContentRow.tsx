@@ -55,7 +55,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
           <button 
             onClick={() => scroll('left')}
             disabled={!showLeftArrow}
-            className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
+            className={`w-11 h-11 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
               showLeftArrow 
                 ? 'bg-white/5 border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]' 
                 : 'bg-transparent border-white/5 text-white/20 cursor-not-allowed'
@@ -67,7 +67,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
           <button 
             onClick={() => scroll('right')}
             disabled={!showRightArrow}
-            className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
+            className={`w-11 h-11 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
               showRightArrow 
                 ? 'bg-white/5 border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]' 
                 : 'bg-transparent border-white/5 text-white/20 cursor-not-allowed'

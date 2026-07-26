@@ -11,7 +11,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title }) =>
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="w-full pt-2 md:pt-4 pb-16 relative">
+    <div className="w-full pt-2 md:pt-4 pb-6 md:pb-8 relative">
       <div className="w-full px-4 md:px-12 flex flex-col gap-8 lg:gap-12">
         {/* Editorial Header */}
         <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto space-y-4">
@@ -22,7 +22,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title }) =>
         </div>
 
         {/* Staggered Masonry Layout (Edge to Edge) */}
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-6 lg:gap-8 pb-16 lg:pb-0 w-full">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-6 lg:gap-8 pb-8 lg:pb-0 w-full">
           {items.slice(0, 10).map((item, index) => {
             // Create a breathtaking fashion-editorial rhythm
             // Even items sit higher. Odd items sink lower.

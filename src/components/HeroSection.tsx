@@ -148,18 +148,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       {items.length > 1 && (
         <div className="absolute bottom-6 md:bottom-10 right-6 md:right-12 z-30 flex gap-6 md:gap-8 items-center pointer-events-auto">
           {/* Slide Indicators */}
-          <div className="flex gap-2 items-center">
+          <div className="flex gap-1 items-center" role="tablist" aria-label="Hero slider navigation">
             {items.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={`h-2.5 md:h-1.5 rounded-full transition-all duration-700 ease-spring ${
+                aria-selected={idx === currentIndex}
+                role="tab"
+                className="group h-11 flex items-center justify-center px-1.5 cursor-pointer touch-manipulation focus:outline-none"
+              >
+                <span className={`h-2.5 md:h-1.5 rounded-full transition-all duration-700 ease-spring ${
                   idx === currentIndex 
                     ? 'w-12 bg-accent-red shadow-[0_0_15px_rgba(239,68,68,0.8)]' 
-                    : 'w-2 bg-white/20 hover:bg-white/50 hover:w-4'
-                }`}
-              />
+                    : 'w-2 bg-white/20 group-hover:bg-white/50 group-hover:w-4'
+                }`} />
+              </button>
             ))}
           </div>
           
