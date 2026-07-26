@@ -202,6 +202,49 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       }
     };
 
+    const handlePeachifyMessage = (data: {
+      type?: string;
+      data?: {
+        event?: string;
+        currentTime?: number;
+        duration?: number;
+        season?: number;
+        episode?: number;
+      };
+    }) => {
+      if (data?.type !== "PLAYER_EVENT" || !data.data) return;
+
+      const {
+        event: eventType,
+        currentTime,
+        duration,
+        season: internalSeason,
+        episode: internalEpisode,
+      } = data.data;
+      
+      const isProgressEvent =
+        eventType === "timeupdate" ||
+        eventType === "seeked" ||
+        eventType === "pause" ||
+        eventType === "ended";
+
+      if (isProgressEvent && typeof currentTime === "number" && typeof duration === "number" && duration > 0) {
+        const progressPct = (currentTime / duration) * 100;
+        const currentSeason = internalSeason ?? season;
+        const currentEpisode = internalEpisode ?? episode;
+
+        updateProgress(
+          tmdbId,
+          mediaType,
+          progressPct,
+          currentTime,
+          duration,
+          currentSeason,
+          currentEpisode,
+        );
+      }
+    };
+
     const handleMessage = (event: MessageEvent) => {
       try {
         let data;
@@ -229,6 +272,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           event.origin === "https://vidlink.pro"
         ) {
           handleVidlinkMessage(data);
+        } else if (
+          selectedAdapter.name === "peachify" &&
+          event.origin === "https://peachify.top"
+        ) {
+          handlePeachifyMessage(data);
         } else if (
           selectedAdapter.name === "vidsrc" &&
           event.origin.includes("vidsrc")
@@ -308,7 +356,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 onClick={() =>
                   handleSettingToggle(() => setSelectedAdapter(adapter))
                 }
-                className={`group min-w-[140px] flex items-center justify-between px-5 py-3.5 rounded-xl transition-all duration-300 border ${
+                className={`group min-w-35 flex items-center justify-between px-5 py-3.5 rounded-xl transition-all duration-300 border ${
                   isActive
                     ? "bg-accent-red/10 border-accent-red text-white shadow-[0_0_20px_rgba(239,68,68,0.2)]"
                     : "bg-white/5 border-white/10 text-zinc-400 hover:border-white/30 hover:text-white hover:bg-white/10"

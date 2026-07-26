@@ -85,7 +85,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
         <div className="flex flex-col md:flex-row gap-10 lg:gap-16 items-center md:items-start">
           
           {/* Poster Image */}
-          <div className="shrink-0 w-[200px] md:w-[280px] perspective-1000 hidden md:block animate-slide-up opacity-0" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
+          <div className="shrink-0 w-50 md:w-70 perspective-1000 hidden md:block animate-slide-up opacity-0" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
             <div className="relative w-full rounded-lg overflow-hidden bg-[#09090b] border border-white/10 hover:border-accent-red shadow-2xl hover-3d-lift group" style={{ aspectRatio: '2/3' }}>
               {posterPath ? (
                 <img

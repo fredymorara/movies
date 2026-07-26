@@ -50,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
 
   return (
     <div 
-      className="relative w-full h-[90vh] lg:h-[85vh] min-h-[550px] bg-bg-primary overflow-hidden group"
+      className="relative w-full h-[90vh] lg:h-[85vh] min-h-137.5 bg-bg-primary overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
@@ -99,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
               )}
 
               {/* Content */}
-              <div className="relative z-20 w-full max-w-[1400px] mx-auto px-6 md:px-12 pointer-events-none">
+              <div className="relative z-20 w-full max-w-350 mx-auto px-6 md:px-12 pointer-events-none">
                 <div className="max-w-3xl pointer-events-auto">
                 
                   {/* Eyebrow Tag */}

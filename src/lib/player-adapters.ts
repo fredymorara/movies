@@ -91,7 +91,41 @@ const vidsrcAdapter: PlayerAdapter = {
 };
 
 // ---------------------------------------------------------------------------
+// Peachify Adapter (https://peachify.top)
+// ---------------------------------------------------------------------------
+const peachifyAdapter: PlayerAdapter = {
+  name: 'peachify',
+  displayName: 'Server 2',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, timestamp }) => {
+    let url = '';
+    const params = [];
+    
+    // Match Flic Movies brand color
+    params.push('accent=EF4444');
+    
+    if (autoPlay === false) params.push('autoPlay=false');
+    
+    if (mediaType === 'tv' && season && episode) {
+      params.push('autoNext=true');
+      url = `https://peachify.top/embed/tv/${tmdbId}/${season}/${episode}`;
+    } else {
+      url = `https://peachify.top/embed/movie/${tmdbId}`;
+    }
+    
+    if (timestamp) {
+      params.push(`t=${Math.floor(timestamp)}`);
+    }
+
+    if (params.length > 0) {
+      url += `?${params.join('&')}`;
+    }
+    
+    return url;
+  },
+};
+
+// ---------------------------------------------------------------------------
 // Available adapters and default
 // ---------------------------------------------------------------------------
-export const availableAdapters: PlayerAdapter[] = [videasyAdapter, vidlinkAdapter, vidsrcAdapter];
+export const availableAdapters: PlayerAdapter[] = [videasyAdapter, peachifyAdapter, vidlinkAdapter, vidsrcAdapter];
 export const activeAdapter: PlayerAdapter = videasyAdapter;
