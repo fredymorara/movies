@@ -6,7 +6,7 @@ import {
   getMovieDetails,
   getTVDetails
 } from '@/lib/tmdb';
-import { getVidsrcRuLatestMovies, getVidsrcRuLatestTvShows, getVidsrcRuLatestEpisodes, type VidsrcRuItem } from '@/lib/vidsrc-ru';
+import { getVidsrcRuLatestEpisodes, type VidsrcRuItem } from '@/lib/vidsrc-ru';
 import { HeroSection } from '@/components/HeroSection';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
@@ -101,8 +101,8 @@ export default async function Home() {
     popularTv,
     topRatedMovies,
     topRatedTv,
-    rawRuMovies,
-    rawRuTvShows,
+    , // rawRuMovies (removed)
+    , // rawRuTvShows (removed)
     rawRuEpisodes,
   ] = await Promise.all([
     getTrending('all', 'day'),
@@ -111,19 +111,19 @@ export default async function Home() {
     getPopular('tv'),
     getTopRated('movie'),
     getTopRated('tv'),
-    getVidsrcRuLatestMovies().catch(() => []),
-    getVidsrcRuLatestTvShows().catch(() => []),
+    Promise.resolve([]), // rawRuMovies (removed)
+    Promise.resolve([]), // rawRuTvShows (removed)
     getVidsrcRuLatestEpisodes().catch(() => []),
   ]);
 
   // Hydrate Vidsrc.ru Items
   const [
-    ruMovies,
-    ruTvShows,
+    , // ruMovies (removed)
+    , // ruTvShows (removed)
     ruEpisodes
   ] = await Promise.all([
-    hydrateVidsrcRuItems(rawRuMovies, 'movie'),
-    hydrateVidsrcRuItems(rawRuTvShows, 'tv'),
+    Promise.resolve({ results: [] }),
+    Promise.resolve({ results: [] }),
     hydrateVidsrcRuItems(rawRuEpisodes, 'tv'),
   ]);
 
@@ -169,6 +169,8 @@ export default async function Home() {
           <ContinueWatchingRow />
         </div>
 
+        {/* --- SWIMLANES --- */}
+
         {/* TMDB Trending This Week */}
         {safeTrendingWeek.length > 0 && (
           <div className="animate-slide-up" style={{ animationDelay: '320ms', animationFillMode: 'both' }}>
@@ -178,51 +180,41 @@ export default async function Home() {
           </div>
         )}
 
-        {/* Vidsrc.ru Trending Movies */}
-        {ruMovies?.results && ruMovies.results.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '340ms', animationFillMode: 'both' }}>
-            <StaggeredGrid items={ruMovies.results} title="Trending Movies" eyebrow="Top 10 Worldwide" />
-          </div>
-        )}
-
         {/* TMDB Popular TV Shows */}
         {safePopularTv.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
+          <div className="animate-slide-up" style={{ animationDelay: '340ms', animationFillMode: 'both' }}>
             <ContentRow title="Popular TV Shows">
               {renderMediaCards(safePopularTv, 'tv')}
             </ContentRow>
           </div>
         )}
 
-        {/* Vidsrc.ru Trending TV Shows */}
-        {ruTvShows?.results && ruTvShows.results.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
-            <StaggeredGrid items={ruTvShows.results} title="Trending TV Shows" eyebrow="Most Binged" />
-          </div>
-        )}
-
         {/* TMDB Top Rated Movies */}
         {safeTopRatedMovies.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
+          <div className="animate-slide-up" style={{ animationDelay: '360ms', animationFillMode: 'both' }}>
             <ContentRow title="Top Rated Movies">
               {renderMediaCards(safeTopRatedMovies, 'movie')}
             </ContentRow>
           </div>
         )}
 
-        {/* Vidsrc.ru Latest Episodes */}
-        {ruEpisodes?.results && ruEpisodes.results.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '420ms', animationFillMode: 'both' }}>
-            <StaggeredGrid items={ruEpisodes.results} title="Latest Episodes" eyebrow="Fresh Drops" />
-          </div>
-        )}
-
         {/* TMDB Top Rated TV Shows */}
         {safeTopRatedTv.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '440ms', animationFillMode: 'both' }}>
+          <div className="animate-slide-up" style={{ animationDelay: '380ms', animationFillMode: 'both' }}>
             <ContentRow title="Top Rated TV Shows">
               {renderMediaCards(safeTopRatedTv, 'tv')}
             </ContentRow>
+          </div>
+        )}
+
+        {/* --- STAGGERED GRIDS --- */}
+
+
+
+        {/* Vidsrc.ru Latest Episodes */}
+        {ruEpisodes?.results && ruEpisodes.results.length > 0 && (
+          <div className="animate-slide-up" style={{ animationDelay: '440ms', animationFillMode: 'both' }}>
+            <StaggeredGrid items={ruEpisodes.results} title="Latest Episodes" />
           </div>
         )}
       </div>

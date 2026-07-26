@@ -5,10 +5,9 @@ import { MediaItem } from '@/lib/tmdb-types';
 interface StaggeredGridProps {
   items: MediaItem[];
   title: string;
-  eyebrow?: string;
 }
 
-export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyebrow }) => {
+export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title }) => {
   if (!items || items.length === 0) return null;
 
   return (
@@ -16,11 +15,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
       <div className="w-full px-4 md:px-12 flex flex-col gap-8 lg:gap-12">
         {/* Editorial Header */}
         <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto space-y-4">
-          {eyebrow && (
-            <span className="px-3 py-1 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.3em] font-bold text-white/60 border border-white/5 shadow-[0_0_10px_rgba(255,255,255,0.05)]">
-              {eyebrow}
-            </span>
-          )}
+
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-outfit font-black text-white tracking-[-0.02em] leading-tight drop-shadow-xl">
             {title}
           </h2>

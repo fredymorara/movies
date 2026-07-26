@@ -103,11 +103,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
               <div className="relative z-20 w-full max-w-350 mx-auto px-6 md:px-12 pointer-events-none">
                 <div className="max-w-3xl pointer-events-auto">
                 
-                  {/* Eyebrow Tag */}
+                  {/* Title and Ratings */}
                   <div className={`flex items-center gap-3 mb-6 flex-wrap ${index === currentIndex ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '100ms' }}>
-                    <span className="px-3 py-1 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                      Latest {currentItem.media_type === 'movie' ? 'Film' : 'Series'}
-                    </span>
                     {currentItem.vote_average ? (
                       <div className="scale-90 origin-left">
                         <RatingBadge rating={currentItem.vote_average} showRing={true} size="sm" />
