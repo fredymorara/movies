@@ -8,13 +8,15 @@ interface CinematicImageProps {
   lowResSrc?: string;
   alt: string;
   className?: string;
+  loading?: 'lazy' | 'eager';
 }
 
 export const CinematicImage: React.FC<CinematicImageProps> = ({ 
   src, 
   lowResSrc,
   alt, 
-  className = '' 
+  className = '',
+  loading = 'lazy'
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const imgRef = React.useRef<HTMLImageElement>(null);
@@ -36,6 +38,7 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
           src={effectiveLowResSrc}
           alt=""
           aria-hidden="true"
+          loading={loading}
           className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl saturate-150 opacity-60"
         />
       )}
@@ -45,7 +48,7 @@ export const CinematicImage: React.FC<CinematicImageProps> = ({
         ref={imgRef}
         src={src}
         alt={alt}
-        loading="lazy"
+        loading={loading}
         onLoad={() => setIsLoaded(true)}
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-spring ${
           isLoaded ? 'opacity-100' : 'opacity-0'

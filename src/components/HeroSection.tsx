@@ -119,9 +119,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                   </h1>
 
                   {/* Overview */}
-                  <p className={`text-zinc-300 text-sm md:text-base lg:text-lg mb-8 line-clamp-2 md:line-clamp-3 md:max-w-2xl leading-relaxed font-medium ${index === currentIndex ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '300ms' }}>
-                    {currentItem.overview}
-                  </p>
+                  <div className="min-h-12 md:min-h-20 lg:min-h-24 mb-8">
+                    <p className={`text-zinc-300 text-sm md:text-base lg:text-lg line-clamp-2 md:line-clamp-3 md:max-w-2xl leading-relaxed font-medium ${index === currentIndex ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '300ms' }}>
+                      {currentItem.overview}
+                    </p>
+                  </div>
 
                   {/* Island Buttons */}
                   <div className={`flex flex-wrap items-center gap-4 ${index === currentIndex ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '400ms' }}>
