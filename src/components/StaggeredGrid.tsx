@@ -17,7 +17,7 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
         {/* Editorial Header */}
         <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto space-y-4">
           {eyebrow && (
-            <span className="px-3 py-1 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.3em] font-bold text-white/60 border border-white/5">
+            <span className="px-3 py-1 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.3em] font-bold text-white/60 border border-white/5 shadow-[0_0_10px_rgba(255,255,255,0.05)]">
               {eyebrow}
             </span>
           )}
@@ -27,18 +27,18 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title, eyeb
         </div>
 
         {/* Staggered Masonry Layout (Edge to Edge) */}
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 pb-16 lg:pb-0 w-full">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-6 lg:gap-8 pb-16 lg:pb-0 w-full">
           {items.slice(0, 10).map((item, index) => {
             // Create a breathtaking fashion-editorial rhythm
             // Even items sit higher. Odd items sink lower.
             // This works infinitely regardless of how many items wrap per row!
             const isStaggered = index % 2 !== 0;
-            const translateY = isStaggered ? 'lg:translate-y-12' : 'translate-y-0';
+            const translateY = isStaggered ? 'translate-y-6 md:translate-y-8 lg:translate-y-12' : 'translate-y-0';
 
             return (
               <div 
                 key={`staggered-${item.id}-${index}`} 
-                className={`w-[calc(50%-0.5rem)] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
+                className={`w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
               >
                 <div className="w-full h-full shadow-2xl">
                   <MediaCard

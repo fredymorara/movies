@@ -66,7 +66,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
           return (
             <div 
               key={currentItem.id} 
-              className={`absolute inset-0 w-full h-full flex flex-col justify-center md:justify-end pb-8 md:pb-24 pt-24 md:pt-32 transition-opacity duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
+              className={`absolute inset-0 w-full h-full flex flex-col justify-center md:justify-end pb-16 md:pb-24 pt-24 md:pt-32 transition-opacity duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
             >
               
               {/* Dynamic Ambient Bloom (Hidden on Mobile for Performance) */}
@@ -156,7 +156,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-700 ease-spring ${
+                className={`h-2.5 md:h-1.5 rounded-full transition-all duration-700 ease-spring ${
                   idx === currentIndex 
                     ? 'w-12 bg-accent-red shadow-[0_0_15px_rgba(239,68,68,0.8)]' 
                     : 'w-2 bg-white/20 hover:bg-white/50 hover:w-4'

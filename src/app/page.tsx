@@ -219,7 +219,7 @@ export default async function Home() {
 
         {/* TMDB Top Rated TV Shows */}
         {safeTopRatedTv.length > 0 && (
-          <div className="animate-slide-up pb-16" style={{ animationDelay: '440ms', animationFillMode: 'both' }}>
+          <div className="animate-slide-up" style={{ animationDelay: '440ms', animationFillMode: 'both' }}>
             <ContentRow title="Top Rated TV Shows">
               {renderMediaCards(safeTopRatedTv, 'tv')}
             </ContentRow>

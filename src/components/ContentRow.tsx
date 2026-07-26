@@ -45,22 +45,41 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
 
   return (
     <div className="py-2 group/row relative">
-      <h2 className="text-2xl md:text-3xl font-outfit font-black text-white mb-4 pl-6 md:pl-12 tracking-tight">
-        {title}
-      </h2>
-      
-      <div className="relative">
-        {/* Left Arrow */}
-        {showLeftArrow && (
+      <div className="flex items-end justify-between mb-4 px-4 md:px-12">
+        <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight leading-none">
+          {title}
+        </h2>
+        
+        {/* Navigation Buttons */}
+        <div className="flex items-center gap-2">
           <button 
             onClick={() => scroll('left')}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover/row:opacity-100 transition-all duration-500 ease-spring hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
+            disabled={!showLeftArrow}
+            className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
+              showLeftArrow 
+                ? 'bg-white/5 border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]' 
+                : 'bg-transparent border-white/5 text-white/20 cursor-not-allowed'
+            }`}
             aria-label="Scroll left"
           >
-            <ChevronLeft size={28} className="text-white pr-1" />
+            <ChevronLeft size={20} className="pr-0.5" />
           </button>
-        )}
-
+          <button 
+            onClick={() => scroll('right')}
+            disabled={!showRightArrow}
+            className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
+              showRightArrow 
+                ? 'bg-white/5 border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]' 
+                : 'bg-transparent border-white/5 text-white/20 cursor-not-allowed'
+            }`}
+            aria-label="Scroll right"
+          >
+            <ChevronRight size={20} className="pl-0.5" />
+          </button>
+        </div>
+      </div>
+      
+      <div className="relative">
         {/* Left Fade Mask */}
         <div className={`absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-linear-to-r from-bg-primary to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showLeftArrow ? 'opacity-100' : 'opacity-0'}`} />
 
@@ -68,24 +87,13 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         <div 
           ref={rowRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto gap-6 px-6 md:px-12 pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar"
+          className="flex overflow-x-auto gap-4 md:gap-6 px-4 md:px-12 pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar"
         >
           {memoizedChildren}
         </div>
 
         {/* Right Fade Mask */}
         <div className={`absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-linear-to-l from-bg-primary to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showRightArrow ? 'opacity-100' : 'opacity-0'}`} />
-
-        {/* Right Arrow */}
-        {showRightArrow && (
-          <button 
-            onClick={() => scroll('right')}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-14 h-14 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-center opacity-0 group-hover/row:opacity-100 transition-all duration-500 ease-spring hover:scale-110 hover:bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-95"
-            aria-label="Scroll right"
-          >
-            <ChevronRight size={28} className="text-white pl-1" />
-          </button>
-        )}
       </div>
     </div>
   );
