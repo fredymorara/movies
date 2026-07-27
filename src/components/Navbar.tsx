@@ -204,7 +204,7 @@ const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15, ease: "easeInOut" }}
-            className="fixed inset-0 bg-[#030305] z-40 flex flex-col pt-28 px-8 overflow-y-auto pb-12"
+            className="fixed inset-0 bg-bg-primary z-40 flex flex-col pt-28 px-8 overflow-y-auto pb-12"
           >
             <motion.div 
               initial={{ opacity: 0, y: 15 }}
