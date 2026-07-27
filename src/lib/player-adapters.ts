@@ -69,11 +69,13 @@ const vidsrcAdapter: PlayerAdapter = {
     
     if (autoPlay) params.push('autoplay=1');
     
+    const baseUrl = process.env.NEXT_PUBLIC_VIDSRC_URL || 'https://vidsrc-embed.ru';
+    
     if (mediaType === 'tv' && season && episode) {
       params.push('autonext=1');
-      url = `https://vidsrc-embed.ru/embed/tv?tmdb=${tmdbId}&season=${season}&episode=${episode}`;
+      url = `${baseUrl}/embed/tv?tmdb=${tmdbId}&season=${season}&episode=${episode}`;
     } else {
-      url = `https://vidsrc-embed.ru/embed/movie?tmdb=${tmdbId}`;
+      url = `${baseUrl}/embed/movie?tmdb=${tmdbId}`;
     }
     
     if (timestamp) {

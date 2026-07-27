@@ -379,6 +379,12 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             );
           })}
         </div>
+        {isPlaying && (
+          <p className="mt-4 text-xs text-zinc-500 flex items-center gap-2 animate-fade-in">
+            <span className="inline-block w-1 h-1 rounded-full bg-zinc-600"></span>
+            Video not loading? Try selecting a different server.
+          </p>
+        )}
       </div>
 
 

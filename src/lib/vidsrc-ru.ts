@@ -1,4 +1,4 @@
-const VIDSRC_RU_BASE_URL = 'https://vidsrc-embed.ru';
+const VIDSRC_RU_BASE_URL = process.env.VIDSRC_URL || process.env.NEXT_PUBLIC_VIDSRC_URL || 'https://vidsrc-embed.ru';
 
 export interface VidsrcRuItem {
   imdb_id?: string;
