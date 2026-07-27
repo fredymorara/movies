@@ -23,10 +23,18 @@ const Navbar = () => {
 
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.scrollY > 20;
+          setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -60,10 +68,10 @@ const Navbar = () => {
 
   return (
     <>
-      <div className={`fixed top-0 w-full flex justify-center transition-[padding] duration-500 ease-out pointer-events-none ${isScrolled ? 'pt-0 px-0 md:pt-6 md:px-4' : 'pt-6 px-4'}`} style={{ zIndex: 9999 }}>
+      <div className={`fixed top-0 w-full flex justify-center transition-all duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-6 px-2 md:px-4' : 'pt-4 md:pt-6 px-4'}`} style={{ zIndex: 9999 }}>
         <nav 
-          className={`pointer-events-auto transition-[background-color,border-color,padding,border-radius] duration-500 ease-out w-full ${
-            isScrolled ? 'glass-navbar py-2.5 md:py-3 px-4 md:px-6 lg:w-max rounded-none md:rounded-full' : 'bg-transparent border border-transparent py-3.5 md:py-4 px-4 md:px-6 max-w-7xl rounded-full'
+          className={`pointer-events-auto transition-all duration-300 w-full ${
+            isScrolled ? 'glass-navbar py-2.5 md:py-3 px-4 md:px-6 lg:w-max rounded-full' : 'bg-transparent border border-transparent py-3 md:py-4 px-4 md:px-6 max-w-7xl rounded-full'
           }`}
         >
           <div className="flex items-center justify-between gap-4 lg:gap-8">
@@ -192,11 +200,11 @@ const Navbar = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 bg-bg-primary/98 backdrop-blur-md z-40 flex flex-col pt-28 px-8 overflow-y-auto pb-12 will-change-transform"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: "easeInOut" }}
+            className="fixed inset-0 bg-[#030305] z-40 flex flex-col pt-28 px-8 overflow-y-auto pb-12"
           >
             <motion.div 
               initial={{ opacity: 0, y: 15 }}
