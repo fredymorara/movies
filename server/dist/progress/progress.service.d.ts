@@ -66,5 +66,6 @@ export declare class ProgressService {
         episodeTitle: string | null;
         lastWatched: Date;
     }>;
+    private isRetryableError;
     private withPrismaRetry;
 }

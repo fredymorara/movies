@@ -129,6 +129,23 @@ export class ProgressService {
     }
   }
 
+  private isRetryableError(err: any): boolean {
+    if (!err) return false;
+    const transientCodes = ['P1001', 'P1002', 'P1008', 'P1017'];
+    if (err.code && transientCodes.includes(err.code)) {
+      return true;
+    }
+    const msg = String(err.message || err);
+    return (
+      msg.includes("Can't reach database server") ||
+      msg.includes('Connection pool') ||
+      msg.includes('ECONNRESET') ||
+      msg.includes('ETIMEDOUT') ||
+      msg.includes('ECONNREFUSED') ||
+      msg.includes('socket hang up')
+    );
+  }
+
   // Generic retry helper for Prisma operations
   private async withPrismaRetry<T>(
     fn: () => Promise<T>,
@@ -140,6 +157,9 @@ export class ProgressService {
       try {
         return await fn();
       } catch (err) {
+        if (!this.isRetryableError(err)) {
+          throw err;
+        }
         attempt++;
         this.logger.error(`Prisma operation attempt ${attempt} failed:`, err);
         if (attempt >= maxAttempts) {
