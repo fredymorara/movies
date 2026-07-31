@@ -16,7 +16,7 @@ const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../prisma/prisma.service");
 const cookieExtractor = (req) => {
     let token = null;
-    if (req && req.cookies) {
+    if (req?.cookies) {
         token = req.cookies['streamvault_token'];
     }
     return token;
@@ -25,7 +25,10 @@ let JwtStrategy = class JwtStrategy extends (0, passport_1.PassportStrategy)(pas
     prisma;
     constructor(prisma) {
         super({
-            jwtFromRequest: passport_jwt_1.ExtractJwt.fromExtractors([cookieExtractor, passport_jwt_1.ExtractJwt.fromAuthHeaderAsBearerToken()]),
+            jwtFromRequest: passport_jwt_1.ExtractJwt.fromExtractors([
+                cookieExtractor,
+                passport_jwt_1.ExtractJwt.fromAuthHeaderAsBearerToken(),
+            ]),
             ignoreExpiration: false,
             secretOrKey: process.env.JWT_SECRET || 'super-secret-fallback-key',
         });

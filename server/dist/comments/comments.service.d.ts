@@ -2,7 +2,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreateCommentDto } from './dto/create-comment.dto';
 import { GetCommentsDto } from './dto/get-comments.dto';
 export declare class CommentsService {
-    private prisma;
+    private readonly prisma;
     constructor(prisma: PrismaService);
     getComments(query: GetCommentsDto): Promise<{
         comments: ({

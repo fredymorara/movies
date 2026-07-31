@@ -35,7 +35,7 @@ __decorate([
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MinLength)(6, { message: 'Password must be at least 6 characters long' }),
     (0, class_validator_1.MaxLength)(64, { message: 'Password is too long' }),
-    (0, class_validator_1.Matches)(/((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/, {
+    (0, class_validator_1.Matches)(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z]).+$/, {
         message: 'Password must contain at least one uppercase letter, one lowercase letter, and one number or special character',
     }),
     __metadata("design:type", String)

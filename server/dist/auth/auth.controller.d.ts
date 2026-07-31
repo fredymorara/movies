@@ -22,9 +22,9 @@ export declare class AuthController {
             avatarUrl: any;
         };
     }>;
-    logout(res: Response): Promise<{
+    logout(res: Response): {
         success: boolean;
-    }>;
+    };
     getProfile(req: any): any;
     updateProfile(req: any, body: UpdateProfileDto, res: Response): Promise<{
         user: {

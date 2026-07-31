@@ -1,7 +1,7 @@
 import { PrismaService } from '../prisma/prisma.service';
 import { AddToWatchlistDto } from './dto/add-watchlist.dto';
 export declare class WatchlistService {
-    private prisma;
+    private readonly prisma;
     constructor(prisma: PrismaService);
     getWatchlist(userId: string, cursor?: string, limitStr?: string): Promise<{
         items: {

@@ -78,7 +78,7 @@ let AuthService = class AuthService {
         const user = await this.prisma.user.findUnique({
             where: { email },
         });
-        if (!user || !user.passwordHash) {
+        if (!user?.passwordHash) {
             throw new common_1.UnauthorizedException('Invalid credentials');
         }
         const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
@@ -95,7 +95,9 @@ let AuthService = class AuthService {
         if (avatarUrl !== undefined)
             updateData.avatarUrl = avatarUrl;
         if (email) {
-            const existingUser = await this.prisma.user.findUnique({ where: { email } });
+            const existingUser = await this.prisma.user.findUnique({
+                where: { email },
+            });
             if (existingUser && existingUser.id !== userId) {
                 throw new common_1.ConflictException('Email already in use by another account');
             }

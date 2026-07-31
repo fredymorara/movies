@@ -1,6 +1,7 @@
 import { PrismaService } from '../prisma/prisma.service';
 export declare class ProgressService {
-    private prisma;
+    private readonly prisma;
+    private readonly logger;
     constructor(prisma: PrismaService);
     saveProgress(userId: string, data: any): Promise<{
         id: string;
@@ -65,4 +66,5 @@ export declare class ProgressService {
         episodeTitle: string | null;
         lastWatched: Date;
     }>;
+    private withPrismaRetry;
 }

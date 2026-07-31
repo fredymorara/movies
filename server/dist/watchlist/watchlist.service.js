@@ -18,7 +18,7 @@ let WatchlistService = class WatchlistService {
         this.prisma = prisma;
     }
     async getWatchlist(userId, cursor, limitStr) {
-        const limit = limitStr ? parseInt(limitStr, 10) : 20;
+        const limit = limitStr ? Number.parseInt(limitStr, 10) : 20;
         const items = await this.prisma.watchlistItem.findMany({
             where: { userId },
             orderBy: { createdAt: 'desc' },

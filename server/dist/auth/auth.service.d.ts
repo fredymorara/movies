@@ -4,8 +4,8 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 export declare class AuthService {
-    private prisma;
-    private jwtService;
+    private readonly prisma;
+    private readonly jwtService;
     constructor(prisma: PrismaService, jwtService: JwtService);
     register(data: RegisterDto): Promise<{
         access_token: string;

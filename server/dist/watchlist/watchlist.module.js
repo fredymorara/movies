@@ -18,7 +18,7 @@ exports.WatchlistModule = WatchlistModule = __decorate([
     (0, common_1.Module)({
         imports: [prisma_module_1.PrismaModule],
         controllers: [watchlist_controller_1.WatchlistController],
-        providers: [watchlist_service_1.WatchlistService]
+        providers: [watchlist_service_1.WatchlistService],
     })
 ], WatchlistModule);
 //# sourceMappingURL=watchlist.module.js.map

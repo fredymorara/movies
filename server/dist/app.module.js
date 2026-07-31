@@ -23,15 +23,17 @@ exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
         imports: [
-            throttler_1.ThrottlerModule.forRoot([{
+            throttler_1.ThrottlerModule.forRoot([
+                {
                     ttl: 60000,
                     limit: 100,
-                }]),
+                },
+            ]),
             prisma_module_1.PrismaModule,
             auth_module_1.AuthModule,
             comments_module_1.CommentsModule,
             progress_module_1.ProgressModule,
-            watchlist_module_1.WatchlistModule
+            watchlist_module_1.WatchlistModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [
