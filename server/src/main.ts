@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { Logger, ValidationPipe, RequestMethod } from '@nestjs/common';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
@@ -21,7 +21,12 @@ async function bootstrap() {
   // Required for Rate Limiting & secure cookies behind a reverse proxy (e.g. Render, Heroku)
   app.getHttpAdapter().getInstance().set('trust proxy', 1);
 
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix('api', {
+    exclude: [
+      { path: '/', method: RequestMethod.GET },
+      { path: 'health', method: RequestMethod.GET }
+    ],
+  });
   app.use(helmet());
   app.use(cookieParser());
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
@@ -42,6 +47,10 @@ async function bootstrap() {
     console.error('Unhandled Rejection:', reason);
     void app.close().then(() => process.exit(1));
   });
+
+  const server = app.getHttpServer();
+  server.keepAliveTimeout = 65000;
+  server.headersTimeout = 66000;
 
   await app.listen(process.env.PORT ?? 3001, '0.0.0.0');
 }
