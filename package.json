@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:server": "pnpm --filter server run build",
+    "start:server": "pnpm --filter server run start:prod",
+    "deploy:server": "pnpm --filter server run prisma:db:push && pnpm --filter server run start:prod"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.100.14",
