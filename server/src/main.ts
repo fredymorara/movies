@@ -43,7 +43,7 @@ async function bootstrap() {
     void app.close().then(() => process.exit(1));
   });
 
-  await app.listen(process.env.PORT ?? 3001);
+  await app.listen(process.env.PORT ?? 3001, '0.0.0.0');
 }
 
 // Start the application

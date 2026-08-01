@@ -35,7 +35,7 @@ async function bootstrap() {
         console.error('Unhandled Rejection:', reason);
         void app.close().then(() => process.exit(1));
     });
-    await app.listen(process.env.PORT ?? 3001);
+    await app.listen(process.env.PORT ?? 3001, '0.0.0.0');
 }
 void bootstrap();
 //# sourceMappingURL=main.js.map
