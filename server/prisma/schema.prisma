@@ -17,7 +17,6 @@ model User {
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
   watchlist     WatchlistItem[]
-  progress      WatchProgress[]
   comments      Comment[]
 }
 
@@ -33,26 +32,6 @@ model WatchlistItem {
 
   @@unique([userId, tmdbId, mediaType])
   @@index([userId]) // Optimize user watchlist lookups
-}
-
-model WatchProgress {
-  id            String   @id @default(uuid())
-  userId        String
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tmdbId        Int
-  mediaType     String   // "movie" or "tv"
-  title         String
-  posterPath    String?
-  progress      Float    // Percentage (0-100)
-  timestamp     Float    // Precise position in seconds
-  duration      Float    // Total video duration in seconds
-  season        Int?     // For TV shows
-  episode       Int?     // For TV shows
-  episodeTitle  String?  // For TV shows
-  lastWatched   DateTime @default(now()) @updatedAt
-
-  @@unique([userId, tmdbId])
-  @@index([userId, lastWatched(sort: Desc)]) // Optimize continue watching feed
 }
 
 model Comment {

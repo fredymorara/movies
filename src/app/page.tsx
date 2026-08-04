@@ -11,7 +11,6 @@ import { HeroSection } from '@/components/HeroSection';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
 import { StaggeredGrid } from '@/components/StaggeredGrid';
-import { ContinueWatchingRow } from '@/components/ContinueWatchingRow';
 import { MediaItem } from '@/lib/tmdb-types';
 
 import type { Metadata } from 'next';
@@ -164,11 +163,6 @@ export default async function Home() {
       ) : null}
 
       <div className="relative z-20 space-y-8 md:space-y-10">
-        {/* Continue Watching */}
-        <div className="animate-slide-up mt-4 md:mt-6" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
-          <ContinueWatchingRow />
-        </div>
-
         {/* --- SWIMLANES --- */}
 
         {/* TMDB Trending This Week */}

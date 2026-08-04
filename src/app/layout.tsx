@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import QueryProvider from "@/providers/QueryProvider";
-import { ContinueWatchingProvider } from "@/contexts/ContinueWatchingContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -67,15 +66,13 @@ export default function RootLayout({
       <body className="min-h-screen bg-bg-primary text-white font-sans antialiased flex flex-col">
         <QueryProvider>
           <AuthProvider>
-            <ContinueWatchingProvider>
-              <Navbar />
-              <main className="flex-1 w-full pb-8">
-                <ErrorBoundary>
-                  {children}
-                </ErrorBoundary>
-              </main>
-              <Footer />
-            </ContinueWatchingProvider>
+            <Navbar />
+            <main className="flex-1 w-full pb-8">
+              <ErrorBoundary>
+                {children}
+              </ErrorBoundary>
+            </main>
+            <Footer />
           </AuthProvider>
         </QueryProvider>
       </body>

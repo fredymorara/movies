@@ -9,15 +9,7 @@ const helmet_1 = __importDefault(require("helmet"));
 const cookie_parser_1 = __importDefault(require("cookie-parser"));
 const app_module_1 = require("./app.module");
 async function bootstrap() {
-    const requiredEnv = ['DATABASE_URL', 'JWT_SECRET'];
-    requiredEnv.forEach((key) => {
-        if (!process.env[key]) {
-            console.error(`Missing required env var ${key}`);
-            process.exit(1);
-        }
-    });
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
-    app.useLogger(new common_1.Logger('debug'));
     app.getHttpAdapter().getInstance().set('trust proxy', 1);
     app.setGlobalPrefix('api');
     app.use((0, helmet_1.default)());
@@ -27,15 +19,7 @@ async function bootstrap() {
         origin: process.env.FRONTEND_URL || 'http://localhost:3000',
         credentials: true,
     });
-    process.on('uncaughtException', (err) => {
-        console.error('Uncaught Exception:', err);
-        void app.close().then(() => process.exit(1));
-    });
-    process.on('unhandledRejection', (reason) => {
-        console.error('Unhandled Rejection:', reason);
-        void app.close().then(() => process.exit(1));
-    });
-    await app.listen(process.env.PORT ?? 3001, '0.0.0.0');
+    await app.listen(process.env.PORT ?? 3001);
 }
 void bootstrap();
 //# sourceMappingURL=main.js.map

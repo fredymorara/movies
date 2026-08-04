@@ -6,7 +6,6 @@ import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { CommentsModule } from './comments/comments.module';
-import { ProgressModule } from './progress/progress.module';
 import { WatchlistModule } from './watchlist/watchlist.module';
 
 @Module({
@@ -20,7 +19,6 @@ import { WatchlistModule } from './watchlist/watchlist.module';
     PrismaModule,
     AuthModule,
     CommentsModule,
-    ProgressModule,
     WatchlistModule,
   ],
   controllers: [AppController],

@@ -6,7 +6,6 @@ export interface PlayerAdapter {
     tmdbId: number;
     season?: number;
     episode?: number;
-    timestamp?: number;
     autoPlay?: boolean;
     autoSkip?: boolean;
   }): string;
@@ -18,12 +17,9 @@ export interface PlayerAdapter {
 const videasyAdapter: PlayerAdapter = {
   name: 'videasy',
   displayName: 'Easee',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
     // We append the color EF4444 (Matte Red theme), nextEpisode, episodeSelector, overlay
-    let baseParams = '?color=EF4444&overlay=true';
-    if (timestamp) {
-      baseParams += `&progress=${Math.floor(timestamp)}`;
-    }
+    const baseParams = '?color=EF4444&overlay=true';
     
     if (mediaType === 'tv' && season && episode) {
       return `https://player.videasy.net/tv/${tmdbId}/${season}/${episode}${baseParams}&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true`;
@@ -38,7 +34,7 @@ const videasyAdapter: PlayerAdapter = {
 const vidlinkAdapter: PlayerAdapter = {
   name: 'vidlink',
   displayName: 'Link',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, timestamp }) => {
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
     let url = '';
     const colors = 'primaryColor=ef4444&secondaryColor=a2a2a2&iconColor=eefdec&muted=false';
     
@@ -48,9 +44,6 @@ const vidlinkAdapter: PlayerAdapter = {
       url = `https://vidlink.pro/movie/${tmdbId}?${colors}`;
     }
     
-    if (timestamp) {
-      url += `&startAt=${Math.floor(timestamp)}`;
-    }
     url += `&autoplay=false`;
     
     return url;
@@ -63,7 +56,7 @@ const vidlinkAdapter: PlayerAdapter = {
 const vidsrcAdapter: PlayerAdapter = {
   name: 'vidsrc',
   displayName: 'Source',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, timestamp }) => {
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay }) => {
     let url = '';
     const params = [];
     
@@ -78,12 +71,6 @@ const vidsrcAdapter: PlayerAdapter = {
       url = `${baseUrl}/embed/movie?tmdb=${tmdbId}`;
     }
     
-    if (timestamp) {
-      params.push(`t=${Math.floor(timestamp)}`);
-      params.push(`time=${Math.floor(timestamp)}`);
-      params.push(`start=${Math.floor(timestamp)}`);
-    }
-
     if (params.length > 0) {
       url += `&${params.join('&')}`;
     }
@@ -98,7 +85,7 @@ const vidsrcAdapter: PlayerAdapter = {
 const peachifyAdapter: PlayerAdapter = {
   name: 'peachify',
   displayName: 'Peach',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, timestamp }) => {
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay }) => {
     let url = '';
     const params = [];
     
@@ -114,10 +101,6 @@ const peachifyAdapter: PlayerAdapter = {
       url = `https://peachify.top/embed/movie/${tmdbId}`;
     }
     
-    if (timestamp) {
-      params.push(`t=${Math.floor(timestamp)}`);
-    }
-
     if (params.length > 0) {
       url += `?${params.join('&')}`;
     }

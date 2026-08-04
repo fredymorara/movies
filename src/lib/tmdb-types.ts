@@ -133,18 +133,3 @@ export type TVShow = MediaItem;
 export type MovieDetails = MovieDetail;
 export type TVShowDetails = TVDetail;
 export type SeasonDetails = SeasonDetail;
-
-export interface WatchProgress {
-  id: number;
-  title: string;
-  posterPath: string | null;
-  backdropPath?: string | null;
-  mediaType: 'movie' | 'tv';
-  progress: number; // 0-100
-  timestamp?: number; // precise seconds
-  duration?: number; // total seconds
-  season?: number;
-  episode?: number;
-  episodeTitle?: string;
-  lastWatched: string;
-}

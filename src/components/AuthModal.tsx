@@ -84,8 +84,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </h2>
         <p className="text-zinc-400 mb-8">
           {isLogin
-            ? 'Sign in to access your watchlist and continue watching.'
-            : 'Join us to track your progress and leave comments.'}
+            ? 'Sign in to access your watchlist and leave comments.'
+            : 'Join us to manage your watchlist and leave comments.'}
         </p>
 
         {error && (

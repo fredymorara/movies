@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useTVDetails, useTVSeasonDetails } from '@/hooks/useTMDB';
-import { useContinueWatching } from '@/contexts/ContinueWatchingContext';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
@@ -21,20 +20,16 @@ import { MediaItem } from '@/lib/tmdb-types';
 export default function TVPage() {
   const params = useParams();
   const id = Number(params.id);
-  const { watchHistory } = useContinueWatching();
-  
-  // Find history item for this TV show to resume where left off
-  const historyItem = watchHistory.find(item => item.id === id && item.mediaType === 'tv');
 
-  const [selectedSeason, setSelectedSeason] = useState<number>(historyItem?.season || 1);
-  const [activeEpisode, setActiveEpisode] = useState<number>(historyItem?.episode || 1);
+  const [selectedSeason, setSelectedSeason] = useState<number>(1);
+  const [activeEpisode, setActiveEpisode] = useState<number>(1);
 
   const { data: tvShow, isLoading: isLoadingTV, error: errorTV } = useTVDetails(id);
   const { data: seasonData, isLoading: isLoadingSeason } = useTVSeasonDetails(id, selectedSeason);
 
-  // Set initial selected season when tv details load, only if no history exists
+  // Set initial selected season when tv details load
   useEffect(() => {
-    if (tvShow?.seasons && !historyItem?.season) {
+    if (tvShow?.seasons) {
       // Find the first valid season (usually season 1, skip season 0 specials if possible)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const validSeason = tvShow.seasons.find((s: any) => s.season_number > 0) || tvShow.seasons[0];
@@ -43,7 +38,7 @@ export default function TVPage() {
         setSelectedSeason(validSeason.season_number);
       }
     }
-  }, [tvShow, historyItem?.season]);
+  }, [tvShow]);
 
   const handlePlayEpisode = (episodeNumber: number) => {
     setActiveEpisode(episodeNumber);

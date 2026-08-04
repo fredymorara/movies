@@ -15,7 +15,6 @@ const app_service_1 = require("./app.service");
 const prisma_module_1 = require("./prisma/prisma.module");
 const auth_module_1 = require("./auth/auth.module");
 const comments_module_1 = require("./comments/comments.module");
-const progress_module_1 = require("./progress/progress.module");
 const watchlist_module_1 = require("./watchlist/watchlist.module");
 let AppModule = class AppModule {
 };
@@ -32,7 +31,6 @@ exports.AppModule = AppModule = __decorate([
             prisma_module_1.PrismaModule,
             auth_module_1.AuthModule,
             comments_module_1.CommentsModule,
-            progress_module_1.ProgressModule,
             watchlist_module_1.WatchlistModule,
         ],
         controllers: [app_controller_1.AppController],
