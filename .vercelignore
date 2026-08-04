@@ -3,10 +3,6 @@ e2e/
 test-results/
 playwright-report/
 playwright.config.ts
-fix_tailwind.py
-parse_tailwind.py
-pagespeed.json
-stitch_downloads/
 .gemini/
 .agents/
 .codex/
