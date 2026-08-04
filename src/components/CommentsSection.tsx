@@ -60,9 +60,8 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
           }
           setNextCursor(data.nextCursor);
         }
-      } catch (e) {
+      } catch {
         // Silenced for now as backend is not running
-        // console.error('Failed to fetch comments', e);
       } finally {
         setLoading(false);
       }
