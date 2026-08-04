@@ -173,7 +173,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder="Add a comment..."
-                className="w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-white placeholder-zinc-500 focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all min-h-[100px] resize-y"
+                className="w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-white placeholder-zinc-500 focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all min-h-25 resize-y"
               />
               <div className="absolute bottom-3 right-3">
                 <button
@@ -189,7 +189,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
             <button 
               type="button"
               onClick={() => setIsAuthModalOpen(true)}
-              className="w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-zinc-500 min-h-[100px] flex items-center justify-center cursor-pointer hover:border-white/30 transition-all group"
+              className="w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-zinc-500 min-h-25 flex items-center justify-center cursor-pointer hover:border-white/30 transition-all group"
             >
               <div className="text-center">
                 <p className="mb-2">You must be logged in to leave a comment.</p>
@@ -201,7 +201,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
       </div>
 
       {/* Comments List */}
-      <div className="space-y-6 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+      <div className="space-y-6 max-h-150 overflow-y-auto pr-2 custom-scrollbar">
         {(() => {
           if (loading) {
             return (

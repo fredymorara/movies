@@ -16,7 +16,7 @@ const BLOCKED_USER_AGENTS = [
   'headlesschrome', 'puppeteer', 'selenium', 'phantomjs'
 ];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const userAgent = request.headers.get('user-agent') || '';
   const lowerUserAgent = userAgent.toLowerCase();
 
@@ -42,7 +42,7 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Apply this middleware to all paths except Next.js internals and static files
+  // Apply this proxy to all paths except Next.js internals and static files
   matcher: [
     /*
      * Match all request paths except for the ones starting with:
