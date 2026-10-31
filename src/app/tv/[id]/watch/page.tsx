@@ -14,7 +14,7 @@ import { EpisodeList } from '@/components/EpisodeList';
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
-import { SkeletonDetail, SkeletonEpisode } from '@/components/SkeletonLoader';
+import { SkeletonWatchTV, SkeletonEpisode } from '@/components/SkeletonLoader';
 import { MediaItem } from '@/lib/tmdb-types';
 
 export default function TVPage() {
@@ -49,7 +49,7 @@ export default function TVPage() {
   };
 
   if (isLoadingTV) {
-    return <SkeletonDetail />;
+    return <SkeletonWatchTV />;
   }
 
   if (errorTV || !tvShow) {

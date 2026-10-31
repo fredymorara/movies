@@ -12,7 +12,7 @@ const CommentsSection = dynamic(() => import('@/components/CommentsSection').the
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
-import { SkeletonDetail } from '@/components/SkeletonLoader';
+import { SkeletonWatchMovie } from '@/components/SkeletonLoader';
 import { MediaItem } from '@/lib/tmdb-types';
 
 export default function MoviePage() {
@@ -30,7 +30,7 @@ export default function MoviePage() {
   }, [id]);
 
   if (isLoading) {
-    return <SkeletonDetail />;
+    return <SkeletonWatchMovie />;
   }
 
   if (error || !movie) {

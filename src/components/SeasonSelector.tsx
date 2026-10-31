@@ -83,7 +83,7 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
                 : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10 hover:border-zinc-500 hover:text-white'
               }`}
           >
-            {season.name} <span className="ml-2 opacity-70">({season.episode_count})</span>
+            Sn {season.season_number} <span className="ml-2 opacity-70">({season.episode_count})</span>
           </button>
         ))}
       </div>

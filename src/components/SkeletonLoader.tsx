@@ -25,22 +25,72 @@ export const SkeletonGrid = () => (
 );
 
 export const SkeletonDetail = () => (
-  <div className="w-full">
-    <div className="w-full min-h-[60vh] skeleton-shimmer"></div>
-    <div className="p-8 space-y-8 max-w-7xl mx-auto">
-      <div className="h-8 w-48 skeleton-shimmer rounded"></div>
-      <SkeletonRow />
+  <div className="min-h-screen bg-black">
+    <div className="relative min-h-[70vh] overflow-hidden skeleton-shimmer">
+      <div className="absolute inset-0 bg-linear-to-t from-black via-black/30 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 mx-auto w-full max-w-350 px-4 pb-12 md:px-8">
+        <div className="max-w-2xl space-y-5">
+          <div className="h-4 w-28 rounded skeleton-shimmer" />
+          <div className="h-12 w-3/4 rounded skeleton-shimmer md:h-16" />
+          <div className="h-4 w-full max-w-xl rounded skeleton-shimmer" />
+          <div className="h-4 w-5/6 max-w-lg rounded skeleton-shimmer" />
+          <div className="flex gap-3 pt-2">
+            <div className="h-11 w-32 rounded-full skeleton-shimmer" />
+            <div className="h-11 w-28 rounded-full skeleton-shimmer" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="mx-auto flex max-w-350 gap-4 px-4 py-10 md:px-8">
+      {[1, 2, 3, 4, 5].map((i) => (
+        <div key={i} className="h-44 w-28 shrink-0 rounded-lg skeleton-shimmer md:h-56 md:w-36" />
+      ))}
     </div>
   </div>
 );
 
 export const SkeletonEpisode = () => (
-  <div className="flex gap-4 p-4 rounded-lg bg-bg-secondary animate-pulse">
-    <div className="w-32 md:w-48 aspect-video skeleton-shimmer rounded"></div>
-    <div className="flex-1 space-y-2">
-      <div className="h-6 w-3/4 skeleton-shimmer rounded"></div>
-      <div className="h-4 w-1/4 skeleton-shimmer rounded"></div>
-      <div className="h-16 w-full skeleton-shimmer rounded mt-4"></div>
+  <div className="aspect-video rounded-lg skeleton-shimmer" />
+);
+
+export const SkeletonWatchMovie = () => (
+  <div className="min-h-screen bg-black pb-12">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 pt-24 md:px-8">
+      <div className="h-8 w-36 rounded-full skeleton-shimmer" />
+      <div className="aspect-video w-full rounded-2xl skeleton-shimmer" />
+      <div className="space-y-4">
+        <div className="h-10 w-2/3 max-w-xl rounded skeleton-shimmer" />
+        <div className="h-4 w-full max-w-3xl rounded skeleton-shimmer" />
+        <div className="h-4 w-5/6 max-w-2xl rounded skeleton-shimmer" />
+      </div>
+    </div>
+  </div>
+);
+
+export const SkeletonWatchTV = () => (
+  <div className="min-h-screen bg-black pb-12">
+    <div className="mx-auto max-w-400 space-y-8 px-4 pt-24 md:px-8">
+      <div className="h-8 w-36 rounded-full skeleton-shimmer" />
+      <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-3">
+        <div className="space-y-8 xl:col-span-2">
+          <div className="aspect-video w-full rounded-2xl skeleton-shimmer" />
+          <div className="space-y-4">
+            <div className="h-10 w-2/3 max-w-xl rounded skeleton-shimmer" />
+            <div className="h-4 w-full max-w-3xl rounded skeleton-shimmer" />
+            <div className="h-4 w-5/6 max-w-2xl rounded skeleton-shimmer" />
+          </div>
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-white/5 bg-bg-secondary p-4">
+          <div className="mb-5 flex gap-2">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="h-10 flex-1 rounded-full skeleton-shimmer" />
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {Array.from({ length: 10 }, (_, i) => <SkeletonEpisode key={i} />)}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 );
