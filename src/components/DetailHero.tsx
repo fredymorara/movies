@@ -2,8 +2,9 @@
 /* eslint-disable @next/next/no-img-element */
 
 import React from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { Play, Plus, Check } from 'lucide-react';
+import { Play, Plus, Check, Clapperboard, X } from 'lucide-react';
 import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
 import { useWatchlist } from '@/hooks/useWatchlist';
@@ -23,6 +24,8 @@ interface DetailHeroProps {
   mediaType: 'movie' | 'tv';
   onPlay?: () => void;
   playUrl?: string;
+  trailerKey?: string | null;
+  availabilityNotice?: boolean;
 }
 
 export const DetailHero: React.FC<DetailHeroProps> = ({
@@ -39,11 +42,24 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   mediaType,
   onPlay,
   playUrl,
+  trailerKey,
+  availabilityNotice = false,
 }) => {
   const [isAuthModalOpen, setIsAuthModalOpen] = React.useState(false);
+  const [isTrailerOpen, setIsTrailerOpen] = React.useState(false);
   const year = releaseDate ? releaseDate.substring(0, 4) : '';
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const isSaved = isInWatchlist(id, mediaType);
+
+  React.useEffect(() => {
+    if (!isTrailerOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isTrailerOpen]);
 
   const formatRuntime = (minutes: number) => {
     const h = Math.floor(minutes / 60);
@@ -64,14 +80,14 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   };
 
   return (
-    <div className="relative w-full min-h-[60vh] flex items-center pt-32 pb-16 overflow-hidden bg-bg-primary">
+    <div className="relative w-full min-h-svh flex items-center pt-32 pb-16 overflow-hidden bg-bg-primary">
       {/* Background Image with Ethereal Mask */}
       {backdropPath && (
         <div className="absolute inset-0 z-0">
           <img
             src={getBackdropUrl(backdropPath, 'w1280')}
             alt={title}
-            className="absolute inset-0 w-full h-full object-cover object-top opacity-40 animate-ken-burns origin-center will-change-transform"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-40 animate-ken-burns origin-center will-change-transform"
             fetchPriority="high"
           />
           {/* Radial Mesh Gradients */}
@@ -100,6 +116,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                   No Poster
                 </div>
               )}
+
               {/* Gradient Overlay on Hover */}
               <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
             </div>
@@ -182,6 +199,19 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                   {isSaved ? <Check size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
                 </div>
               </button>
+
+              {trailerKey && (
+                <button
+                  type="button"
+                  onClick={() => setIsTrailerOpen(true)}
+                  className="group flex items-center gap-4 rounded-full border border-white/15 bg-white/5 pl-5 pr-2 py-2 text-white backdrop-blur-md transition-all duration-300 hover:border-accent-red/60 hover:bg-white/10 active:scale-95"
+                >
+                  <span className="text-sm font-bold uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Trailer</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 group-hover:bg-accent-red">
+                    <Clapperboard size={17} aria-hidden="true" />
+                  </span>
+                </button>
+              )}
             </div>
 
             {/* Overview */}
@@ -192,11 +222,55 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
               </p>
             </div>
 
+            {availabilityNotice && (
+              <div className="mt-5 flex max-w-3xl items-start gap-3 border border-accent-red/40 bg-black/25 px-4 py-3 text-left text-sm text-zinc-300 backdrop-blur-sm">
+                <span className="mt-0.5 shrink-0 text-accent-red" aria-hidden="true">!</span>
+                <p>
+                  <strong className="font-semibold text-white">Digital release unconfirmed.</strong>{' '}
+                  The stream may be unavailable or not yet in HD quality.
+                </p>
+              </div>
+            )}
+
           </div>
         </div>
       </div>
       
       <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
+
+      {trailerKey && isTrailerOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-0 z-[10000] flex h-[100dvh] w-screen items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${title} trailer`}
+          onClick={() => setIsTrailerOpen(false)}
+        >
+          <div
+            className="relative max-h-full w-full max-w-5xl overflow-hidden rounded-xl border border-white/15 bg-black shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsTrailerOpen(false)}
+              aria-label="Close trailer"
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-accent-red"
+            >
+              <X size={20} />
+            </button>
+            <div className="aspect-video">
+              <iframe
+                src={`https://www.youtube.com/embed/${trailerKey}?autoplay=1&rel=0`}
+                title={`${title} trailer`}
+                className="h-full w-full"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
     </div>
   );
 };

@@ -45,8 +45,9 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
 
   return (
     <div className="py-2 group/row relative">
-      <div className="flex items-end justify-between mb-4 px-4 md:px-12">
-        <h2 className="text-2xl md:text-3xl font-outfit font-black text-white tracking-tight leading-none">
+      <div className="flex items-end justify-between mb-3 px-5 md:px-12">
+        <h2 className="flex items-center gap-3 text-xl md:text-2xl font-outfit font-black text-white tracking-[-0.03em] leading-none">
+          <span className="h-6 w-1 bg-accent-red shadow-[0_0_14px_rgba(225,29,72,0.65)]" aria-hidden="true" />
           {title}
         </h2>
         
@@ -55,7 +56,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
           <button 
             onClick={() => scroll('left')}
             disabled={!showLeftArrow}
-            className={`w-11 h-11 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
+            className={`w-10 h-10 md:w-9 md:h-9 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
               showLeftArrow 
                 ? 'bg-white/5 border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]' 
                 : 'bg-transparent border-white/5 text-white/20 cursor-not-allowed'
@@ -67,7 +68,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
           <button 
             onClick={() => scroll('right')}
             disabled={!showRightArrow}
-            className={`w-11 h-11 md:w-10 md:h-10 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
+            className={`w-10 h-10 md:w-9 md:h-9 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
               showRightArrow 
                 ? 'bg-white/5 border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]' 
                 : 'bg-transparent border-white/5 text-white/20 cursor-not-allowed'
@@ -87,7 +88,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         <div 
           ref={rowRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto gap-4 md:gap-6 px-4 md:px-12 pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar"
+          className="flex overflow-x-auto gap-3.5 md:gap-5 px-5 md:px-12 pb-5 pt-3 scroll-smooth snap-x snap-mandatory no-scrollbar"
         >
           {memoizedChildren}
         </div>

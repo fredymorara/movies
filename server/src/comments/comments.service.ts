@@ -50,7 +50,7 @@ export class CommentsService {
     };
   }
 
-  async addComment(userId: string, data: CreateCommentDto) {
+  addComment(userId: string, data: CreateCommentDto) {
     const { tmdbId, mediaType, season, episode, content } = data;
 
     return this.prisma.comment.create({

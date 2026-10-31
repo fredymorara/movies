@@ -44,7 +44,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
   return (
     <Link 
       href={href}
-      className="group relative block w-full rounded-lg overflow-hidden bg-bg-secondary transition-all duration-700 ease-spring hover:shadow-[0_0_30px_rgba(239,68,68,0.3)] hover:-translate-y-2 cursor-pointer border border-white/5 hover:border-accent-red/50 focus-within:outline-none focus-within:ring-2 focus-within:ring-accent-red"
+      className="group relative block w-full rounded-lg overflow-hidden bg-bg-secondary transition-colors duration-200 cursor-pointer border border-white/8 hover:border-accent-red/60 focus-within:outline-none focus-within:ring-2 focus-within:ring-accent-red"
       style={{ aspectRatio: '2/3' }}
       onMouseEnter={handleMouseEnter}
     >
@@ -53,7 +53,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
         <CinematicImage
           src={getImageUrl(posterPath, 'w500')}
           alt={title}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-cover"
         />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center bg-zinc-900">
@@ -62,7 +62,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
       )}
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-transparent opacity-100 md:opacity-80 md:group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+      <div className="absolute inset-0 bg-linear-to-t from-black via-black/15 to-transparent opacity-100 md:opacity-80 md:group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
 
       {/* Rating Badge */}
       {voteAverage > 0 && (
@@ -73,14 +73,14 @@ export const MediaCard: React.FC<MediaCardProps> = ({
       )}
 
       {/* Content */}
-      <div className="absolute bottom-0 w-full p-4 transform translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 transition-transform duration-300 z-10 flex flex-col justify-end">
-        <h3 className="text-lg font-bold font-outfit text-white mb-1 truncate drop-shadow-md">
+      <div className="absolute bottom-0 w-full p-4 z-10 flex flex-col justify-end">
+        <h3 className="text-base md:text-lg font-bold font-outfit text-white mb-1 truncate drop-shadow-md">
           {title}
         </h3>
         <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-400 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 delay-100">
           {year && <span>{year}</span>}
           {year && <span>•</span>}
-          <span className="text-accent-red">{mediaType}</span>
+          <span className="text-accent-red">{mediaType === 'tv' ? 'Series' : 'Film'}</span>
         </div>
       </div>
     </Link>

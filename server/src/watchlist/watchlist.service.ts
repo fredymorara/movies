@@ -52,7 +52,7 @@ export class WatchlistService {
     });
   }
 
-  async removeFromWatchlist(userId: string, tmdbId: number, mediaType: string) {
+  removeFromWatchlist(userId: string, tmdbId: number, mediaType: string) {
     return this.prisma.watchlistItem.delete({
       where: {
         userId_tmdbId_mediaType: {

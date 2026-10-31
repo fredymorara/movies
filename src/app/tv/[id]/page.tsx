@@ -44,6 +44,12 @@ export default function TVPage() {
     );
   }
 
+  const trailerKey = tvShow.videos?.results?.find(
+    (video) => video.site === 'YouTube' && video.type === 'Trailer',
+  )?.key ?? tvShow.videos?.results?.find(
+    (video) => video.site === 'YouTube' && video.type === 'Teaser',
+  )?.key;
+
   return (
     <div className="min-h-screen pb-12 animate-fade-in">
       <DetailHero
@@ -58,6 +64,7 @@ export default function TVPage() {
         overview={tvShow.overview}
         mediaType="tv"
         playUrl={`/tv/${id}/watch`}
+        trailerKey={trailerKey}
       />
 
       <div className="max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">

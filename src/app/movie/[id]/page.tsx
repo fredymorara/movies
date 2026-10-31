@@ -52,6 +52,12 @@ export default function MoviePage() {
     );
   }
 
+  const trailerKey = movie.videos?.results?.find(
+    (video) => video.site === 'YouTube' && video.type === 'Trailer',
+  )?.key ?? movie.videos?.results?.find(
+    (video) => video.site === 'YouTube' && video.type === 'Teaser',
+  )?.key;
+
   return (
     <div className="min-h-screen pb-12 animate-fade-in">
       <DetailHero
@@ -67,28 +73,11 @@ export default function MoviePage() {
         overview={movie.overview}
         mediaType="movie"
         playUrl={`/movie/${id}/watch`}
+        trailerKey={trailerKey}
+        availabilityNotice={isAvailable === false}
       />
 
       <div className="max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">
-        {isAvailable === false && (
-          <div className="w-full max-w-5xl mx-auto mb-2">
-            <div className="glass-panel border-white/5 bg-white/2 text-zinc-300 rounded-2xl p-5 flex items-center gap-4 shadow-lg">
-              <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EAB308" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                  <line x1="12" y1="9" x2="12" y2="13"></line>
-                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-              </div>
-              <div className="flex-1">
-                <p className="text-sm md:text-base font-medium tracking-wide leading-relaxed">
-                  <strong className="text-white font-semibold">Digital release unconfirmed.</strong> The stream may be unavailable or not yet in HD quality.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
         {movie.credits?.cast && movie.credits.cast.length > 0 && (
           <CastCarousel cast={movie.credits.cast} />
         )}

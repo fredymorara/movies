@@ -26,7 +26,7 @@ export class CommentsController {
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   @UseGuards(JwtAuthGuard)
   @Post()
-  async addComment(@Request() req: any, @Body() body: CreateCommentDto) {
+  addComment(@Request() req: any, @Body() body: CreateCommentDto) {
     return this.commentsService.addComment(req.user.userId, body);
   }
 }

@@ -16,7 +16,7 @@ const Footer = () => {
 
   return (
     <footer aria-label="Site Footer" className="w-full bg-bg-primary border-t border-white/5 mt-auto py-12">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+      <div className="w-full px-6 md:px-10 lg:px-16 flex flex-col md:flex-row justify-between items-center gap-8">
         
         {/* Logo Section */}
         <div className="flex flex-col items-center md:items-start gap-4 mb-4 md:mb-0">
@@ -49,7 +49,7 @@ const Footer = () => {
       </div>
       
       {/* Disclaimer Section */}
-      <div className="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-white/5">
+      <div className="w-full px-6 md:px-10 lg:px-16 mt-12 pt-6 border-t border-white/5">
         <p className="text-zinc-600 text-[11px] leading-relaxed text-center">
           Disclaimer: This site does not store any files on its server. All contents are provided by non-affiliated third parties.
         </p>

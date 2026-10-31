@@ -33,7 +33,7 @@ export class WatchlistController {
   }
 
   @Delete(':mediaType/:tmdbId')
-  async removeFromWatchlist(
+  removeFromWatchlist(
     @Request() req: any,
     @Param('mediaType') mediaType: string,
     @Param('tmdbId') tmdbId: string,

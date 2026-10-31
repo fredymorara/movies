@@ -64,6 +64,7 @@ const Navbar = () => {
     { name: 'TV Shows', href: '/genre/tv/all' },
     { name: 'Genres', href: '/genres' },
     { name: 'Anime', href: 'https://anime.flicmovies.me' },
+    { name: 'Sports', href: 'https://mpira.vercel.app' },
   ];
 
   return (
