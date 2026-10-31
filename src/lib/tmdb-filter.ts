@@ -1,6 +1,6 @@
 import { tmdbFetch } from './tmdb';
 
-export interface ReleaseDate {
+interface ReleaseDate {
   certification: string;
   descriptors: string[];
   iso_639_1: string;
@@ -9,12 +9,12 @@ export interface ReleaseDate {
   type: number;
 }
 
-export interface ReleaseDatesResult {
+interface ReleaseDatesResult {
   iso_3166_1: string;
   release_dates: ReleaseDate[];
 }
 
-export interface ReleaseDatesResponse {
+interface ReleaseDatesResponse {
   id: number;
   results: ReleaseDatesResult[];
 }

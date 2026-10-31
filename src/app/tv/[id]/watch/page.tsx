@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useTVDetails, useTVSeasonDetails } from '@/hooks/useTMDB';
 import dynamic from 'next/dynamic';

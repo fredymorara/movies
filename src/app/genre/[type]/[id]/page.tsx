@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useDiscoverPaginated, useGenres } from '@/hooks/useTMDB';
 import { MediaCard } from '@/components/MediaCard';

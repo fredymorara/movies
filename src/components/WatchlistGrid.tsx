@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { useWatchlist } from '@/hooks/useWatchlist';
 import Link from 'next/link';
 import { MediaCard } from './MediaCard';

@@ -1,17 +1,5 @@
-import React from 'react';
-
 export const SkeletonCard = ({ aspect = '2/3' }: { aspect?: string }) => (
   <div className="w-full rounded-lg skeleton-shimmer" style={{ aspectRatio: aspect }}></div>
-);
-
-export const SkeletonRow = ({ widthClass = "w-35 sm:w-40 md:w-45 lg:w-50", aspect = '2/3' }: { widthClass?: string; aspect?: string } = {}) => (
-  <div className="flex gap-4 md:gap-6 overflow-hidden px-4 md:px-12">
-    {[1, 2, 3, 4, 5, 6].map((i) => (
-      <div key={i} className={`shrink-0 ${widthClass}`}>
-        <SkeletonCard aspect={aspect} />
-      </div>
-    ))}
-  </div>
 );
 
 export const SkeletonGrid = () => (
