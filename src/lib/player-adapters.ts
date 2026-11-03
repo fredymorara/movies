@@ -18,6 +18,18 @@ const withQuery = (url: string, params: URLSearchParams) => {
   return query ? `${url}?${query}` : url;
 };
 
+const getMediaPath = ({
+  mediaType,
+  tmdbId,
+  season,
+  episode,
+}: EmbedParams) => {
+  if (mediaType === 'tv' && season && episode) {
+    return `/tv/${tmdbId}/${season}/${episode}`;
+  }
+  return `/movie/${tmdbId}`;
+};
+
 const videasyAdapter: PlayerAdapter = {
   name: 'videasy',
   displayName: 'Easee',
@@ -71,8 +83,116 @@ const multiEmbedAdapter: PlayerAdapter = {
   },
 };
 
+const vidnestAdapter: PlayerAdapter = {
+  name: 'vidnest',
+  displayName: 'Nest',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) =>
+    `https://vidnest.fun${getMediaPath({ mediaType, tmdbId, season, episode })}`,
+};
+
+// const vidfastAdapter: PlayerAdapter = {
+//   name: 'vidfast',
+//   displayName: 'Fast',
+//   getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
+//     const params = new URLSearchParams();
+//
+//     if (autoPlay) {
+//       params.set('autoPlay', 'true');
+//     }
+//     if (mediaType === 'tv' && season && episode && autoSkip) {
+//       params.set('nextButton', 'true');
+//       params.set('autoNext', 'true');
+//     }
+//
+//     return withQuery(
+//       `https://vidfast.vc${getMediaPath({ mediaType, tmdbId, season, episode })}`,
+//       params,
+//     );
+//   },
+// };
+
+const vidzeeAdapter: PlayerAdapter = {
+  name: 'vidzee',
+  displayName: 'Zee',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) =>
+    `https://player.vidzee.wtf/embed${getMediaPath({ mediaType, tmdbId, season, episode })}`,
+};
+
+const vixsrcAdapter: PlayerAdapter = {
+  name: 'vixsrc',
+  displayName: 'Vix',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay }) => {
+    const params = new URLSearchParams({
+      primaryColor: 'B20710',
+      secondaryColor: '170000',
+      autoplay: autoPlay ? 'true' : 'false',
+    });
+
+    return withQuery(
+      `https://vixsrc.to${getMediaPath({ mediaType, tmdbId, season, episode })}`,
+      params,
+    );
+  },
+};
+
+// const vidcoreAdapter: PlayerAdapter = {
+//   name: 'vidcore',
+//   displayName: 'Core',
+//   getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
+//     const params = new URLSearchParams();
+//
+//     if (autoPlay) {
+//       params.set('autoPlay', 'true');
+//     }
+//     if (mediaType === 'tv' && season && episode && autoSkip) {
+//       params.set('nextButton', 'true');
+//       params.set('autoNext', 'true');
+//     }
+//
+//     return withQuery(
+//       `https://vidcore.io${getMediaPath({ mediaType, tmdbId, season, episode })}`,
+//       params,
+//     );
+//   },
+// };
+
+// const vidyAdapter: PlayerAdapter = {
+//   name: 'vidy',
+//   displayName: 'Vidy',
+//   getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
+//     const params = new URLSearchParams({
+//       color: 'DC2626',
+//     });
+//
+//     if (autoPlay) {
+//       params.set('autoplay', 'true');
+//     }
+//     if (mediaType === 'tv' && season && episode && autoSkip) {
+//       params.set('nextEpisode', 'true');
+//       params.set('episodeSelector', 'true');
+//       params.set('autoplayNextEpisode', 'true');
+//     }
+//
+//     return withQuery(
+//       `https://www.vidy.st${getMediaPath({ mediaType, tmdbId, season, episode })}`,
+//       params,
+//     );
+//   },
+// };
+
+const vidSparkAdapter: PlayerAdapter = {
+  name: 'vidspark',
+  displayName: 'Spark',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) =>
+    `https://vidspark.to${getMediaPath({ mediaType, tmdbId, season, episode })}`,
+};
+
 export const availableAdapters: PlayerAdapter[] = [
   videasyAdapter,
   vidlinkAdapter,
   multiEmbedAdapter,
+  vidnestAdapter,
+  vidzeeAdapter,
+  vixsrcAdapter,
+  vidSparkAdapter,
 ];
