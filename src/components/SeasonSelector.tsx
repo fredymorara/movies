@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useMemo, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface SeasonSelectorProps {
@@ -24,21 +24,24 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
   const [showRight, setShowRight] = useState(false);
 
   // Filter out specials (season 0) by default unless it's the only season
-  const validSeasons = seasons.filter(s => s.season_number > 0 || seasons.length === 1);
+  const validSeasons = useMemo(
+    () => seasons.filter(s => s.season_number > 0 || seasons.length === 1),
+    [seasons],
+  );
 
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     if (scrollContainerRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
       setShowLeft(scrollLeft > 0);
       setShowRight(scrollLeft < scrollWidth - clientWidth - 1); // -1 for sub-pixel rounding
     }
-  };
+  }, []);
 
   useEffect(() => {
     handleScroll();
     window.addEventListener('resize', handleScroll);
     return () => window.removeEventListener('resize', handleScroll);
-  }, [validSeasons]);
+  }, [handleScroll, validSeasons]);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {

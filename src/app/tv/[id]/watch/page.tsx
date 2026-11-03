@@ -116,15 +116,6 @@ export default function TVPage() {
                 {tvShow.overview}
               </p>
             </div>
-            {/* Comments on Desktop */}
-            <div className="hidden xl:block">
-              <CommentsSection
-                tmdbId={tvShow.id}
-                mediaType="tv"
-                season={effectiveSeason}
-                episode={activeEpisode}
-              />
-            </div>
           </div>
 
           {/* Right Column (Desktop) / Middle Column (Mobile): Playlist UI */}
@@ -174,8 +165,7 @@ export default function TVPage() {
             </div>
           </div>
 
-          {/* Comments on Mobile/Tablet (Rendered below Episodes) */}
-          <div className="xl:hidden">
+          <div className="xl:col-span-2">
             <CommentsSection
               tmdbId={tvShow.id}
               mediaType="tv"
