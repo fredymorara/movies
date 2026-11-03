@@ -46,14 +46,14 @@ export function TVCalendarView({ entries, dateKeys }: TVCalendarViewProps) {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar" aria-label="Calendar dates">
+      <div className="flex snap-x snap-mandatory items-center gap-3 overflow-x-auto pb-2 no-scrollbar" aria-label="Calendar dates">
         {grouped.map(({ dateKey, entries: dayEntries }) => (
           <button
             key={dateKey}
             type="button"
             aria-pressed={selectedDate === dateKey}
             onClick={() => setSelectedDate(dateKey)}
-            className={`min-w-24 rounded-2xl border px-4 py-3 text-left transition-colors ${
+            className={`min-w-24 snap-start touch-manipulation rounded-2xl border px-4 py-3 text-left transition-colors ${
               selectedDate === dateKey
                 ? 'border-accent-red bg-accent-red text-white'
                 : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:bg-white/[0.07]'
@@ -107,7 +107,7 @@ export function TVCalendarView({ entries, dateKeys }: TVCalendarViewProps) {
                           <h3 className="mt-1 truncate text-sm font-bold text-white">{entry.name}</h3>
                           <p className="truncate text-xs text-zinc-500">{entry.episodeName}</p>
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent-red px-3 py-2 text-xs font-bold text-white transition-transform group-hover:scale-[1.03]">
+                        <span className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-accent-red px-3 py-2 text-xs font-bold text-white transition-transform group-hover:scale-[1.03]">
                           <Play className="h-3 w-3 fill-current" aria-hidden="true" />
                           <span className="hidden sm:inline">Watch</span>
                         </span>

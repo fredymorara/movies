@@ -22,18 +22,18 @@ export const StaggeredGrid: React.FC<StaggeredGridProps> = ({ items, title }) =>
         </div>
 
         {/* Staggered Masonry Layout (Edge to Edge) */}
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-6 lg:gap-8 pb-8 lg:pb-0 w-full">
+        <div className="grid grid-cols-2 gap-3 pb-8 sm:grid-cols-3 sm:gap-6 md:flex md:flex-wrap md:justify-center lg:gap-8 lg:pb-0 w-full">
           {items.slice(0, 10).map((item, index) => {
             // Create a breathtaking fashion-editorial rhythm
             // Even items sit higher. Odd items sink lower.
             // This works infinitely regardless of how many items wrap per row!
             const isStaggered = index % 2 !== 0;
-            const translateY = isStaggered ? 'translate-y-6 md:translate-y-8 lg:translate-y-12' : 'translate-y-0';
+            const translateY = isStaggered ? 'md:translate-y-8 lg:translate-y-12' : 'translate-y-0';
 
             return (
               <div 
                 key={`staggered-${item.id}-${index}`} 
-                className={`w-35 sm:w-40 md:w-45 lg:w-50 shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
+                className={`w-full md:w-45 lg:w-50 shrink-0 transition-transform duration-1000 ease-spring ${translateY}`}
               >
                 <div className="w-full h-full shadow-2xl">
                   <MediaCard
