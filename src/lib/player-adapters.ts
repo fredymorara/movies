@@ -12,19 +12,31 @@ export interface PlayerAdapter {
 }
 
 // ---------------------------------------------------------------------------
-// VidEasy Adapter (https://videasy.net)
+// Videasy Adapter (https://videasy.ws)
 // ---------------------------------------------------------------------------
 const videasyAdapter: PlayerAdapter = {
   name: 'videasy',
   displayName: 'Easee',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
-    // We append the color EF4444 (Matte Red theme), nextEpisode, episodeSelector, overlay
-    const baseParams = '?color=EF4444&overlay=true';
-    
-    if (mediaType === 'tv' && season && episode) {
-      return `https://player.videasy.net/tv/${tmdbId}/${season}/${episode}${baseParams}&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true`;
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
+    const params = new URLSearchParams();
+
+    if (autoPlay) {
+      params.set('autoplay', '1');
     }
-    return `https://player.videasy.net/movie/${tmdbId}${baseParams}`;
+
+    if (mediaType === 'tv' && season && episode) {
+      if (autoSkip) {
+        params.set('autonext', '1');
+      }
+
+      const query = params.toString();
+      return `https://player.videasy.ws/embed/tv/${tmdbId}/${season}/${episode}${query ? `?${query}` : ''}`;
+    }
+    const path = mediaType === 'tv'
+      ? `/embed/tv/${tmdbId}`
+      : `/embed/movie/${tmdbId}`;
+    const query = params.toString();
+    return `https://player.videasy.ws${path}${query ? `?${query}` : ''}`;
   },
 };
 
@@ -80,36 +92,6 @@ const vidsrcAdapter: PlayerAdapter = {
 };
 
 // ---------------------------------------------------------------------------
-// Peachify Adapter (https://peachify.top)
-// ---------------------------------------------------------------------------
-const peachifyAdapter: PlayerAdapter = {
-  name: 'peachify',
-  displayName: 'Peach',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay }) => {
-    let url = '';
-    const params = [];
-    
-    // Match Flic Movies brand color
-    params.push('accent=EF4444');
-    
-    if (autoPlay === false) params.push('autoPlay=false');
-    
-    if (mediaType === 'tv' && season && episode) {
-      params.push('autoNext=true');
-      url = `https://peachify.top/embed/tv/${tmdbId}/${season}/${episode}`;
-    } else {
-      url = `https://peachify.top/embed/movie/${tmdbId}`;
-    }
-    
-    if (params.length > 0) {
-      url += `?${params.join('&')}`;
-    }
-    
-    return url;
-  },
-};
-
-// ---------------------------------------------------------------------------
 // 2Embed Adapter (https://www.2embed.online)
 // ---------------------------------------------------------------------------
 const twoEmbedAdapter: PlayerAdapter = {
@@ -143,5 +125,5 @@ const multiEmbedAdapter: PlayerAdapter = {
 // ---------------------------------------------------------------------------
 // Available adapters and default
 // ---------------------------------------------------------------------------
-export const availableAdapters: PlayerAdapter[] = [videasyAdapter, peachifyAdapter, vidlinkAdapter, vidsrcAdapter, twoEmbedAdapter, multiEmbedAdapter];
+export const availableAdapters: PlayerAdapter[] = [videasyAdapter, vidlinkAdapter, vidsrcAdapter, twoEmbedAdapter, multiEmbedAdapter];
 export const activeAdapter: PlayerAdapter = videasyAdapter;
