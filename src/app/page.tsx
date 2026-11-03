@@ -24,9 +24,29 @@ export const metadata: Metadata = {
 
 export const revalidate = 3600;
 
-const isStrictlySafeForMainPage = (item: Partial<MediaItem> & { adult?: boolean; genre_ids?: number[]; genres?: { id: number }[]; original_language?: string; original_name?: string }) => {
+const isStrictlySafeForMainPage = (
+  item: Partial<MediaItem> & {
+    adult?: boolean;
+    genre_ids?: number[];
+    genres?: { id: number }[];
+    original_language?: string;
+    original_name?: string;
+  },
+  defaultMediaType?: 'movie' | 'tv',
+) => {
   if (!item) return false;
   if (item.adult) return false;
+
+  const mediaType = item.media_type || defaultMediaType;
+  const releaseDate = mediaType === 'tv'
+    ? item.first_air_date
+    : item.release_date;
+  if (!releaseDate || Number.isNaN(Date.parse(`${releaseDate}T00:00:00Z`))) {
+    return false;
+  }
+  if (Date.parse(`${releaseDate}T00:00:00Z`) > Date.now()) {
+    return false;
+  }
 
   // Keyword filter for adult/ecchi content
   const textToCheck = `${item.title || ''} ${item.name || ''} ${item.original_name || ''} ${item.overview || ''}`.toLowerCase();
@@ -64,10 +84,10 @@ export default async function Home() {
   ]);
 
   // Apply the strict filter to TMDB arrays
-  const safeTrendingWeek = trendingWeek?.results?.filter(isStrictlySafeForMainPage) || [];
-  const safePopularTv = popularTv?.results?.filter(isStrictlySafeForMainPage) || [];
-  const safeTopRatedMovies = topRatedMovies?.results?.filter(isStrictlySafeForMainPage) || [];
-  const safeTopRatedTv = topRatedTv?.results?.filter(isStrictlySafeForMainPage) || [];
+  const safeTrendingWeek = trendingWeek?.results?.filter((item) => isStrictlySafeForMainPage(item)) || [];
+  const safePopularTv = popularTv?.results?.filter((item) => isStrictlySafeForMainPage(item, 'tv')) || [];
+  const safeTopRatedMovies = topRatedMovies?.results?.filter((item) => isStrictlySafeForMainPage(item, 'movie')) || [];
+  const safeTopRatedTv = topRatedTv?.results?.filter((item) => isStrictlySafeForMainPage(item, 'tv')) || [];
 
   // Select hero items entirely from TMDB Trending data
   const heroCandidates = safeTrendingWeek.slice(0, 10);

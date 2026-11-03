@@ -81,7 +81,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
           }}
           onFocus={handleFocus}
           placeholder="Search movies, TV shows..."
-          className={`block w-full pl-11 pr-4 rounded-full bg-bg-tertiary/50 border border-white/10 focus:border-accent-red focus:bg-bg-tertiary focus:outline-none focus:ring-1 focus:ring-accent-red text-white placeholder-zinc-500 transition-all duration-300
+          style={{ outline: 'none', outlineOffset: 0 }}
+          className={`block w-full pl-11 pr-4 rounded-full bg-bg-tertiary border border-white/10 focus:border-accent-red focus:outline-none focus-visible:outline-none focus-visible:outline-offset-0 focus:ring-0 focus-visible:ring-0 text-white placeholder-zinc-500 transition-all duration-300
             ${variant === 'page' ? 'py-3 md:py-4 text-base md:text-lg' : 'py-2 text-sm'}`}
         />
         {isLoading && query && (

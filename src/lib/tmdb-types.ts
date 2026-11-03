@@ -53,6 +53,7 @@ interface TVDetail {
   first_air_date: string;
   genres: Genre[];
   status: string;
+  next_episode_to_air: NextEpisode | null;
   number_of_seasons: number;
   number_of_episodes: number;
   episode_run_time: number[];
@@ -63,6 +64,15 @@ interface TVDetail {
   videos?: { results: Video[] };
   similar?: { results: MediaItem[] };
   recommendations?: { results: MediaItem[] };
+}
+
+export interface NextEpisode {
+  id: number;
+  name: string;
+  air_date: string | null;
+  episode_number: number;
+  season_number: number;
+  overview: string;
 }
 
 interface CastMember {

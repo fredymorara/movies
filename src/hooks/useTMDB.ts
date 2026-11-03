@@ -97,15 +97,40 @@ export function useDiscoverPaginated(
 ) {
   return useQuery<TMDBPaginatedResponse<Movie | TVShow>>({
     queryKey: ['discover', mediaType, genreId, page, sortBy],
-    queryFn: () => {
+    queryFn: async () => {
+      const resultsPerGridPage = 60;
+      const tmdbPageSize = 20;
+      const firstTMDBPage = (page - 1) * (resultsPerGridPage / tmdbPageSize) + 1;
       const params: Record<string, string> = {
         sort_by: sortBy,
-        page: String(page),
       };
       if (genreId > 0) {
         params.with_genres = String(genreId);
       }
-      return fetchFromAPI(`/discover/${mediaType}`, params);
+
+      const pages = await Promise.all(
+        Array.from({ length: resultsPerGridPage / tmdbPageSize }, (_, index) =>
+          firstTMDBPage + index <= 500
+            ? fetchFromAPI<TMDBPaginatedResponse<Movie | TVShow>>(
+                `/discover/${mediaType}`,
+                { ...params, page: String(firstTMDBPage + index) },
+              )
+            : Promise.resolve({
+                page: firstTMDBPage + index,
+                total_pages: 0,
+                total_results: 0,
+                results: [],
+              }),
+        ),
+      );
+
+      const totalResults = pages[0]?.total_results ?? 0;
+      return {
+        page,
+        total_pages: Math.ceil(totalResults / resultsPerGridPage),
+        total_results: totalResults,
+        results: pages.flatMap((result) => result.results).slice(0, resultsPerGridPage),
+      };
     },
   });
 }

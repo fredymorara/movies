@@ -64,6 +64,7 @@ export default function TVPage() {
         mediaType="tv"
         playUrl={`/tv/${id}/watch`}
         trailerKey={trailerKey}
+        nextEpisode={tvShow.next_episode_to_air}
       />
 
       <div className="max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">

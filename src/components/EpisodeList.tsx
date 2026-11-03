@@ -28,13 +28,20 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
   activeEpisode,
   variant,
 }) => {
-  if (!episodes || episodes.length === 0) {
+  const [today] = React.useState(() => new Date().toISOString().slice(0, 10));
+  const releasedEpisodes = episodes?.filter((episode) => {
+    const airDate = episode.air_date;
+    if (!airDate) return false;
+    return airDate <= today;
+  }) ?? [];
+
+  if (releasedEpisodes.length === 0) {
     return <div className="p-8 text-center text-zinc-500">No episodes available.</div>;
   }
 
   return (
     <div className={`grid grid-cols-2 gap-2.5 ${variant === 'grid' ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
-      {episodes.map((episode) => {
+      {releasedEpisodes.map((episode) => {
         const isActive = activeEpisode === episode.episode_number;
 
         return (

@@ -9,6 +9,8 @@ import { getImageUrl, getBackdropUrl } from '@/lib/tmdb';
 import { RatingBadge } from './RatingBadge';
 import { useWatchlist } from '@/hooks/useWatchlist';
 import { AuthModal } from './AuthModal';
+import { NextEpisodeNotice } from './NextEpisodeNotice';
+import type { NextEpisode } from '@/lib/tmdb-types';
 
 interface DetailHeroProps {
   id: number;
@@ -26,6 +28,7 @@ interface DetailHeroProps {
   playUrl?: string;
   trailerKey?: string | null;
   availabilityNotice?: boolean;
+  nextEpisode?: NextEpisode | null;
 }
 
 export const DetailHero: React.FC<DetailHeroProps> = ({
@@ -44,6 +47,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   playUrl,
   trailerKey,
   availabilityNotice = false,
+  nextEpisode,
 }) => {
   const [isAuthModalOpen, setIsAuthModalOpen] = React.useState(false);
   const [isTrailerOpen, setIsTrailerOpen] = React.useState(false);
@@ -159,67 +163,49 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
               </div>
             </div>
 
-            {/* Island Actions */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-12 animate-slide-up opacity-0" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
-              {playUrl ? (
-                <Link href={playUrl}>
-                  <div 
-                    className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100 active:scale-95"
-                  >
-                    <span className="text-sm uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Play Now</span>
-                    <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-300 group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
-                      <Play fill="currentColor" size={18} className="ml-0.5" aria-hidden="true" />
-                    </div>
-                  </div>
-                </Link>
-              ) : (
-                <button 
-                  onClick={onPlay}
-                  className="group flex items-center gap-4 pl-6 pr-2 py-2 bg-white text-black rounded-full font-bold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] hover:bg-zinc-100 active:scale-95"
-                >
-                  <span className="text-sm uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Play Now</span>
-                  <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center transition-all duration-300 group-hover:bg-accent-red group-hover:text-white group-hover:translate-x-1 group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
-                    <Play fill="currentColor" size={18} className="ml-0.5" aria-hidden="true" />
-                  </div>
-                </button>
-              )}
-              
-              <button 
-                onClick={handleListToggle}
-                className={`group flex items-center gap-4 pl-6 pr-2 py-2 rounded-full font-bold transition-all duration-300 border active:scale-95
-                  ${isSaved 
-                    ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' 
-                    : 'glass-panel text-white hover:bg-white/10 hover:border-white/20'
-                  }`}
-                title={isSaved ? "Remove from List" : "Add to List"}
-              >
-                <span className="text-sm uppercase tracking-wide group-hover:text-white transition-colors duration-300">{isSaved ? 'Saved' : 'My List'}</span>
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300
-                  ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/40' : 'bg-white/5 group-hover:bg-white/20'}`}>
-                  {isSaved ? <Check size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
-                </div>
-              </button>
-
-              {trailerKey && (
-                <button
-                  type="button"
-                  onClick={() => setIsTrailerOpen(true)}
-                  className="group flex items-center gap-4 rounded-full border border-white/15 bg-white/5 pl-5 pr-2 py-2 text-white backdrop-blur-md transition-all duration-300 hover:border-accent-red/60 hover:bg-white/10 active:scale-95"
-                >
-                  <span className="text-sm font-bold uppercase tracking-wide group-hover:text-accent-red transition-colors duration-300">Trailer</span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 group-hover:bg-accent-red">
-                    <Clapperboard size={17} aria-hidden="true" />
-                  </span>
-                </button>
-              )}
-            </div>
-
             {/* Overview */}
             <div className="mb-4 animate-slide-up opacity-0" style={{ animationDelay: '350ms', animationFillMode: 'both' }}>
               <h3 className="text-lg font-bold text-white mb-3 tracking-wide">Overview</h3>
               <p className="text-zinc-400 leading-normal text-base font-medium max-w-3xl">
                 {overview || "No overview available."}
               </p>
+            </div>
+
+            <NextEpisodeNotice episode={nextEpisode} align="left" />
+
+            {/* Island Actions */}
+            <div className="mt-8 mb-12 flex flex-wrap items-center justify-center gap-4 animate-slide-up opacity-0 md:justify-start" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
+              {playUrl ? (
+                <Link href={playUrl}>
+                  <div className="group flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-black transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:bg-zinc-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] active:scale-95">
+                    <span className="text-sm uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Play Now</span>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-accent-red group-hover:text-white group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
+                      <Play fill="currentColor" size={18} className="ml-0.5" aria-hidden="true" />
+                    </div>
+                  </div>
+                </Link>
+              ) : (
+                <button onClick={onPlay} className="group flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-black transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:bg-zinc-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] active:scale-95">
+                  <span className="text-sm uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Play Now</span>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-accent-red group-hover:text-white">
+                    <Play fill="currentColor" size={18} className="ml-0.5" aria-hidden="true" />
+                  </div>
+                </button>
+              )}
+              <button onClick={handleListToggle} className={`group flex items-center gap-4 rounded-full py-2 pl-6 pr-2 font-bold transition-all duration-300 border active:scale-95 ${isSaved ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' : 'glass-panel text-white hover:bg-white/10 hover:border-white/20'}`} title={isSaved ? "Remove from List" : "Add to List"}>
+                <span className="text-sm uppercase tracking-wide transition-colors duration-300 group-hover:text-white">{isSaved ? 'Saved' : 'My List'}</span>
+                <div className={`flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/40' : 'bg-white/5 group-hover:bg-white/20'}`}>
+                  {isSaved ? <Check size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
+                </div>
+              </button>
+              {trailerKey && (
+                <button type="button" onClick={() => setIsTrailerOpen(true)} className="group flex items-center gap-4 rounded-full border border-white/15 bg-white/5 py-2 pl-5 pr-2 text-white backdrop-blur-md transition-all duration-300 hover:border-accent-red/60 hover:bg-white/10 active:scale-95">
+                  <span className="text-sm font-bold uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Trailer</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 group-hover:bg-accent-red">
+                    <Clapperboard size={17} aria-hidden="true" />
+                  </span>
+                </button>
+              )}
             </div>
 
             {availabilityNotice && (

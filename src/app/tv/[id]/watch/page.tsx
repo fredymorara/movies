@@ -104,6 +104,7 @@ export default function TVPage() {
                 episode={activeEpisode}
                 title={tvShow.name}
                 posterPath={tvShow.poster_path}
+                nextEpisode={tvShow.next_episode_to_air}
               />
             </div>
             
@@ -116,7 +117,6 @@ export default function TVPage() {
                 {tvShow.overview}
               </p>
             </div>
-
             {/* Comments on Desktop */}
             <div className="hidden xl:block">
               <CommentsSection
@@ -147,13 +147,13 @@ export default function TVPage() {
 
               {/* Episode List Body */}
               <div className="p-4 max-h-175 overflow-y-auto custom-scrollbar">
+                <h2 className="mb-4 text-lg font-outfit font-bold text-white">
+                  Episodes
+                </h2>
                 {(() => {
                   if (isLoadingSeason) {
                     return (
                       <div className="space-y-4">
-                        <h2 className="text-xl font-outfit font-bold text-white mb-6 pl-4 border-l-4 border-accent-red">
-                          Episodes
-                        </h2>
                         <SkeletonEpisode />
                         <SkeletonEpisode />
                         <SkeletonEpisode />
