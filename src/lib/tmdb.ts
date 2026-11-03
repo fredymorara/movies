@@ -96,15 +96,6 @@ export async function getTVOnTheAir(
   });
 }
 
-/** Get TV shows airing today. */
-export async function getTVAiringToday(
-  page: number = 1
-): Promise<TMDBPaginatedResponse<TVShow>> {
-  return tmdbFetch<TMDBPaginatedResponse<TVShow>>('/tv/airing_today', {
-    page: String(page),
-  });
-}
-
 /** Get a single TV season with its episode air dates. */
 export async function getTVSeasonDetails(
   id: number,

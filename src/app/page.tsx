@@ -67,17 +67,8 @@ const isStrictlySafeForMainPage = (
 
 export default async function Home() {
   // Fetch data directly on the server in parallel
-  const [
-    , // unused trendingDay
-    trendingWeek,
-    , // unused popularMovies
-    popularTv,
-    topRatedMovies,
-    topRatedTv,
-  ] = await Promise.all([
-    getTrending('all', 'day'),
+  const [trendingWeek, popularTv, topRatedMovies, topRatedTv] = await Promise.all([
     getTrending('all', 'week'),
-    getPopular('movie'),
     getPopular('tv'),
     getTopRated('movie'),
     getTopRated('tv'),
