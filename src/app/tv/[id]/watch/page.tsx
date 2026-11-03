@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import { useState } from 'react';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useTVDetails, useTVSeasonDetails } from '@/hooks/useTMDB';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -19,26 +19,25 @@ import { MediaItem } from '@/lib/tmdb-types';
 
 export default function TVPage() {
   const params = useParams();
+  const searchParams = useSearchParams();
   const id = Number(params.id);
+  const requestedSeason = Number(searchParams.get('season'));
+  const requestedEpisode = Number(searchParams.get('episode'));
 
-  const [selectedSeason, setSelectedSeason] = useState<number>(1);
-  const [activeEpisode, setActiveEpisode] = useState<number>(1);
+  const [selectedSeason, setSelectedSeason] = useState<number>(
+    Number.isInteger(requestedSeason) && requestedSeason > 0 ? requestedSeason : 1,
+  );
+  const [activeEpisode, setActiveEpisode] = useState<number>(
+    Number.isInteger(requestedEpisode) && requestedEpisode > 0 ? requestedEpisode : 1,
+  );
 
   const { data: tvShow, isLoading: isLoadingTV, error: errorTV } = useTVDetails(id);
-  const { data: seasonData, isLoading: isLoadingSeason } = useTVSeasonDetails(id, selectedSeason);
-
-  // Set initial selected season when tv details load
-  useEffect(() => {
-    if (tvShow?.seasons) {
-      // Find the first valid season (usually season 1, skip season 0 specials if possible)
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const validSeason = tvShow.seasons.find((s: any) => s.season_number > 0) || tvShow.seasons[0];
-      if (validSeason) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setSelectedSeason(validSeason.season_number);
-      }
-    }
-  }, [tvShow]);
+  const firstAvailableSeason = tvShow?.seasons?.find((season) => season.season_number > 0)
+    || tvShow?.seasons?.[0];
+  const effectiveSeason = requestedSeason > 0
+    ? selectedSeason
+    : firstAvailableSeason?.season_number || selectedSeason;
+  const { data: seasonData, isLoading: isLoadingSeason } = useTVSeasonDetails(id, effectiveSeason);
 
   const handlePlayEpisode = (episodeNumber: number) => {
     setActiveEpisode(episodeNumber);
@@ -100,7 +99,7 @@ export default function TVPage() {
               <VideoPlayer
                 mediaType="tv"
                 tmdbId={tvShow.id}
-                season={selectedSeason}
+                season={effectiveSeason}
                 episode={activeEpisode}
                 title={tvShow.name}
                 posterPath={tvShow.poster_path}
@@ -122,7 +121,7 @@ export default function TVPage() {
               <CommentsSection
                 tmdbId={tvShow.id}
                 mediaType="tv"
-                season={selectedSeason}
+                season={effectiveSeason}
                 episode={activeEpisode}
               />
             </div>
@@ -136,7 +135,7 @@ export default function TVPage() {
                 {tvShow.seasons && (
                   <SeasonSelector 
                     seasons={tvShow.seasons} 
-                    selectedSeason={selectedSeason} 
+                    selectedSeason={effectiveSeason}
                     onSelectSeason={(num) => {
                       setSelectedSeason(num);
                       setActiveEpisode(1);
@@ -180,7 +179,7 @@ export default function TVPage() {
             <CommentsSection
               tmdbId={tvShow.id}
               mediaType="tv"
-              season={selectedSeason}
+              season={effectiveSeason}
               episode={activeEpisode}
             />
           </div>

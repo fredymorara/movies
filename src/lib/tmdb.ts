@@ -5,6 +5,7 @@ import type {
   MediaItem,
   MovieDetails,
   TVShowDetails,
+  SeasonDetails,
 } from './tmdb-types';
 
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -86,6 +87,34 @@ export async function getPopular(
   );
 }
 
+/** Get TV shows with episodes airing soon. */
+export async function getTVOnTheAir(
+  page: number = 1
+): Promise<TMDBPaginatedResponse<TVShow>> {
+  return tmdbFetch<TMDBPaginatedResponse<TVShow>>('/tv/on_the_air', {
+    page: String(page),
+  });
+}
+
+/** Get TV shows airing today. */
+export async function getTVAiringToday(
+  page: number = 1
+): Promise<TMDBPaginatedResponse<TVShow>> {
+  return tmdbFetch<TMDBPaginatedResponse<TVShow>>('/tv/airing_today', {
+    page: String(page),
+  });
+}
+
+/** Get a single TV season with its episode air dates. */
+export async function getTVSeasonDetails(
+  id: number,
+  seasonNumber: number
+) {
+  return tmdbFetch<SeasonDetails>(
+    `/tv/${id}/season/${seasonNumber}`,
+  );
+}
+
 /** Get top-rated movies or TV shows. */
 export async function getTopRated(
   mediaType: 'movie' | 'tv',
@@ -112,5 +141,3 @@ export async function getTVDetails(id: number): Promise<TVShowDetails> {
     append_to_response: 'credits,videos,similar,recommendations',
   });
 }
-
-

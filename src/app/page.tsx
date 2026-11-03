@@ -1,6 +1,6 @@
 import { 
   getTrending, 
-  getPopular, 
+  getPopular,
   getTopRated
 } from '@/lib/tmdb';
 import { HeroSection } from '@/components/HeroSection';
