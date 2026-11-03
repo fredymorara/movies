@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { Play, Maximize } from "lucide-react";
+import React, { useState } from "react";
+import { Play } from "lucide-react";
 import { availableAdapters } from "@/lib/player-adapters";
 import { NextEpisodeNotice } from "@/components/NextEpisodeNotice";
 import type { NextEpisode } from "@/lib/tmdb-types";
@@ -28,8 +28,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [selectedAdapter, setSelectedAdapter] = useState(() =>
     availableAdapters[0],
   );
-  const containerRef = useRef<HTMLDivElement>(null);
-
   const embedUrl = React.useMemo(() => {
     return selectedAdapter.getEmbedUrl({
       mediaType,
@@ -47,28 +45,13 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     <div className="relative z-50 w-full mt-6 animate-fade-in flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
       <div className="flex-1 w-full">
         <div className="flex flex-col gap-2 mb-4">
-          <div className="flex items-center justify-between w-full">
+          <div className="flex items-center w-full">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
               <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">
                 Available Servers
               </span>
             </div>
-            {isPlaying && (
-              <button
-                onClick={() => {
-                  const iframe = containerRef.current?.querySelector('iframe');
-                  if (!document.fullscreenElement) {
-                    iframe?.requestFullscreen?.().catch(console.error);
-                  }
-                }}
-                className="flex items-center gap-2 rounded-full border border-white/10 bg-[#111111] px-4 py-2 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red"
-                title="Fullscreen"
-              >
-                <Maximize size={14} />
-                <span className="text-xs font-bold tracking-wider uppercase">Fullscreen</span>
-              </button>
-            )}
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -168,7 +151,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div className="w-full animate-fade-in">
       <div
-        ref={containerRef}
         className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border border-accent-red/20 shadow-[0_0_15px_rgba(239,68,68,0.1)] transition-all duration-700 ease-spring hover:shadow-[0_0_25px_rgba(239,68,68,0.25)] hover:border-accent-red/50 mb-8"
       >
         <iframe
