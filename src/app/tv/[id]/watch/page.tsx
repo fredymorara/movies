@@ -25,7 +25,7 @@ export default function TVPage() {
   const requestedEpisode = Number(searchParams.get('episode'));
 
   const [selectedSeason, setSelectedSeason] = useState<number>(
-    Number.isInteger(requestedSeason) && requestedSeason > 0 ? requestedSeason : 1,
+    Number.isInteger(requestedSeason) && requestedSeason > 0 ? requestedSeason : 0,
   );
   const [activeEpisode, setActiveEpisode] = useState<number>(
     Number.isInteger(requestedEpisode) && requestedEpisode > 0 ? requestedEpisode : 1,
@@ -34,9 +34,9 @@ export default function TVPage() {
   const { data: tvShow, isLoading: isLoadingTV, error: errorTV } = useTVDetails(id);
   const firstAvailableSeason = tvShow?.seasons?.find((season) => season.season_number > 0)
     || tvShow?.seasons?.[0];
-  const effectiveSeason = requestedSeason > 0
+  const effectiveSeason = selectedSeason > 0
     ? selectedSeason
-    : firstAvailableSeason?.season_number || selectedSeason;
+    : firstAvailableSeason?.season_number || 1;
   const { data: seasonData, isLoading: isLoadingSeason } = useTVSeasonDetails(id, effectiveSeason);
 
   const handlePlayEpisode = (episodeNumber: number) => {
