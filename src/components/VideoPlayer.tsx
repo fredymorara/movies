@@ -2,10 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { Play, Maximize } from "lucide-react";
-import {
-  availableAdapters,
-  activeAdapter as defaultAdapter,
-} from "@/lib/player-adapters";
+import { availableAdapters } from "@/lib/player-adapters";
 
 interface VideoPlayerProps {
   mediaType: "movie" | "tv";
@@ -24,40 +21,23 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   title,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const filteredAdapters = availableAdapters;
   const [selectedAdapter, setSelectedAdapter] = useState(() =>
-    filteredAdapters.length > 0 ? filteredAdapters[0] : defaultAdapter,
+    availableAdapters[0],
   );
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const [autoPlay] = useState(true);
-  const [autoSkip] = useState(true);
-
-  // Calculate the embed URL
   const embedUrl = React.useMemo(() => {
     return selectedAdapter.getEmbedUrl({
       mediaType,
       tmdbId,
       season,
       episode,
-      autoPlay,
-      autoSkip,
+      autoPlay: true,
+      autoSkip: true,
     });
-  }, [
-    selectedAdapter,
-    mediaType,
-    tmdbId,
-    season,
-    episode,
-    autoPlay,
-    autoSkip,
-  ]);
+  }, [selectedAdapter, mediaType, tmdbId, season, episode]);
 
   const isPlaceholder = !embedUrl || selectedAdapter.name === "placeholder";
-
-  const handleSettingToggle = (setter: () => void) => {
-    setter();
-  };
 
   const renderSourceSelector = () => (
     <div className="relative z-50 w-full mt-6 animate-fade-in flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
@@ -88,15 +68,13 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
-          {filteredAdapters.map((adapter, index) => {
+          {availableAdapters.map((adapter, index) => {
             const isActive = selectedAdapter.name === adapter.name;
             const display = adapter.displayName || `Server ${index + 1}`;
             return (
               <button
                 key={adapter.name}
-                onClick={() =>
-                  handleSettingToggle(() => setSelectedAdapter(adapter))
-                }
+                onClick={() => setSelectedAdapter(adapter)}
                 className={`group min-w-35 flex items-center justify-between px-5 py-3.5 rounded-xl transition-all duration-300 border ${
                   isActive
                     ? "bg-accent-red/10 border-accent-red text-white shadow-[0_0_20px_rgba(239,68,68,0.2)]"

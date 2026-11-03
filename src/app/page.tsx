@@ -1,15 +1,11 @@
 import { 
   getTrending, 
   getPopular, 
-  getTopRated,
-  getMovieDetails,
-  getTVDetails
+  getTopRated
 } from '@/lib/tmdb';
-import { getVidsrcRuLatestEpisodes, type VidsrcRuItem } from '@/lib/vidsrc-ru';
 import { HeroSection } from '@/components/HeroSection';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
-import { StaggeredGrid } from '@/components/StaggeredGrid';
 import { MediaItem } from '@/lib/tmdb-types';
 
 import type { Metadata } from 'next';
@@ -49,47 +45,6 @@ const isStrictlySafeForMainPage = (item: Partial<MediaItem> & { adult?: boolean;
   return true;
 };
 
-async function hydrateVidsrcRuItems(vidsrcItems: VidsrcRuItem[], mediaType: 'movie' | 'tv') {
-  if (!vidsrcItems || !Array.isArray(vidsrcItems) || vidsrcItems.length === 0) return { results: [] };
-  
-  // Deduplicate items by tmdb_id to avoid React key collisions
-  const uniqueItems = [];
-  const seenIds = new Set();
-  for (const item of vidsrcItems) {
-    const tmdbIdRaw = item.tmdb_id;
-    if (tmdbIdRaw && !seenIds.has(tmdbIdRaw)) {
-      seenIds.add(tmdbIdRaw);
-      uniqueItems.push(item);
-    }
-  }
-
-  // Try to hydrate up to 35 unique items (to account for filtered adult/no-poster items)
-  const hydrated = await Promise.all(
-    uniqueItems.slice(0, 35).map(async (item) => {
-      try {
-        const tmdbIdRaw = item.tmdb_id;
-        const tmdbId = Number(tmdbIdRaw);
-        if (!tmdbId || isNaN(tmdbId)) return null;
-
-        if (mediaType === 'movie') {
-          const details = await getMovieDetails(tmdbId);
-          if (!details.poster_path || !isStrictlySafeForMainPage(details)) return null;
-          return { ...details, media_type: 'movie' };
-        } else {
-          const details = await getTVDetails(tmdbId);
-          if (!details.poster_path || !isStrictlySafeForMainPage(details)) return null;
-          return { ...details, media_type: 'tv' };
-        }
-      } catch {
-        return null; // Ignore errors for individual items
-      }
-    })
-  );
-  
-  // Return exactly 24 valid items to perfectly fill responsive grids
-  return { results: hydrated.filter(Boolean).slice(0, 24) as MediaItem[] };
-}
-
 export default async function Home() {
   // Fetch data directly on the server in parallel
   const [
@@ -99,9 +54,6 @@ export default async function Home() {
     popularTv,
     topRatedMovies,
     topRatedTv,
-    , // rawRuMovies (removed)
-    , // rawRuTvShows (removed)
-    rawRuEpisodes,
   ] = await Promise.all([
     getTrending('all', 'day'),
     getTrending('all', 'week'),
@@ -109,20 +61,6 @@ export default async function Home() {
     getPopular('tv'),
     getTopRated('movie'),
     getTopRated('tv'),
-    Promise.resolve([]), // rawRuMovies (removed)
-    Promise.resolve([]), // rawRuTvShows (removed)
-    getVidsrcRuLatestEpisodes().catch(() => []),
-  ]);
-
-  // Hydrate Vidsrc.ru Items
-  const [
-    , // ruMovies (removed)
-    , // ruTvShows (removed)
-    ruEpisodes
-  ] = await Promise.all([
-    Promise.resolve({ results: [] }),
-    Promise.resolve({ results: [] }),
-    hydrateVidsrcRuItems(rawRuEpisodes, 'tv'),
   ]);
 
   // Apply the strict filter to TMDB arrays
@@ -202,14 +140,6 @@ export default async function Home() {
 
         {/* --- STAGGERED GRIDS --- */}
 
-
-
-        {/* Vidsrc.ru Latest Episodes */}
-        {ruEpisodes?.results && ruEpisodes.results.length > 0 && (
-          <div className="animate-slide-up" style={{ animationDelay: '440ms', animationFillMode: 'both' }}>
-            <StaggeredGrid items={ruEpisodes.results} title="Latest Episodes" />
-          </div>
-        )}
       </div>
     </div>
   );
