@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Track current and upcoming TV episodes.',
 };
 
-export const revalidate = 1800;
+export const revalidate = 21600;
 
 export default async function CalendarPage() {
   const [entries, dateKeys] = await Promise.all([

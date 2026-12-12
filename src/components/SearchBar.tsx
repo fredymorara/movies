@@ -26,12 +26,16 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedQuery(query);
-    }, 300);
+    }, 400);
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Fetch suggestions conditionally
-  const { data: tmdbData, isLoading } = useSearchMulti(debouncedQuery, 1, true);
+  // Fetch suggestions conditionally (only when at least 2 characters are typed)
+  const { data: tmdbData, isLoading } = useSearchMulti(
+    debouncedQuery,
+    1,
+    debouncedQuery.trim().length >= 2
+  );
 
   const suggestions = tmdbData?.results?.slice(0, 5) || [];
 

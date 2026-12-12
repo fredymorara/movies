@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import { getMovieDetails, getImageUrl } from '@/lib/tmdb';
 
+export const revalidate = 21600;
+
 
 export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const params = await props.params;

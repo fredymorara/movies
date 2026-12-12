@@ -21,6 +21,25 @@ export interface Genre {
   name: string;
 }
 
+export interface ReleaseDate {
+  certification: string;
+  descriptors: string[];
+  iso_639_1: string;
+  note: string;
+  release_date: string;
+  type: number;
+}
+
+export interface ReleaseDatesResult {
+  iso_3166_1: string;
+  release_dates: ReleaseDate[];
+}
+
+export interface ReleaseDatesResponse {
+  id: number;
+  results: ReleaseDatesResult[];
+}
+
 interface MovieDetail {
   id: number;
   title: string;
@@ -40,6 +59,7 @@ interface MovieDetail {
   videos?: { results: Video[] };
   similar?: { results: MediaItem[] };
   recommendations?: { results: MediaItem[] };
+  release_dates?: { results: ReleaseDatesResult[] };
 }
 
 interface TVDetail {
@@ -64,6 +84,7 @@ interface TVDetail {
   videos?: { results: Video[] };
   similar?: { results: MediaItem[] };
   recommendations?: { results: MediaItem[] };
+  release_dates?: { results: ReleaseDatesResult[] };
 }
 
 export interface NextEpisode {

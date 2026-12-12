@@ -10,7 +10,6 @@ import { SearchBar } from './SearchBar';
 import { Logo } from './Logo';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from './AuthModal';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -111,30 +110,26 @@ const Navbar = () => {
               {/* User Menu Desktop */}
               <div className="hidden lg:block relative">
                 {user ? (
-                  <motion.button 
+                  <button
                     aria-expanded={userMenuOpen}
                     aria-haspopup="menu"
                     aria-label="User menu"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="w-10 h-10 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center overflow-hidden hover:border-white/30 transition-colors shadow-inner"
+                    className="w-10 h-10 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center overflow-hidden hover:border-white/30 hover:scale-105 active:scale-95 transition-all shadow-inner"
                   >
                     {user.avatarUrl ? (
                       <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
                     ) : (
                       <span className="font-bold text-white text-sm">{user.name.charAt(0).toUpperCase()}</span>
                     )}
-                  </motion.button>
+                  </button>
                 ) : (
-                  <motion.button 
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                  <button
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="px-5 py-2 bg-accent-red hover:bg-accent-red/80 text-white text-sm font-bold rounded-full transition-colors shadow-[0_0_15px_rgba(239,68,68,0.3)] whitespace-nowrap"
+                    className="px-5 py-2 bg-accent-red hover:bg-accent-red/80 text-white text-sm font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(239,68,68,0.3)] whitespace-nowrap"
                   >
                     Sign In
-                  </motion.button>
+                  </button>
                 )}
                 
                 {/* Dropdown Menu */}
@@ -184,104 +179,77 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Search Dropdown */}
-      <AnimatePresence>
-        {mobileSearchOpen && !mobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className={`fixed left-4 right-4 z-40 lg:hidden ${isScrolled ? 'top-19' : 'top-25'}`}
-          >
-            <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {mobileSearchOpen && !mobileMenuOpen && (
+        <div
+          className={`fixed left-4 right-4 z-40 lg:hidden animate-fade-in ${isScrolled ? 'top-19' : 'top-25'}`}
+        >
+          <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
+        </div>
+      )}
 
       {/* Mobile Menu Fullscreen Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15, ease: "easeInOut" }}
-            className="fixed inset-0 bg-bg-primary z-40 flex flex-col pt-28 px-8 overflow-y-auto pb-12"
-          >
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.05 }}
-              className="mb-8"
-            >
-              <SearchBar variant="page" onClose={() => setMobileMenuOpen(false)} />
-            </motion.div>
-            
-            <div className="flex flex-col items-center space-y-6 flex-1 text-center">
-              {navLinks.map((link, index) => {
-                const isExternal = link.href.startsWith('http');
-                return (
-                  <motion.div
-                    key={link.name}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, delay: 0.08 + index * 0.04 }}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-bg-primary z-40 flex flex-col pt-28 px-8 overflow-y-auto pb-12 animate-fade-in"
+        >
+          <div className="mb-8 animate-slide-up">
+            <SearchBar variant="page" onClose={() => setMobileMenuOpen(false)} />
+          </div>
+          
+          <div className="flex flex-col items-center space-y-6 flex-1 text-center">
+            {navLinks.map((link) => {
+              const isExternal = link.href.startsWith('http');
+              return (
+                <div key={link.name}>
+                  <Link 
+                    href={link.href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
                   >
-                    <Link 
-                      href={link.href}
-                      target={isExternal ? "_blank" : undefined}
-                      rel={isExternal ? "noopener noreferrer" : undefined}
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      <span className={`text-3xl font-outfit font-bold tracking-tight transition-colors ${
-                        !isExternal && pathname === link.href ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
-                      }`}>
-                        {link.name}
-                      </span>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* Mobile User Section */}
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.25 }}
-              className="mt-8 pt-8 border-t border-white/10"
-            >
-              {user ? (
-                <div className="flex flex-col items-center space-y-6 text-center">
-                  <div className="flex flex-col items-center gap-4 mb-2">
-                    <div className="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden border border-white/10 shrink-0">
-                      {user.avatarUrl ? (
-                        <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
-                      ) : (
-                        <span className="font-bold text-white text-xl">{user.name.charAt(0).toUpperCase()}</span>
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-white font-bold text-lg truncate">{user.name}</p>
-                      <p className="text-zinc-500 text-sm truncate">{user.email}</p>
-                    </div>
-                  </div>
-                  <Link href="/profile" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>Account Settings</Link>
-                  <Link href="/profile?tab=watchlist" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>My Watchlist</Link>
-                  <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="text-2xl font-outfit font-bold text-accent-red mt-4">Sign Out</button>
+                    <span className={`text-3xl font-outfit font-bold tracking-tight transition-colors ${
+                      !isExternal && pathname === link.href ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
+                    }`}>
+                      {link.name}
+                    </span>
+                  </Link>
                 </div>
-              ) : (
-                <button 
-                  onClick={() => { setMobileMenuOpen(false); setIsAuthModalOpen(true); }} 
-                  className="w-full py-4 bg-accent-red hover:bg-accent-red/80 text-white text-xl font-bold rounded-2xl transition-colors shadow-[0_0_20px_rgba(239,68,68,0.3)]"
-                >
-                  Sign In / Sign Up
-                </button>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              );
+            })}
+          </div>
+
+          {/* Mobile User Section */}
+          <div className="mt-8 pt-8 border-t border-white/10">
+            {user ? (
+              <div className="flex flex-col items-center space-y-6 text-center">
+                <div className="flex flex-col items-center gap-4 mb-2">
+                  <div className="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden border border-white/10 shrink-0">
+                    {user.avatarUrl ? (
+                      <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="font-bold text-white text-xl">{user.name.charAt(0).toUpperCase()}</span>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-white font-bold text-lg truncate">{user.name}</p>
+                    <p className="text-zinc-500 text-sm truncate">{user.email}</p>
+                  </div>
+                </div>
+                <Link href="/profile" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>Account Settings</Link>
+                <Link href="/profile?tab=watchlist" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>My Watchlist</Link>
+                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="text-2xl font-outfit font-bold text-accent-red mt-4">Sign Out</button>
+              </div>
+            ) : (
+              <button 
+                onClick={() => { setMobileMenuOpen(false); setIsAuthModalOpen(true); }} 
+                className="w-full py-4 bg-accent-red hover:bg-accent-red/80 text-white text-xl font-bold rounded-2xl transition-colors shadow-[0_0_20px_rgba(239,68,68,0.3)]"
+              >
+                Sign In / Sign Up
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
     </>

@@ -68,10 +68,10 @@ const isStrictlySafeForMainPage = (
 export default async function Home() {
   // Fetch data directly on the server in parallel
   const [trendingWeek, popularTv, topRatedMovies, topRatedTv] = await Promise.all([
-    getTrending('all', 'week'),
-    getPopular('tv'),
-    getTopRated('movie'),
-    getTopRated('tv'),
+    getTrending('all', 'week').catch(() => null),
+    getPopular('tv').catch(() => null),
+    getTopRated('movie').catch(() => null),
+    getTopRated('tv').catch(() => null),
   ]);
 
   // Apply the strict filter to TMDB arrays

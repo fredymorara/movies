@@ -1,10 +1,7 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { Star } from 'lucide-react';
 import { getImageUrl } from '@/lib/tmdb';
-import { useQueryClient } from '@tanstack/react-query';
 import { CinematicImage } from './CinematicImage';
 
 interface MediaCardProps {
@@ -24,29 +21,14 @@ export const MediaCard: React.FC<MediaCardProps> = ({
   releaseDate,
   mediaType,
 }) => {
-  const queryClient = useQueryClient();
   const year = releaseDate ? releaseDate.substring(0, 4) : '';
   const href = `/${mediaType}/${id}`;
-
-  const handleMouseEnter = () => {
-    // Prefetch the detail page data on hover for instant navigation
-    if (mediaType === 'movie') {
-      queryClient.prefetchQuery({
-        queryKey: ['movie', id],
-      });
-    } else if (mediaType === 'tv') {
-      queryClient.prefetchQuery({
-        queryKey: ['tv', id],
-      });
-    }
-  };
 
   return (
     <Link 
       href={href}
       className="group relative block w-full rounded-lg overflow-hidden bg-bg-secondary transition-colors duration-200 cursor-pointer border border-white/8 hover:border-accent-red/60 focus-within:outline-none focus-within:ring-2 focus-within:ring-accent-red"
       style={{ aspectRatio: '2/3' }}
-      onMouseEnter={handleMouseEnter}
     >
       {/* Poster Image */}
       {posterPath ? (

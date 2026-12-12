@@ -69,23 +69,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
               className={`absolute inset-0 w-full h-full flex flex-col justify-center transition-opacity duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
             >
               
-              {/* Dynamic Ambient Bloom (Hidden on Mobile for Performance) */}
-              {currentItem.backdrop_path && (
-                <div className="hidden md:block absolute inset-0 z-0 overflow-hidden pointer-events-none">
-                  <img
-                    src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-cover scale-[1.2] blur-[80px] opacity-40 mix-blend-screen saturate-[2]"
-                  />
-                </div>
-              )}
-
               {/* Background Image with Ethereal Mask */}
               {currentItem.backdrop_path && (
                 <div className="absolute inset-0 z-0 pointer-events-none">
                   <img
                     src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
                     alt={title || 'Hero'}
+                    loading={index === 0 ? 'eager' : 'lazy'}
                     className={`absolute inset-0 w-full h-full object-cover object-center opacity-80 md:opacity-60 mix-blend-normal md:mix-blend-screen origin-center ${index === currentIndex ? 'animate-ken-burns' : ''}`}
                     draggable={false}
                   />

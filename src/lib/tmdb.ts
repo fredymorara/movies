@@ -6,6 +6,7 @@ import type {
   MovieDetails,
   TVShowDetails,
   SeasonDetails,
+  Genre,
 } from './tmdb-types';
 
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -119,16 +120,28 @@ export async function getTopRated(
 
 
 
-/** Get full movie details with credits, videos, similar, and recommendations. */
+/** Get full movie details with credits, videos, recommendations, and release dates. */
 export async function getMovieDetails(id: number): Promise<MovieDetails> {
   return tmdbFetch<MovieDetails>(`/movie/${id}`, {
-    append_to_response: 'credits,videos,similar,recommendations',
+    append_to_response: 'credits,videos,recommendations,release_dates',
   });
 }
 
-/** Get full TV show details with credits, videos, similar, and recommendations. */
+/** Get full TV show details with credits, videos, and recommendations. */
 export async function getTVDetails(id: number): Promise<TVShowDetails> {
   return tmdbFetch<TVShowDetails>(`/tv/${id}`, {
-    append_to_response: 'credits,videos,similar,recommendations',
+    append_to_response: 'credits,videos,recommendations',
   });
+}
+
+/** Get basic TV show details without extra appended payloads. */
+export async function getTVShowBasic(id: number): Promise<TVShowDetails> {
+  return tmdbFetch<TVShowDetails>(`/tv/${id}`);
+}
+
+/** Get the official TMDB genre list for movies or TV shows. */
+export async function getGenres(
+  mediaType: 'movie' | 'tv'
+): Promise<{ genres: Genre[] }> {
+  return tmdbFetch<{ genres: Genre[] }>(`/genre/${mediaType}/list`);
 }

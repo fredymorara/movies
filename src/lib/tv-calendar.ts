@@ -1,4 +1,4 @@
-import { getTVOnTheAir, getTVSeasonDetails, getTVDetails } from './tmdb';
+import { getTVOnTheAir, getTVSeasonDetails, getTVShowBasic } from './tmdb';
 import type { TVShowDetails } from './tmdb-types';
 
 export interface TVCalendarEntry {
@@ -34,13 +34,19 @@ export async function getTVCalendar(days = 14): Promise<TVCalendarEntry[]> {
   const start = new Date();
   start.setUTCHours(0, 0, 0, 0);
   const end = new Date(start.getTime() + (days - 1) * DAY_IN_MS);
-  const onTheAir = await getTVOnTheAir();
+  let onTheAir;
+  try {
+    onTheAir = await getTVOnTheAir();
+  } catch (error) {
+    console.error('TV calendar: failed to load on_the_air', error);
+    return [];
+  }
 
   const shows = onTheAir.results.slice(0, 16);
   const entries = await Promise.all(
     shows.map(async (candidate) => {
       try {
-        const show = await getTVDetails(candidate.id);
+        const show = await getTVShowBasic(candidate.id);
         const season = latestSeason(show);
         if (!season) return [];
 

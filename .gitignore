@@ -43,3 +43,8 @@ next-env.d.ts
 # agents
 .github/
 .impeccable/
+
+# build and test artifacts
+/server/dist/
+/playwright-report/
+/test-results/

@@ -28,12 +28,23 @@ export async function GET(
   }
 
   try {
+    let revalidateSeconds = 3600;
+    let cacheControl = 'public, max-age=120, s-maxage=3600, stale-while-revalidate=86400';
+
+    if (tmdbPath.startsWith('/genre/')) {
+      revalidateSeconds = 86400;
+      cacheControl = 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800';
+    } else if (tmdbPath.startsWith('/movie/') || tmdbPath.startsWith('/tv/')) {
+      revalidateSeconds = 21600;
+      cacheControl = 'public, max-age=300, s-maxage=21600, stale-while-revalidate=86400';
+    }
+
     const res = await fetch(url.toString(), {
       headers: {
         Authorization: `Bearer ${process.env.TMDB_API_KEY}`,
         'Content-Type': 'application/json',
       },
-      next: { revalidate: 3600 },
+      next: { revalidate: revalidateSeconds },
     });
 
     if (!res.ok) {
@@ -47,7 +58,7 @@ export async function GET(
 
     return NextResponse.json(data, {
       headers: {
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': cacheControl,
       },
     });
   } catch (error) {
