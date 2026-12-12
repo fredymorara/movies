@@ -1,9 +1,37 @@
+import type { Metadata } from 'next';
 import { getMovieDetails } from '@/lib/tmdb';
 import { isMovieAvailableToStream } from '@/lib/tmdb-filter';
 import { MovieWatchView } from '@/components/MovieWatchView';
 import { NotFoundState } from '@/components/NotFoundState';
 
 export const revalidate = 21600;
+
+export async function generateMetadata(props: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id: idParam } = await props.params;
+  const id = Number(idParam);
+
+  let title = 'Watch Movie';
+  if (Number.isInteger(id) && id > 0) {
+    try {
+      const movie = await getMovieDetails(id);
+      if (movie?.title) {
+        title = `Watch ${movie.title}`;
+      }
+    } catch {
+      // Fall back to generic title when TMDB is unavailable
+    }
+  }
+
+  return {
+    title,
+    robots: {
+      index: false,
+      follow: true,
+    },
+  };
+}
 
 export default async function MovieWatchPage(props: {
   params: Promise<{ id: string }>;

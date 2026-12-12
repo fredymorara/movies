@@ -2,10 +2,29 @@ import type { Metadata } from 'next';
 import { Radio } from 'lucide-react';
 import { TVCalendarView } from '@/components/TVCalendarView';
 import { getCalendarDateKeys, getTVCalendar } from '@/lib/tv-calendar';
+import { APP_NAME, DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'TV Calendar',
-  description: 'Track current and upcoming TV episodes.',
+  description: 'Track current and upcoming TV episodes on Flic Movies.',
+  alternates: {
+    canonical: '/calendar',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: APP_NAME,
+    title: 'TV Calendar',
+    description: 'Track current and upcoming TV episodes on Flic Movies.',
+    url: '/calendar',
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TV Calendar',
+    description: 'Track current and upcoming TV episodes on Flic Movies.',
+    images: ['/twitter-image'],
+  },
 };
 
 export const revalidate = 21600;
@@ -17,7 +36,7 @@ export default async function CalendarPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-bg-primary px-4 pb-20 pt-28 md:px-8 md:pt-36">
+    <div className="min-h-screen bg-bg-primary px-4 pb-20 pt-28 md:px-8 md:pt-36">
       <div className="w-full">
         <header className="mb-10 max-w-3xl">
           <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent-red">
@@ -31,6 +50,6 @@ export default async function CalendarPage() {
 
         <TVCalendarView entries={entries} dateKeys={dateKeys} />
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,6 +1,31 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getGenres } from '@/lib/tmdb';
 import type { Genre } from '@/lib/tmdb-types';
+import { APP_NAME, DEFAULT_OG_IMAGE } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  title: 'Browse by Genre',
+  description: 'Explore movies and TV shows by genre on Flic Movies.',
+  alternates: {
+    canonical: '/genres',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: APP_NAME,
+    title: 'Browse by Genre',
+    description: 'Explore movies and TV shows by genre on Flic Movies.',
+    url: '/genres',
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Browse by Genre',
+    description: 'Explore movies and TV shows by genre on Flic Movies.',
+    images: ['/twitter-image'],
+  },
+};
 
 export const revalidate = 86400;
 

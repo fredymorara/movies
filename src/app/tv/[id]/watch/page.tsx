@@ -1,8 +1,36 @@
+import type { Metadata } from 'next';
 import { getTVDetails } from '@/lib/tmdb';
 import { TVWatchView } from '@/components/TVWatchView';
 import { NotFoundState } from '@/components/NotFoundState';
 
 export const revalidate = 21600;
+
+export async function generateMetadata(props: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id: idParam } = await props.params;
+  const id = Number(idParam);
+
+  let title = 'Watch TV Show';
+  if (Number.isInteger(id) && id > 0) {
+    try {
+      const tvShow = await getTVDetails(id);
+      if (tvShow?.name) {
+        title = `Watch ${tvShow.name}`;
+      }
+    } catch {
+      // Fall back to generic title when TMDB is unavailable
+    }
+  }
+
+  return {
+    title,
+    robots: {
+      index: false,
+      follow: true,
+    },
+  };
+}
 
 export default async function TVWatchPage(props: {
   params: Promise<{ id: string }>;

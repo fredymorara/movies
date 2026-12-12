@@ -11,14 +11,8 @@ import { MediaItem } from '@/lib/tmdb-types';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  robots: {
-    index: true,
-    follow: true,
-    nocache: false,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
+  alternates: {
+    canonical: '/',
   },
 };
 

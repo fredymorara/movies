@@ -1,4 +1,5 @@
-import { getTVDetails } from '@/lib/tmdb';
+import { getTVDetails, getImageUrl } from '@/lib/tmdb';
+import { SITE_URL, serializeJsonLd } from '@/lib/seo';
 import { DetailHero } from '@/components/DetailHero';
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
@@ -38,8 +39,37 @@ export default async function TVPage(props: { params: Promise<{ id: string }> })
       (video) => video.site === 'YouTube' && video.type === 'Teaser'
     )?.key;
 
+  const voteCount =
+    'vote_count' in tvShow && typeof tvShow.vote_count === 'number' ? tvShow.vote_count : 0;
+  const tvJsonLd: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'TVSeries',
+    name: tvShow.name,
+    description: tvShow.overview || `Watch ${tvShow.name} on Flic Movies`,
+    url: `${SITE_URL}/tv/${id}`,
+    ...(tvShow.poster_path || tvShow.backdrop_path
+      ? { image: getImageUrl(tvShow.backdrop_path || tvShow.poster_path, 'w1280') }
+      : {}),
+    ...(tvShow.first_air_date ? { datePublished: tvShow.first_air_date } : {}),
+    ...(tvShow.genres?.length ? { genre: tvShow.genres.map((g) => g.name) } : {}),
+    ...(tvShow.vote_average > 0 && voteCount > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: Number(tvShow.vote_average.toFixed(1)),
+            bestRating: 10,
+            ratingCount: voteCount,
+          },
+        }
+      : {}),
+  };
+
   return (
     <div className="min-h-screen pb-12 animate-fade-in">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(tvJsonLd) }}
+      />
       <DetailHero
         id={tvShow.id}
         title={tvShow.name}

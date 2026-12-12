@@ -1,4 +1,5 @@
-import { getMovieDetails } from '@/lib/tmdb';
+import { getMovieDetails, getImageUrl } from '@/lib/tmdb';
+import { SITE_URL, serializeJsonLd } from '@/lib/seo';
 import { isMovieAvailableToStream } from '@/lib/tmdb-filter';
 import { DetailHero } from '@/components/DetailHero';
 import { CastCarousel } from '@/components/CastCarousel';
@@ -41,8 +42,37 @@ export default async function MoviePage(props: { params: Promise<{ id: string }>
       (video) => video.site === 'YouTube' && video.type === 'Teaser'
     )?.key;
 
+  const voteCount =
+    'vote_count' in movie && typeof movie.vote_count === 'number' ? movie.vote_count : 0;
+  const movieJsonLd: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Movie',
+    name: movie.title,
+    description: movie.overview || `Watch ${movie.title} on Flic Movies`,
+    url: `${SITE_URL}/movie/${id}`,
+    ...(movie.poster_path || movie.backdrop_path
+      ? { image: getImageUrl(movie.backdrop_path || movie.poster_path, 'w1280') }
+      : {}),
+    ...(movie.release_date ? { datePublished: movie.release_date } : {}),
+    ...(movie.genres?.length ? { genre: movie.genres.map((g) => g.name) } : {}),
+    ...(movie.vote_average > 0 && voteCount > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: Number(movie.vote_average.toFixed(1)),
+            bestRating: 10,
+            ratingCount: voteCount,
+          },
+        }
+      : {}),
+  };
+
   return (
     <div className="min-h-screen pb-12 animate-fade-in">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(movieJsonLd) }}
+      />
       <DetailHero
         id={movie.id}
         title={movie.title}

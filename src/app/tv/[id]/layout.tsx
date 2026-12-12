@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { getTVDetails, getImageUrl } from '@/lib/tmdb';
+import { APP_NAME } from '@/lib/seo';
 
 export const revalidate = 21600;
 
@@ -9,23 +10,40 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
   const params = await props.params;
   const id = Number(params.id);
 
+  if (!Number.isInteger(id) || id <= 0) {
+    return {
+      title: 'TV Show Not Found',
+      robots: { index: false, follow: false },
+    };
+  }
+
   try {
     const tvShow = await getTVDetails(id);
-    
+
     if (!tvShow) {
-      return { title: 'TV Show Not Found' };
+      return {
+        title: 'TV Show Not Found',
+        robots: { index: false, follow: false },
+      };
     }
 
     const imageUrl = getImageUrl(tvShow.backdrop_path || tvShow.poster_path, 'w1280');
     const title = tvShow.name || 'TV Show';
     const description = tvShow.overview || `Watch ${title} on Flic Movies`;
+    const canonicalPath = `/tv/${id}`;
 
     return {
       title,
       description,
+      alternates: {
+        canonical: canonicalPath,
+      },
       openGraph: {
         title,
         description,
+        url: canonicalPath,
+        siteName: APP_NAME,
+        locale: 'en_US',
         type: 'video.tv_show',
         images: [
           {
@@ -44,7 +62,10 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
       },
     };
   } catch {
-    return { title: 'TV Show Details' };
+    return {
+      title: 'TV Show Details',
+      alternates: { canonical: `/tv/${id}` },
+    };
   }
 }
 
