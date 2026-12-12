@@ -10,9 +10,27 @@ interface ContentRowProps {
 
 export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
   const rowRef = useRef<HTMLDivElement>(null);
-  const rafRef = useRef<number | null>(null);
+  const scrollRafRef = useRef<number | null>(null);
+  const glideRafRef = useRef<number | null>(null);
+  const dragStateRef = useRef({
+    active: false,
+    startX: 0,
+    startScrollLeft: 0,
+    lastX: 0,
+    lastTime: 0,
+    velocity: 0,
+    didDrag: false,
+  });
+  const [isDragging, setIsDragging] = useState(false);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(true);
+
+  const stopGlide = useCallback(() => {
+    if (glideRafRef.current !== null) {
+      window.cancelAnimationFrame(glideRafRef.current);
+      glideRafRef.current = null;
+    }
+  }, []);
 
   const updateScrollArrows = useCallback(() => {
     const el = rowRef.current;
@@ -25,9 +43,9 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
   }, []);
 
   const handleScroll = useCallback(() => {
-    if (rafRef.current !== null) return;
-    rafRef.current = window.requestAnimationFrame(() => {
-      rafRef.current = null;
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
       updateScrollArrows();
     });
   }, [updateScrollArrows]);
@@ -37,22 +55,159 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
     window.addEventListener('resize', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('resize', handleScroll);
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+      stopGlide();
+    };
+  }, [children, handleScroll, stopGlide, updateScrollArrows]);
+
+  /** Smoothly animate horizontal scroll using rAF locked to display refresh rate (60/120fps). */
+  const glideTo = useCallback((targetLeft: number, duration = 420) => {
+    const el = rowRef.current;
+    if (!el) return;
+    stopGlide();
+
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    const clampedTarget = Math.max(0, Math.min(maxScroll, targetLeft));
+    const startLeft = el.scrollLeft;
+    const distance = clampedTarget - startLeft;
+
+    if (Math.abs(distance) < 1) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.scrollLeft = clampedTarget;
+      return;
+    }
+
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.scrollLeft = startLeft + distance * eased;
+
+      if (progress < 1) {
+        glideRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        glideRafRef.current = null;
       }
     };
-  }, [children, handleScroll, updateScrollArrows]);
+
+    glideRafRef.current = window.requestAnimationFrame(step);
+  }, [stopGlide]);
+
+  /** Decay mouse-drag velocity smoothly across any refresh rate (60Hz / 120Hz / 144Hz). */
+  const startMomentumGlide = useCallback((initialVelocity: number) => {
+    const el = rowRef.current;
+    if (!el || Math.abs(initialVelocity) < 0.08) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    stopGlide();
+    let velocity = initialVelocity;
+    let lastTime = performance.now();
+
+    const step = (now: number) => {
+      const dt = Math.min(32, now - lastTime);
+      lastTime = now;
+
+      el.scrollLeft += velocity * dt;
+      velocity *= Math.pow(0.94, dt / 16.667);
+
+      const atEdge = el.scrollLeft <= 0 || el.scrollLeft >= el.scrollWidth - el.clientWidth;
+      if (Math.abs(velocity) > 0.04 && !atEdge) {
+        glideRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        glideRafRef.current = null;
+      }
+    };
+
+    glideRafRef.current = window.requestAnimationFrame(step);
+  }, [stopGlide]);
 
   const scroll = (direction: 'left' | 'right') => {
-    if (!rowRef.current) return;
-    const { clientWidth } = rowRef.current;
-    const scrollAmount = direction === 'left' ? -clientWidth + 100 : clientWidth - 100;
-    rowRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    const el = rowRef.current;
+    if (!el) return;
+    const scrollAmount = direction === 'left' ? -(el.clientWidth - 100) : el.clientWidth - 100;
+    glideTo(el.scrollLeft + scrollAmount);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Only use custom drag-glide for mouse; let touch/pen use native hardware momentum.
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const el = rowRef.current;
+    if (!el) return;
+
+    stopGlide();
+    const now = performance.now();
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+      lastX: e.clientX,
+      lastTime: now,
+      velocity: 0,
+      didDrag: false,
+    };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    const el = rowRef.current;
+    if (!drag.active || !el) return;
+
+    const dx = e.clientX - drag.startX;
+    if (!drag.didDrag && Math.abs(dx) > 5) {
+      drag.didDrag = true;
+      setIsDragging(true);
+      el.setPointerCapture(e.pointerId);
+    }
+    if (!drag.didDrag) return;
+
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.lastTime);
+    const instantVelocity = (drag.lastX - e.clientX) / dt;
+    // Exponential moving average smooths noisy mouse polling into a steady release velocity.
+    drag.velocity = drag.velocity * 0.65 + instantVelocity * 0.35;
+    drag.lastX = e.clientX;
+    drag.lastTime = now;
+
+    el.scrollLeft = drag.startScrollLeft - dx;
+  };
+
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag.active) return;
+    drag.active = false;
+
+    const el = rowRef.current;
+    if (el && el.hasPointerCapture(e.pointerId)) {
+      el.releasePointerCapture(e.pointerId);
+    }
+
+    if (drag.didDrag) {
+      setIsDragging(false);
+      // Only coast if the pointer was still moving recently (< 60ms before release).
+      if (performance.now() - drag.lastTime < 60) {
+        startMomentumGlide(drag.velocity);
+      }
+      // Reset didDrag after the click event phase completes.
+      window.requestAnimationFrame(() => {
+        dragStateRef.current.didDrag = false;
+      });
+    }
+  };
+
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (dragStateRef.current.didDrag) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
   };
 
   const memoizedChildren = React.useMemo(() => {
     return React.Children.map(children, (child) => (
-      <div className="shrink-0 snap-start w-35 sm:w-40 md:w-45 lg:w-50 2xl:w-64">
+      <div className="shrink-0 w-35 sm:w-40 md:w-45 lg:w-50 2xl:w-64">
         {child}
       </div>
     ));
@@ -103,7 +258,16 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
         <div 
           ref={rowRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto gap-3.5 md:gap-5 2xl:gap-6 px-5 md:px-12 2xl:px-20 pb-5 pt-3 no-scrollbar"
+          onWheel={stopGlide}
+          onTouchStart={stopGlide}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onClickCapture={handleClickCapture}
+          className={`flex overflow-x-auto overscroll-x-contain will-change-scroll gap-3.5 md:gap-5 2xl:gap-6 px-5 md:px-12 2xl:px-20 pb-5 pt-3 no-scrollbar ${
+            isDragging ? 'cursor-grabbing select-none [&>*]:pointer-events-none' : 'md:cursor-grab'
+          }`}
         >
           {memoizedChildren}
         </div>

@@ -27,13 +27,13 @@ export const MediaCard: React.FC<MediaCardProps> = ({
   return (
     <Link 
       href={href}
-      className="group relative block w-full rounded-lg overflow-hidden bg-bg-secondary transition-colors duration-200 cursor-pointer border border-white/8 hover:border-accent-red/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light focus-visible:border-accent-red [content-visibility:auto]"
+      className="group relative block w-full rounded-lg overflow-hidden bg-bg-secondary transition-colors duration-200 cursor-pointer border border-white/8 hover:border-accent-red/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light focus-visible:border-accent-red [contain:layout_style_paint]"
       style={{ aspectRatio: '2/3' }}
     >
       {/* Poster Image */}
       {posterPath ? (
         <img
-          src={getImageUrl(posterPath, 'w500')}
+          src={getImageUrl(posterPath, 'w342')}
           alt={title}
           loading="lazy"
           decoding="async"
