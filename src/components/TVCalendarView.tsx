@@ -101,7 +101,7 @@ export function TVCalendarView({ entries, dateKeys }: TVCalendarViewProps) {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-accent-red">
                             <span>S{String(entry.seasonNumber).padStart(2, '0')} E{String(entry.episodeNumber).padStart(2, '0')}</span>
-                            <span className="text-zinc-600">·</span>
+                            <span className="text-zinc-400">·</span>
                             <span className="inline-flex items-center gap-1 text-zinc-500"><Clock3 className="h-3 w-3" /> New</span>
                           </div>
                           <h3 className="mt-1 truncate text-sm font-bold text-white">{entry.name}</h3>
@@ -123,12 +123,12 @@ export function TVCalendarView({ entries, dateKeys }: TVCalendarViewProps) {
 
       {(!selectedDay || selectedDay.entries.length === 0) && (
         <div className="flex items-center gap-3 rounded-2xl border border-dashed border-white/10 px-5 py-8 text-sm text-zinc-500">
-          <Tv className="h-5 w-5 text-zinc-600" aria-hidden="true" />
+          <Tv className="h-5 w-5 text-zinc-400" aria-hidden="true" />
           Nothing scheduled for this date.
         </div>
       )}
 
-      <p className="flex items-center gap-2 text-xs leading-5 text-zinc-600">
+      <p className="flex items-center gap-2 text-xs leading-5 text-zinc-400">
         <ChevronRight className="h-3.5 w-3.5 text-accent-red" aria-hidden="true" />
         Release dates may vary by region. Times are not shown because schedules provide dates rather than local release hours.
       </p>

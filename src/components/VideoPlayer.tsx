@@ -66,7 +66,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 onClick={() => setSelectedAdapter(adapter)}
                 className={`group flex min-w-32 items-center justify-between rounded-full border px-5 py-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
                   isActive
-                    ? "bg-accent-red/10 border-accent-red text-white shadow-[0_0_20px_rgba(239,68,68,0.2)]"
+                    ? "bg-accent-red/10 border-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.2)]"
                     : "bg-white/5 border-white/10 text-zinc-400 hover:border-white/30 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -79,9 +79,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                       Active
                     </span>
                   )}
-                  <div className={`relative flex items-center justify-center w-2 h-2 rounded-full ${isActive ? 'bg-accent-red shadow-[0_0_8px_rgba(239,68,68,0.8)]' : 'bg-zinc-600 group-hover:bg-zinc-400 transition-colors'}`}>
-                    {isActive && <div className="absolute inset-0 bg-accent-red rounded-full animate-ping opacity-75"></div>}
-                  </div>
+                  <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-accent-red shadow-[0_0_8px_rgba(225,29,72,0.8)]' : 'bg-zinc-600 group-hover:bg-zinc-400 transition-colors'}`} />
                 </div>
               </button>
             );
@@ -101,8 +99,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   if (!isPlaying || isPlaceholder) {
     return (
       <div className="w-full">
-        <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border border-accent-red/20 shadow-[0_0_15px_rgba(239,68,68,0.1)] transition-all duration-700 ease-spring group hover:shadow-[0_0_25px_rgba(239,68,68,0.25)] hover:border-accent-red/50 flex flex-col items-center justify-center mb-8">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.15)_0%,#000000_70%)] opacity-50"></div>
+        <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-accent-red/20 shadow-[0_0_15px_rgba(225,29,72,0.1)] transition-all duration-700 ease-spring group hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] hover:border-accent-red/50 flex flex-col items-center justify-center mb-8">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.15)_0%,#030305_70%)] opacity-50"></div>
 
           {/* Central Play Button Area */}
           <div className="relative z-10 flex flex-col items-center">
@@ -111,8 +109,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               aria-label={`Play ${title || (mediaType === "movie" ? "Movie" : "Episode")}`}
               className="w-20 h-20 rounded-full flex items-center justify-center mb-6 group/btn relative focus:outline-none"
             >
-              <div className="absolute inset-0 rounded-full animate-pulse-glow bg-accent-red/20 blur-xl transition-all duration-500 group-hover/btn:bg-accent-red/40 group-hover/btn:blur-2xl"></div>
-              <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/20 text-white transition-all duration-500 group-hover/btn:bg-accent-red group-hover/btn:border-accent-red group-hover/btn:scale-110 shadow-lg">
+              <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-bg-secondary/90 border border-white/20 text-white transition-all duration-300 group-hover/btn:bg-accent-red group-hover/btn:border-accent-red group-hover/btn:scale-110 shadow-[0_8px_24px_rgba(225,29,72,0.28)]">
                 <Play className="w-8 h-8 ml-1 fill-current" />
               </div>
             </button>
@@ -151,7 +148,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div className="w-full animate-fade-in">
       <div
-        className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0a0a0a] border border-accent-red/20 shadow-[0_0_15px_rgba(239,68,68,0.1)] transition-all duration-700 ease-spring hover:shadow-[0_0_25px_rgba(239,68,68,0.25)] hover:border-accent-red/50 mb-8"
+        className="relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-accent-red/20 shadow-[0_0_15px_rgba(225,29,72,0.1)] transition-all duration-700 ease-spring hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] hover:border-accent-red/50 mb-8"
       >
         <iframe
           src={embedUrl}

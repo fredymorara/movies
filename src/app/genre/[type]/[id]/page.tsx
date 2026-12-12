@@ -55,9 +55,10 @@ export default function GenreCategoryPage() {
         <div className="flex items-center gap-3 bg-bg-secondary px-4 py-2 rounded-lg border border-border">
           <span className="text-sm text-zinc-400 font-medium">Sort by:</span>
           <select 
+            aria-label="Sort media"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="bg-transparent text-white text-sm font-medium focus:outline-none cursor-pointer"
+            className="bg-transparent text-white text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light rounded cursor-pointer"
           >
             <option value="popularity.desc" className="bg-bg-secondary text-white">Popularity (Desc)</option>
             <option value="popularity.asc" className="bg-bg-secondary text-white">Popularity (Asc)</option>
@@ -117,7 +118,7 @@ export default function GenreCategoryPage() {
       {!isLoading && results.length === 0 && (
         <div className="text-center py-20">
           <h3 className="text-2xl font-bold text-zinc-500 mb-2">No results found</h3>
-          <p className="text-zinc-600">Try changing your sort criteria or check back later.</p>
+          <p className="text-zinc-400">Try changing your sort criteria or check back later.</p>
         </div>
       )}
     </div>

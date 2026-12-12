@@ -83,7 +83,7 @@ function SearchContent() {
     return (
       <div className="text-center py-20">
         <h3 className="text-2xl font-bold text-zinc-500 mb-2">No results found</h3>
-        <p className="text-zinc-600">Try adjusting your search query or filters.</p>
+        <p className="text-zinc-400">Try adjusting your search query or filters.</p>
       </div>
     );
   };

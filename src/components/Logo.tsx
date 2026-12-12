@@ -9,7 +9,7 @@ export const Logo: React.FC<LogoProps> = ({ className = "", showText = true }) =
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       {/* Abstract 'F' / Play Icon Logo */}
-      <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-accent-red to-red-900 shadow-[0_0_15px_rgba(239,68,68,0.3)] border border-white/20 shrink-0">
+      <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-accent-red to-red-900 shadow-[0_0_15px_rgba(225,29,72,0.3)] border border-white/20 shrink-0">
         <svg 
           width="16" 
           height="16" 

@@ -96,7 +96,7 @@ export const ProfileSettings = () => {
             <div className="space-y-2">
               <label htmlFor="avatarUrl" className="text-sm font-medium text-zinc-400 flex justify-between">
                 <span>Avatar URL</span>
-                <span className="text-xs text-zinc-600">(Optional)</span>
+                <span className="text-xs text-zinc-400">(Optional)</span>
               </label>
               <input
                 id="avatarUrl"
@@ -167,7 +167,7 @@ export const ProfileSettings = () => {
           <button
             type="submit"
             disabled={loading}
-            className="group bg-accent-red hover:bg-accent-red/90 text-white font-bold px-8 py-3 rounded-full transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:shadow-[0_0_30px_rgba(239,68,68,0.3)] hover:scale-105"
+            className="group bg-accent-red hover:bg-accent-red/90 text-white font-bold px-8 py-3 rounded-full transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(225,29,72,0.2)] hover:shadow-[0_0_30px_rgba(225,29,72,0.3)] hover:scale-105"
           >
             {loading ? <Loader2 className="animate-spin w-5 h-5" /> : <Save className="w-5 h-5 transition-transform group-hover:scale-110" />}
             Save Changes

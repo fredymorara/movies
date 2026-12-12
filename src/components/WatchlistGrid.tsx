@@ -15,7 +15,7 @@ export const WatchlistGrid = () => {
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
           <div>
             <h2 className="text-2xl font-outfit font-bold text-white mb-1">My Watchlist</h2>
-            <div className="h-4 w-48 bg-white/10 rounded animate-pulse"></div>
+            <div className="h-4 w-48 rounded skeleton-shimmer" />
           </div>
         </div>
         <SkeletonGrid />
@@ -35,7 +35,7 @@ export const WatchlistGrid = () => {
         </p>
         <Link 
           href="/"
-          className="bg-accent-red hover:bg-accent-red/80 text-white font-bold px-8 py-3 rounded-full transition-colors shadow-[0_0_20px_rgba(239,68,68,0.3)]"
+          className="bg-accent-red hover:bg-accent-red/80 text-white font-bold px-8 py-3 rounded-full transition-colors shadow-[0_0_20px_rgba(225,29,72,0.3)]"
         >
           Explore Catalog
         </Link>

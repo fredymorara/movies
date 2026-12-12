@@ -145,7 +145,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
         <select
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value as 'desc' | 'asc')}
-          className="bg-[#111111] border border-white/10 text-zinc-300 text-sm rounded-lg focus-visible:ring-accent-red focus:border-accent-red block px-3 py-2 cursor-pointer outline-none"
+          className="bg-bg-secondary border border-white/10 text-zinc-300 text-sm rounded-lg focus-visible:ring-accent-red focus:border-accent-red block px-3 py-2 cursor-pointer outline-none"
         >
           <option value="desc">Newest First</option>
           <option value="asc">Oldest First</option>
@@ -173,7 +173,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder="Add a comment..."
-                className="w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-white placeholder-zinc-500 focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all min-h-25 resize-y"
+                className="w-full bg-bg-secondary border border-white/10 rounded-2xl p-4 text-white placeholder-zinc-500 focus:outline-none focus:border-accent-red/50 focus-visible:ring-1 focus-visible:ring-accent-red/50 transition-all min-h-25 resize-y"
               />
               <div className="absolute bottom-3 right-3">
                 <button
@@ -189,7 +189,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
             <button 
               type="button"
               onClick={() => setIsAuthModalOpen(true)}
-              className="w-full bg-[#111111] border border-white/10 rounded-2xl p-4 text-zinc-500 min-h-25 flex items-center justify-center cursor-pointer hover:border-white/30 transition-all group"
+              className="w-full bg-bg-secondary border border-white/10 rounded-2xl p-4 text-zinc-500 min-h-25 flex items-center justify-center cursor-pointer hover:border-white/30 transition-all group"
             >
               <div className="text-center">
                 <p className="mb-2">You must be logged in to leave a comment.</p>
@@ -213,7 +213,7 @@ export const CommentsSection: React.FC<CommentsSectionProps> = ({
           if (comments.length === 0) {
             return (
               <div className="text-center py-12 border border-white/5 bg-white/5 rounded-3xl">
-                <MessageSquare className="mx-auto text-zinc-600 mb-4" size={48} />
+                <MessageSquare className="mx-auto text-zinc-400 mb-4" size={48} />
                 <h3 className="text-xl font-medium text-white mb-2">No comments yet</h3>
                 <p className="text-zinc-400">Be the first to share your thoughts!</p>
               </div>

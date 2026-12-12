@@ -1,48 +1,58 @@
 export default function Loading() {
   return (
-    <div className="w-full bg-bg-primary min-h-screen">
-      {/* Hero Skeleton */}
-      <div className="relative w-full h-[75vh] lg:h-[85vh] min-h-125 lg:min-h-150 flex flex-col justify-end pb-16 md:pb-24 pt-32 px-6 md:px-12 overflow-hidden">
-        {/* Abstract Bloom Approximation */}
-        <div className="absolute inset-0 z-0 bg-linear-to-br from-bg-primary via-bg-primary to-bg-primary opacity-50" />
-        
-        <div className="relative z-10 w-full max-w-350 mx-auto space-y-6">
-          {/* Eyebrow */}
-          <div className="w-32 h-6 bg-white/10 rounded-full" />
-          {/* Title */}
-          <div className="w-3/4 h-16 md:h-24 bg-white/5 rounded-2xl animate-pulse" />
-          <div className="w-1/2 h-16 md:h-24 bg-white/5 rounded-2xl animate-pulse" />
-          {/* Overview */}
-          <div className="w-full h-4 bg-white/5 rounded-full mt-8" />
-          <div className="w-5/6 h-4 bg-white/5 rounded-full" />
-          <div className="w-2/3 h-4 bg-white/5 rounded-full" />
-          {/* Buttons */}
-          <div className="flex gap-4 mt-8">
-            <div className="w-40 h-14 bg-white/10 rounded-full" />
-            <div className="w-40 h-14 bg-white/10 rounded-full" />
+    <div className="w-full bg-bg-primary" aria-hidden="true">
+      {/* Hero Skeleton matching HeroSection */}
+      <div className="relative w-full h-[72vh] lg:h-[82vh] min-h-130 lg:min-h-150 bg-bg-primary overflow-hidden flex flex-col justify-center">
+        <div className="w-full px-5 sm:px-8 md:px-12 lg:px-16">
+          <div className="max-w-3xl">
+            {/* Rating & Media Type Badges */}
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-9 h-9 rounded-full skeleton-shimmer" />
+              <div className="h-6 w-20 rounded-full skeleton-shimmer" />
+              <div className="h-3 w-10 rounded skeleton-shimmer" />
+            </div>
+
+            {/* Title */}
+            <div className="h-12 sm:h-16 md:h-20 w-4/5 max-w-2xl rounded-xl skeleton-shimmer mb-5" />
+
+            {/* Overview */}
+            <div className="min-h-12 md:min-h-20 lg:min-h-24 mb-8 space-y-2.5">
+              <div className="h-4 w-full max-w-[65ch] rounded skeleton-shimmer" />
+              <div className="h-4 w-5/6 max-w-[55ch] rounded skeleton-shimmer" />
+            </div>
+
+            {/* Single Watch Now CTA */}
+            <div className="h-14 w-44 rounded-full skeleton-shimmer" />
           </div>
+        </div>
+
+        {/* Carousel Navigation Controls */}
+        <div className="absolute bottom-6 md:bottom-10 right-5 md:right-12 flex items-center gap-2">
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-full skeleton-shimmer" />
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-full skeleton-shimmer" />
         </div>
       </div>
 
-      {/* Grid Skeletons */}
-      <div className="py-8 space-y-10 md:space-y-12 overflow-hidden relative z-20">
-        {[1, 2, 3, 4, 5].map((row) => (
-          <div key={row} className="w-full relative py-2">
-            <div className="flex items-center justify-between mb-4 px-4 md:px-12">
-              <div className="w-48 md:w-64 h-8 md:h-10 bg-white/10 rounded-xl animate-pulse" />
-              {/* Navigation Buttons Skeleton */}
+      {/* 4 Swimlanes matching page.tsx + ContentRow + MediaCard */}
+      <div className="relative z-20 space-y-8 md:space-y-10">
+        {[1, 2, 3, 4].map((row) => (
+          <div key={row} className="py-2">
+            <div className="flex items-end justify-between mb-3 px-5 md:px-12">
+              <div className="flex items-center gap-3">
+                <span className="h-6 w-1 bg-white/10" />
+                <div className="h-6 md:h-7 w-44 md:w-56 rounded-lg skeleton-shimmer" />
+              </div>
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/5 animate-pulse" />
-                <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/5 animate-pulse" />
+                <div className="w-10 h-10 md:w-9 md:h-9 rounded-full skeleton-shimmer" />
+                <div className="w-10 h-10 md:w-9 md:h-9 rounded-full skeleton-shimmer" />
               </div>
             </div>
-            
-            {/* Horizontal Swimlane Skeleton */}
-            <div className="flex overflow-hidden gap-4 md:gap-6 px-4 md:px-12 pb-4 pt-2">
-              {[1, 2, 3, 4, 5, 6, 7].map((card) => (
-                <div 
-                  key={card} 
-                  className="w-35 sm:w-40 md:w-45 lg:w-50 shrink-0 bg-white/5 rounded-[1.625rem] animate-pulse border border-white/5"
+
+            <div className="flex overflow-hidden gap-3.5 md:gap-5 px-5 md:px-12 pb-5 pt-3">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((card) => (
+                <div
+                  key={card}
+                  className="shrink-0 w-35 sm:w-40 md:w-45 lg:w-50 rounded-lg skeleton-shimmer"
                   style={{ aspectRatio: '2/3' }}
                 />
               ))}

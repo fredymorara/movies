@@ -50,9 +50,9 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
             type="button"
             onClick={() => onPlayEpisode?.(episode.episode_number)}
             aria-label={`Play episode ${episode.episode_number}${episode.name ? `: ${episode.name}` : ''}`}
-            className={`group relative aspect-video overflow-hidden rounded-lg border bg-[#0a0a0a] text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
+            className={`group relative aspect-video overflow-hidden rounded-lg border bg-bg-primary text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
               isActive
-                ? 'border-accent-red shadow-[0_0_16px_rgba(239,68,68,0.25)]'
+                ? 'border-accent-red shadow-[0_0_16px_rgba(225,29,72,0.25)]'
                 : 'border-white/10 hover:border-accent-red/60'
             }`}
           >
@@ -66,7 +66,7 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
                 loading="lazy"
               />
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-bg-secondary text-xs font-medium text-zinc-600">
+              <div className="absolute inset-0 flex items-center justify-center bg-bg-secondary text-xs font-medium text-zinc-400">
                 No image
               </div>
             )}

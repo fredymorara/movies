@@ -88,7 +88,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
                   loading="lazy"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-zinc-600 bg-white/5">
+                <div className="w-full h-full flex items-center justify-center text-zinc-400 bg-white/5">
                   <User size={40} aria-hidden="true" />
                 </div>
               )}

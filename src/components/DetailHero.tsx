@@ -91,12 +91,12 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
           <img
             src={getBackdropUrl(backdropPath, 'w1280')}
             alt={title}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-40 animate-ken-burns origin-center will-change-transform"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-40 animate-ken-burns origin-center"
             fetchPriority="high"
           />
-          {/* Radial Mesh Gradients */}
-          <div className="absolute inset-[-50%] z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary animate-float-ambient md:opacity-100 opacity-60" />
-          <div className="absolute inset-[-50%] z-0 bg-[radial-gradient(circle_at_bottom_left,var(--tw-gradient-stops))] from-bg-primary/40 via-bg-primary/95 to-bg-primary" />
+          {/* Lightweight Radial Gradient */}
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary" />
           <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/60 to-transparent opacity-100" />
         </div>
       )}
@@ -146,14 +146,14 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
               
               <div className="flex flex-col md:flex-row gap-3 md:gap-5 text-sm font-medium">
                 <div className="flex items-center justify-center gap-3 text-zinc-300">
-                  <span className="px-2 py-0.5 bg-white/5 backdrop-blur-md rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
+                  <span className="px-2 py-0.5 bg-bg-primary/80 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10">
                     {mediaType}
                   </span>
                   {runtime && <span>• {formatRuntime(runtime)}</span>}
                 </div>
                 
                 <div className="flex flex-wrap justify-center md:justify-start gap-3 items-center">
-                  <span className="hidden md:inline text-zinc-600">•</span>
+                  <span className="hidden md:inline text-zinc-400">•</span>
                   {genres.map((g) => (
                     <span key={g.id} className="text-zinc-300 hover:text-white transition-colors cursor-pointer tracking-wide">
                       {g.name}
@@ -199,7 +199,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                 </div>
               </button>
               {trailerKey && (
-                <button type="button" onClick={() => setIsTrailerOpen(true)} className="group flex items-center gap-4 rounded-full border border-white/15 bg-white/5 py-2 pl-5 pr-2 text-white backdrop-blur-md transition-all duration-300 hover:border-accent-red/60 hover:bg-white/10 active:scale-95">
+                <button type="button" onClick={() => setIsTrailerOpen(true)} className="group flex items-center gap-4 rounded-full border border-white/15 bg-bg-secondary/80 py-2 pl-5 pr-2 text-white transition-all duration-300 hover:border-accent-red/60 hover:bg-bg-hover active:scale-95">
                   <span className="text-sm font-bold uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Trailer</span>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 group-hover:bg-accent-red">
                     <Clapperboard size={17} aria-hidden="true" />

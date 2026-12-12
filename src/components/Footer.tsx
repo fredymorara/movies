@@ -50,7 +50,7 @@ const Footer = () => {
       
       {/* Disclaimer Section */}
       <div className="w-full px-6 md:px-10 lg:px-16 mt-12 pt-6 border-t border-white/5">
-        <p className="text-zinc-600 text-[11px] leading-relaxed text-center">
+        <p className="text-zinc-400 text-[11px] leading-relaxed text-center">
           Disclaimer: This site does not store any files on its server. All contents are provided by non-affiliated third parties.
         </p>
       </div>

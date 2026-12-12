@@ -68,7 +68,7 @@ function ProfileDashboard() {
                 onClick={() => handleTabChange('settings')}
                 className={`flex items-center gap-3 px-5 py-3 rounded-xl font-medium transition-colors w-full
                   ${activeTab === 'settings' 
-                    ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(239,68,68,0.2)]' 
+                    ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.2)]' 
                     : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
               >
                 <Settings size={20} /> Account Settings
@@ -77,7 +77,7 @@ function ProfileDashboard() {
                 onClick={() => handleTabChange('watchlist')}
                 className={`flex items-center gap-3 px-5 py-3 rounded-xl font-medium transition-colors w-full
                   ${activeTab === 'watchlist' 
-                    ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(239,68,68,0.2)]' 
+                    ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.2)]' 
                     : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
               >
                 <Bookmark size={20} /> My Watchlist

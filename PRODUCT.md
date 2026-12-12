@@ -16,11 +16,12 @@ To provide a straightforward, frictionless streaming application where users can
 An effortless, premium-feeling free streaming experience that rivals paid platforms by eliminating ad friction and focusing on sheer ease of use.
 
 ## Operating Context
-Users access the site across desktop and mobile devices to discover, track progress, and stream media seamlessly via embedded third-party video servers.
+Users access the site across a wide range of devices—from low-end smartphones to desktops and large high-end TVs—to discover, track progress, and stream media seamlessly via embedded third-party video servers.
 
 ## Capabilities and Constraints
 - Integrated multi-server video player with cross-server watch progress tracking.
-- Driven by a Next.js 16 frontend and NestJS backend.
+- Driven by an ISR-optimized Next.js 16 frontend and an Express + TypeScript backend.
+- Lightweight, low-resource footprint (minimal RAM and CPU usage) with smooth, high-performance UI/UX across all device tiers.
 - Must remain intuitive ("standard") to use.
 - The mobile experience currently lacks appeal and requires significant structural/aesthetic refinement.
 
@@ -31,4 +32,5 @@ Users access the site across desktop and mobile devices to discover, track progr
 ## Product Principles
 - **Frictionless Access:** Get users to their content without ad-blocker wars or complex navigation.
 - **Premium Execution:** Deliver an aesthetic and functional standard that competes with paid subscriptions.
+- **Universal Performance:** Keep the app lightweight with low resource usage so pages stay smooth and high-quality from low-end smartphones to large high-end TVs.
 - **Mobile Excellence:** The mobile experience must be as visually appealing and robust as the desktop experience.

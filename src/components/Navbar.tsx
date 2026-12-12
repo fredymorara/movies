@@ -69,7 +69,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className={`fixed top-0 w-full flex justify-center transition-all duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-6 px-2 md:px-4' : 'pt-4 md:pt-6 px-4'}`} style={{ zIndex: 9999 }}>
+      <div className={`fixed top-0 w-full flex flex-col items-center transition-all duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-6 px-2 md:px-4' : 'pt-4 md:pt-6 px-4'}`} style={{ zIndex: 9999 }}>
         <nav 
           className={`pointer-events-auto transition-all duration-300 w-full ${
             isScrolled ? 'glass-navbar py-2.5 md:py-3 px-4 md:px-6 lg:w-max rounded-full' : 'bg-transparent border border-transparent py-3 md:py-4 px-4 md:px-6 max-w-7xl rounded-full'
@@ -126,7 +126,7 @@ const Navbar = () => {
                 ) : (
                   <button
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="px-5 py-2 bg-accent-red hover:bg-accent-red/80 text-white text-sm font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(239,68,68,0.3)] whitespace-nowrap"
+                    className="px-5 py-2 bg-accent-red hover:bg-accent-red/80 text-white text-sm font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(225,29,72,0.3)] whitespace-nowrap"
                   >
                     Sign In
                   </button>
@@ -157,7 +157,8 @@ const Navbar = () => {
 
               <button 
                 aria-label="Toggle Search"
-                className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+                aria-expanded={mobileSearchOpen}
+                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
                 onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
               >
                 <SearchIcon className="w-5 h-5" strokeWidth={1.5} />
@@ -165,7 +166,8 @@ const Navbar = () => {
 
               <button 
                 aria-label="Toggle Mobile Menu"
-                className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors z-50 relative"
+                aria-expanded={mobileMenuOpen}
+                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors z-50 relative"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
                 <div className="relative w-5 h-5">
@@ -176,16 +178,14 @@ const Navbar = () => {
             </div>
           </div>
         </nav>
-      </div>
 
-      {/* Mobile Search Dropdown */}
-      {mobileSearchOpen && !mobileMenuOpen && (
-        <div
-          className={`fixed left-4 right-4 z-40 lg:hidden animate-fade-in ${isScrolled ? 'top-19' : 'top-25'}`}
-        >
-          <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
-        </div>
-      )}
+        {/* Mobile Search Dropdown anchored directly below navbar */}
+        {mobileSearchOpen && !mobileMenuOpen && (
+          <div className="pointer-events-auto w-full max-w-2xl mt-2 px-1 lg:hidden animate-fade-in">
+            <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
+          </div>
+        )}
+      </div>
 
       {/* Mobile Menu Fullscreen Overlay */}
       {mobileMenuOpen && (
@@ -242,7 +242,7 @@ const Navbar = () => {
             ) : (
               <button 
                 onClick={() => { setMobileMenuOpen(false); setIsAuthModalOpen(true); }} 
-                className="w-full py-4 bg-accent-red hover:bg-accent-red/80 text-white text-xl font-bold rounded-2xl transition-colors shadow-[0_0_20px_rgba(239,68,68,0.3)]"
+                className="w-full py-4 bg-accent-red hover:bg-accent-red/80 text-white text-xl font-bold rounded-2xl transition-colors shadow-[0_0_20px_rgba(225,29,72,0.3)]"
               >
                 Sign In / Sign Up
               </button>

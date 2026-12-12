@@ -1,8 +1,8 @@
+/* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import Link from 'next/link';
 import { Star } from 'lucide-react';
 import { getImageUrl } from '@/lib/tmdb';
-import { CinematicImage } from './CinematicImage';
 
 interface MediaCardProps {
   id: number;
@@ -27,14 +27,16 @@ export const MediaCard: React.FC<MediaCardProps> = ({
   return (
     <Link 
       href={href}
-      className="group relative block w-full rounded-lg overflow-hidden bg-bg-secondary transition-colors duration-200 cursor-pointer border border-white/8 hover:border-accent-red/60 focus-within:outline-none focus-within:ring-2 focus-within:ring-accent-red"
+      className="group relative block w-full rounded-lg overflow-hidden bg-bg-secondary transition-colors duration-200 cursor-pointer border border-white/8 hover:border-accent-red/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light focus-visible:border-accent-red [content-visibility:auto]"
       style={{ aspectRatio: '2/3' }}
     >
       {/* Poster Image */}
       {posterPath ? (
-        <CinematicImage
+        <img
           src={getImageUrl(posterPath, 'w500')}
           alt={title}
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover"
         />
       ) : (
@@ -44,11 +46,11 @@ export const MediaCard: React.FC<MediaCardProps> = ({
       )}
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-linear-to-t from-black via-black/15 to-transparent opacity-100 md:opacity-80 md:group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+      <div className="absolute inset-0 bg-linear-to-t from-black via-black/15 to-transparent opacity-100 md:opacity-80 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-300 z-0"></div>
 
       {/* Rating Badge */}
       {voteAverage > 0 && (
-        <div className="absolute top-2 right-2 bg-black/80 backdrop-blur-md px-2 py-1 rounded-sm border border-white/10 flex items-center gap-1 z-10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute top-2 right-2 bg-bg-primary/90 px-2 py-1 rounded-sm border border-white/10 flex items-center gap-1 z-10 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-300">
           <Star className="w-3 h-3 text-accent-red fill-accent-red" />
           <span className="text-xs font-bold text-white">{voteAverage.toFixed(1)}</span>
         </div>
@@ -56,10 +58,10 @@ export const MediaCard: React.FC<MediaCardProps> = ({
 
       {/* Content */}
       <div className="absolute bottom-0 w-full p-4 z-10 flex flex-col justify-end">
-        <h3 className="text-base md:text-lg font-bold font-outfit text-white mb-1 truncate drop-shadow-md">
+        <h3 className="text-base md:text-lg 2xl:text-xl font-bold font-outfit text-white mb-1 truncate drop-shadow-md">
           {title}
         </h3>
-        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-400 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 delay-100">
+        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-400 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-300">
           {year && <span>{year}</span>}
           {year && <span>•</span>}
           <span className="text-accent-red">{mediaType === 'tv' ? 'Series' : 'Film'}</span>

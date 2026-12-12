@@ -41,7 +41,10 @@ yarn-error.log*
 next-env.d.ts
 
 # agents
-.github/
+.agent/
+.agents/
+.gemini/
+.opencode/
 .impeccable/
 
 # build and test artifacts
