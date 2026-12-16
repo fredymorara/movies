@@ -1,10 +1,83 @@
 "use client";
 
-import React, { useState } from "react";
-import { Play } from "lucide-react";
-import { availableAdapters } from "@/lib/player-adapters";
+import React, { useEffect, useState } from "react";
+import { AlertCircle, Play } from "lucide-react";
+import { availableAdapters, type PlayerAdapter } from "@/lib/player-adapters";
 import { NextEpisodeNotice } from "@/components/NextEpisodeNotice";
 import type { NextEpisode } from "@/lib/tmdb-types";
+
+interface ServerSelectorProps {
+  adapters?: PlayerAdapter[];
+  selectedAdapter: PlayerAdapter;
+  onSelectAdapter: (adapter: PlayerAdapter) => void;
+  streamError?: string | null;
+  isPlaying?: boolean;
+}
+
+export const ServerSelector: React.FC<ServerSelectorProps> = ({
+  adapters = availableAdapters,
+  selectedAdapter,
+  onSelectAdapter,
+  streamError,
+  isPlaying,
+}) => (
+  <section className="rounded-2xl border border-white/10 bg-bg-secondary/85 p-4 sm:p-5 shadow-xl">
+    <div className="flex items-center justify-between gap-2 mb-3.5">
+      <div className="flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-accent-red" />
+        <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+          Servers
+        </span>
+      </div>
+      <span className="rounded-full border border-accent-red/30 bg-accent-red/10 px-2.5 py-0.5 text-[11px] font-bold text-accent-red-light">
+        {selectedAdapter.displayName}
+      </span>
+    </div>
+
+    <div className="grid grid-cols-3 gap-2">
+      {adapters.map((adapter, index) => {
+        const isActive = selectedAdapter.name === adapter.name;
+        const display = adapter.displayName || `Server ${index + 1}`;
+        return (
+          <button
+            key={adapter.name}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => onSelectAdapter(adapter)}
+            className={`group w-full flex items-center justify-center gap-2 rounded-xl border px-2.5 py-2.5 text-xs sm:text-sm font-bold font-outfit transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
+              isActive
+                ? "bg-accent-red/15 border-accent-red text-white shadow-[0_0_16px_rgba(225,29,72,0.22)]"
+                : "bg-white/[0.04] border-white/10 text-zinc-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+            }`}
+          >
+            <span className="truncate">{display}</span>
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                isActive
+                  ? "bg-accent-red shadow-[0_0_8px_rgba(225,29,72,0.9)]"
+                  : "bg-zinc-600 group-hover:bg-zinc-400 transition-colors"
+              }`}
+            />
+          </button>
+        );
+      })}
+    </div>
+
+    {streamError && (
+      <div className="mt-3 flex items-center gap-2 rounded-xl border border-accent-red/30 bg-accent-red/10 px-3.5 py-2 text-xs text-zinc-200 animate-fade-in">
+        <AlertCircle className="w-4 h-4 text-accent-red shrink-0" />
+        <span>{streamError}</span>
+      </div>
+    )}
+
+    {isPlaying && (
+      <p className="mt-3 text-[11px] text-zinc-500 flex items-center gap-1.5">
+        <span className="inline-block w-1 h-1 rounded-full bg-zinc-600" />
+        Stream not loading? Switch servers above.
+      </p>
+    )}
+  </section>
+);
 
 interface VideoPlayerProps {
   mediaType: "movie" | "tv";
@@ -14,6 +87,11 @@ interface VideoPlayerProps {
   title?: string;
   posterPath?: string | null;
   nextEpisode?: NextEpisode | null;
+  selectedAdapter?: PlayerAdapter;
+  onSelectAdapter?: (adapter: PlayerAdapter) => void;
+  hideServerSelector?: boolean;
+  onStreamError?: (message: string | null) => void;
+  onPlayStateChange?: (isPlaying: boolean) => void;
 }
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
@@ -23,13 +101,25 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   episode,
   title,
   nextEpisode,
+  selectedAdapter,
+  onSelectAdapter,
+  hideServerSelector = false,
+  onStreamError,
+  onPlayStateChange,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [selectedAdapter, setSelectedAdapter] = useState(() =>
-    availableAdapters[0],
+  const [internalAdapter, setInternalAdapter] = useState<PlayerAdapter>(
+    () => availableAdapters[0],
   );
+  const [streamErrorState, setStreamErrorState] = useState<{
+    url: string;
+    message: string;
+  } | null>(null);
+
+  const activeAdapter = selectedAdapter ?? internalAdapter;
+
   const embedUrl = React.useMemo(() => {
-    return selectedAdapter.getEmbedUrl({
+    return activeAdapter.getEmbedUrl({
       mediaType,
       tmdbId,
       season,
@@ -37,75 +127,60 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       autoPlay: true,
       autoSkip: true,
     });
-  }, [selectedAdapter, mediaType, tmdbId, season, episode]);
+  }, [activeAdapter, mediaType, tmdbId, season, episode]);
 
-  const isPlaceholder = !embedUrl || selectedAdapter.name === "placeholder";
+  const streamError =
+    streamErrorState?.url === embedUrl ? streamErrorState.message : null;
+  const isPlaceholder = !embedUrl || activeAdapter.name === "placeholder";
 
-  const renderSourceSelector = () => (
-    <div className="relative z-50 w-full mt-6 animate-fade-in flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
-      <div className="flex-1 w-full">
-        <div className="flex flex-col gap-2 mb-4">
-          <div className="flex items-center w-full">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
-              <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">
-                Available Servers
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          {availableAdapters.map((adapter, index) => {
-            const isActive = selectedAdapter.name === adapter.name;
-            const display = adapter.displayName || `Server ${index + 1}`;
-            return (
-              <button
-                key={adapter.name}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setSelectedAdapter(adapter)}
-                className={`group flex min-w-32 items-center justify-between rounded-full border px-5 py-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
-                  isActive
-                    ? "bg-accent-red/10 border-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.2)]"
-                    : "bg-white/5 border-white/10 text-zinc-400 hover:border-white/30 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                <span className="text-sm font-bold font-outfit truncate mr-2">
-                  {display}
-                </span>
-                <div className="flex items-center gap-2 shrink-0">
-                  {isActive && (
-                    <span className="hidden sm:inline-block text-[10px] font-bold text-accent-red uppercase tracking-wider">
-                      Active
-                    </span>
-                  )}
-                  <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-accent-red shadow-[0_0_8px_rgba(225,29,72,0.8)]' : 'bg-zinc-600 group-hover:bg-zinc-400 transition-colors'}`} />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-        {isPlaying && (
-          <p className="mt-4 text-xs text-zinc-500 flex items-center gap-2 animate-fade-in">
-            <span className="inline-block w-1 h-1 rounded-full bg-zinc-600"></span>
-            Video not loading? Try selecting a different server.
-          </p>
-        )}
-      </div>
-    </div>
-  );
+  useEffect(() => {
+    if (!isPlaying || activeAdapter.name !== "cinesrc") return;
+
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== "https://cinesrc.st") return;
+      const data = event.data as { type?: string; error?: string } | null;
+      if (data?.type === "cinesrc:error") {
+        const message =
+          typeof data.error === "string" && data.error.trim()
+            ? data.error
+            : `${activeAdapter.displayName} could not load this stream. Try selecting another server.`;
+        setStreamErrorState({ url: embedUrl, message });
+        onStreamError?.(message);
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [isPlaying, activeAdapter.name, activeAdapter.displayName, embedUrl, onStreamError]);
+
+  const handleSelectAdapter = (adapter: PlayerAdapter) => {
+    if (onSelectAdapter) {
+      onSelectAdapter(adapter);
+    } else {
+      setInternalAdapter(adapter);
+    }
+    setStreamErrorState(null);
+    onStreamError?.(null);
+  };
 
   // If we haven't clicked play yet, or it's a placeholder
   if (!isPlaying || isPlaceholder) {
     return (
       <div className="w-full">
-        <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-accent-red/20 shadow-[0_0_15px_rgba(225,29,72,0.1)] transition-all duration-700 ease-spring group hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] hover:border-accent-red/50 flex flex-col items-center justify-center mb-8">
+        <div
+          className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-accent-red/20 shadow-[0_0_15px_rgba(225,29,72,0.1)] transition-all duration-700 ease-spring group hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] hover:border-accent-red/50 flex flex-col items-center justify-center ${
+            hideServerSelector ? "" : "mb-6"
+          }`}
+        >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.15)_0%,#030305_70%)] opacity-50"></div>
 
           {/* Central Play Button Area */}
           <div className="relative z-10 flex flex-col items-center">
             <button
-              onClick={() => setIsPlaying(true)}
+              onClick={() => {
+                setIsPlaying(true);
+                onPlayStateChange?.(true);
+              }}
               aria-label={`Play ${title || (mediaType === "movie" ? "Movie" : "Episode")}`}
               className="w-20 h-20 rounded-full flex items-center justify-center mb-6 group/btn relative focus:outline-none"
             >
@@ -139,7 +214,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           </div>
         </div>
         <NextEpisodeNotice episode={nextEpisode} />
-        {renderSourceSelector()}
+        {!hideServerSelector && (
+          <div className="mt-6">
+            <ServerSelector
+              selectedAdapter={activeAdapter}
+              onSelectAdapter={handleSelectAdapter}
+              streamError={streamError}
+              isPlaying={isPlaying}
+            />
+          </div>
+        )}
       </div>
     );
   }
@@ -148,7 +232,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div className="w-full animate-fade-in">
       <div
-        className="relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-accent-red/20 shadow-[0_0_15px_rgba(225,29,72,0.1)] transition-all duration-700 ease-spring hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] hover:border-accent-red/50 mb-8"
+        className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-accent-red/20 shadow-[0_0_15px_rgba(225,29,72,0.1)] transition-all duration-700 ease-spring hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] hover:border-accent-red/50 ${
+          hideServerSelector ? "" : "mb-6"
+        }`}
       >
         <iframe
           src={embedUrl}
@@ -161,12 +247,21 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             height: "100%",
           }}
           frameBorder="0"
-          allow="encrypted-media"
+          allow="encrypted-media; autoplay *; fullscreen *; picture-in-picture"
           allowFullScreen
         ></iframe>
       </div>
       <NextEpisodeNotice episode={nextEpisode} />
-      {renderSourceSelector()}
+      {!hideServerSelector && (
+        <div className="mt-6">
+          <ServerSelector
+            selectedAdapter={activeAdapter}
+            onSelectAdapter={handleSelectAdapter}
+            streamError={streamError}
+            isPlaying={isPlaying}
+          />
+        </div>
+      )}
     </div>
   );
 };

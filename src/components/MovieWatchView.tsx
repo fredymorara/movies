@@ -1,11 +1,16 @@
 'use client';
+/* eslint-disable @next/next/no-img-element */
 
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Star } from 'lucide-react';
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
+import { ServerSelector } from '@/components/VideoPlayer';
+import { availableAdapters, type PlayerAdapter } from '@/lib/player-adapters';
+import { getBackdropUrl, getImageUrl } from '@/lib/tmdb';
 import type { MediaItem, MovieDetails } from '@/lib/tmdb-types';
 
 const VideoPlayer = dynamic(
@@ -22,22 +27,56 @@ interface MovieWatchViewProps {
 }
 
 export function MovieWatchView({ movie, isAvailable }: MovieWatchViewProps) {
-  return (
-    <div className="min-h-screen pb-12 bg-black animate-fade-in">
-      {/* Theater Mode Top Bar */}
-      <div className="pt-24 pb-4 px-4 md:px-8 max-w-7xl mx-auto w-full flex items-center">
-        <Link
-          href={`/movie/${movie.id}`}
-          className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
-        >
-          <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white/10 transition-colors">
-            <ChevronLeft size={20} aria-hidden="true" />
-          </div>
-          <span className="text-sm font-medium tracking-wide">Back to Details</span>
-        </Link>
-      </div>
+  const [selectedAdapter, setSelectedAdapter] = useState<PlayerAdapter>(
+    () => availableAdapters[0]
+  );
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [streamError, setStreamError] = useState<string | null>(null);
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-8">
+  const handleSelectAdapter = (adapter: PlayerAdapter) => {
+    setSelectedAdapter(adapter);
+    setStreamError(null);
+  };
+
+  const backdropSource = movie.backdrop_path || movie.poster_path;
+  const releaseYear = movie.release_date?.slice(0, 4);
+  const formattedRuntime = movie.runtime
+    ? `${Math.floor(movie.runtime / 60) > 0 ? `${Math.floor(movie.runtime / 60)}h ` : ''}${movie.runtime % 60}m`
+    : null;
+
+  return (
+    <div className="relative min-h-screen pb-12 bg-bg-primary overflow-x-clip animate-fade-in">
+      {backdropSource && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[85vh] min-h-[600px] max-h-[960px] overflow-hidden z-0">
+          <img
+            src={getBackdropUrl(backdropSource, 'w1280')}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-top opacity-35"
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/70 to-bg-primary" />
+          <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-bg-primary/75 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-b from-bg-primary/60 via-transparent to-transparent" />
+        </div>
+      )}
+
+      <div className="relative z-10">
+        {/* Theater Mode Top Bar */}
+        <div className="pt-20 sm:pt-24 pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 max-w-[1680px] mx-auto w-full flex items-center">
+          <Link
+            href={`/movie/${movie.id}`}
+            className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+          >
+            <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white/10 transition-colors">
+              <ChevronLeft size={20} aria-hidden="true" />
+            </div>
+            <span className="text-sm font-medium tracking-wide">Back to Details</span>
+          </Link>
+        </div>
+
+        <div className="max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 space-y-8">
         {/* Warning Banner */}
         {!isAvailable && (
           <div className="w-full mb-2">
@@ -59,39 +98,107 @@ export function MovieWatchView({ movie, isAvailable }: MovieWatchViewProps) {
           </div>
         )}
 
-        {/* Video Player */}
-        <div className="w-full bg-black">
-          <VideoPlayer
-            mediaType="movie"
-            tmdbId={movie.id}
-            title={movie.title}
-            posterPath={movie.poster_path}
-          />
+        {/* Cinema Stage: Player + Side-by-Side / Rail Sources & Synopsis */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
+          <div className="xl:col-span-8">
+            <VideoPlayer
+              mediaType="movie"
+              tmdbId={movie.id}
+              title={movie.title}
+              posterPath={movie.poster_path}
+              selectedAdapter={selectedAdapter}
+              onSelectAdapter={handleSelectAdapter}
+              hideServerSelector
+              onStreamError={setStreamError}
+              onPlayStateChange={setIsPlaying}
+            />
+          </div>
+
+          <div className="xl:col-span-4 grid grid-cols-1 md:grid-cols-12 xl:grid-cols-1 gap-5 items-start">
+            <div className="md:col-span-5 xl:col-span-1">
+              <ServerSelector
+                selectedAdapter={selectedAdapter}
+                onSelectAdapter={handleSelectAdapter}
+                streamError={streamError}
+                isPlaying={isPlaying}
+              />
+            </div>
+
+            <section className="md:col-span-7 xl:col-span-1 rounded-2xl border border-white/10 bg-bg-secondary/85 p-5 sm:p-6 shadow-xl space-y-4">
+              <div className="flex items-start gap-4">
+                {movie.poster_path && (
+                  <div className="w-16 sm:w-20 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
+                    <img
+                      src={getImageUrl(movie.poster_path, 'w342')}
+                      alt={movie.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0 space-y-1">
+                  <h1 className="text-xl sm:text-2xl font-outfit font-bold text-white tracking-tight leading-tight">
+                    {movie.title}
+                  </h1>
+                  {movie.tagline && (
+                    <p className="text-xs sm:text-sm italic text-zinc-400">
+                      {movie.tagline}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+                {movie.vote_average > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-semibold text-white">
+                    <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" aria-hidden="true" />
+                    {movie.vote_average.toFixed(1)}
+                  </span>
+                )}
+                {releaseYear && (
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-medium">
+                    {releaseYear}
+                  </span>
+                )}
+                {formattedRuntime && (
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-medium">
+                    {formattedRuntime}
+                  </span>
+                )}
+                {movie.genres?.map((genre) => (
+                  <span
+                    key={genre.id}
+                    className="rounded-full border border-white/10 bg-bg-tertiary px-2.5 py-1 text-zinc-300"
+                  >
+                    {genre.name}
+                  </span>
+                ))}
+              </div>
+
+              <div className="border-t border-white/10 pt-3.5">
+                <h2 className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
+                  Synopsis
+                </h2>
+                <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-line">
+                  {movie.overview || 'No synopsis available.'}
+                </p>
+              </div>
+            </section>
+          </div>
         </div>
 
-        {/* Compact Metadata */}
-        <div className="space-y-4 pt-4">
-          <h1 className="text-3xl md:text-4xl font-outfit font-bold text-white tracking-tight">
-            {movie.title}
-          </h1>
-          <p className="text-zinc-400 text-base leading-relaxed max-w-3xl">
-            {movie.overview}
-          </p>
-        </div>
-
-        <div className="mt-8">
+        <div className="pt-2">
           <CommentsSection tmdbId={movie.id} mediaType="movie" />
         </div>
 
-        <div className="pt-8">
+        <div className="pt-4">
           {movie.credits?.cast && movie.credits.cast.length > 0 && (
-            <div className="-mx-4 md:-mx-8">
+            <div className="-mx-3 sm:-mx-6 lg:-mx-10 xl:-mx-12">
               <CastCarousel cast={movie.credits.cast} />
             </div>
           )}
 
           {movie.recommendations?.results && movie.recommendations.results.length > 0 && (
-            <div className="mt-12 -mx-4 md:-mx-8">
+            <div className="mt-12 -mx-3 sm:-mx-6 lg:-mx-10 xl:-mx-12">
               <ContentRow title="Recommended For You">
                 {movie.recommendations.results.map((item: MediaItem) => (
                   <MediaCard
@@ -108,6 +215,7 @@ export function MovieWatchView({ movie, isAvailable }: MovieWatchViewProps) {
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

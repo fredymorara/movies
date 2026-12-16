@@ -30,9 +30,32 @@ const getMediaPath = ({
   return `/movie/${tmdbId}`;
 };
 
+const cinesrcAdapter: PlayerAdapter = {
+  name: 'cinesrc',
+  displayName: 'Nebula',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
+    const params = new URLSearchParams({
+      color: '#E11D48',
+      autoplay: autoPlay === false ? 'false' : 'true',
+    });
+
+    if (mediaType === 'tv') {
+      params.set('s', String(season ?? 1));
+      params.set('e', String(episode ?? 1));
+      if (autoSkip) {
+        params.set('autonext', 'true');
+        params.set('autoskip', 'true');
+      }
+      return withQuery(`https://cinesrc.st/embed/tv/${tmdbId}`, params);
+    }
+
+    return withQuery(`https://cinesrc.st/embed/movie/${tmdbId}`, params);
+  },
+};
+
 const videasyAdapter: PlayerAdapter = {
   name: 'videasy',
-  displayName: 'Easee',
+  displayName: 'Orion',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
     const params = new URLSearchParams();
 
@@ -60,7 +83,7 @@ const videasyAdapter: PlayerAdapter = {
 
 const vidlinkAdapter: PlayerAdapter = {
   name: 'vidlink',
-  displayName: 'Link',
+  displayName: 'Pulsar',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
     const colors = 'primaryColor=ef4444&secondaryColor=a2a2a2&iconColor=eefdec&muted=false';
 
@@ -74,7 +97,7 @@ const vidlinkAdapter: PlayerAdapter = {
 
 const multiEmbedAdapter: PlayerAdapter = {
   name: 'multiembed',
-  displayName: 'Multi',
+  displayName: 'Quasar',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) => {
     if (mediaType === 'tv' && season && episode) {
       return `https://multiembed.mov/?video_id=${tmdbId}&tmdb=1&s=${season}&e=${episode}`;
@@ -85,7 +108,7 @@ const multiEmbedAdapter: PlayerAdapter = {
 
 const vidnestAdapter: PlayerAdapter = {
   name: 'vidnest',
-  displayName: 'Nest',
+  displayName: 'Solar',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) =>
     `https://vidnest.fun${getMediaPath({ mediaType, tmdbId, season, episode })}`,
 };
@@ -113,14 +136,14 @@ const vidnestAdapter: PlayerAdapter = {
 
 const vidzeeAdapter: PlayerAdapter = {
   name: 'vidzee',
-  displayName: 'Zee',
+  displayName: 'Vega',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) =>
     `https://player.vidzee.wtf/embed${getMediaPath({ mediaType, tmdbId, season, episode })}`,
 };
 
 const vixsrcAdapter: PlayerAdapter = {
   name: 'vixsrc',
-  displayName: 'Vix',
+  displayName: 'Cosmo',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay }) => {
     const params = new URLSearchParams({
       primaryColor: 'B20710',
@@ -156,40 +179,44 @@ const vixsrcAdapter: PlayerAdapter = {
 //   },
 // };
 
-// const vidyAdapter: PlayerAdapter = {
-//   name: 'vidy',
-//   displayName: 'Vidy',
-//   getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
-//     const params = new URLSearchParams({
-//       color: 'DC2626',
-//     });
-//
-//     if (autoPlay) {
-//       params.set('autoplay', 'true');
-//     }
-//     if (mediaType === 'tv' && season && episode && autoSkip) {
-//       params.set('nextEpisode', 'true');
-//       params.set('episodeSelector', 'true');
-//       params.set('autoplayNextEpisode', 'true');
-//     }
-//
-//     return withQuery(
-//       `https://www.vidy.st${getMediaPath({ mediaType, tmdbId, season, episode })}`,
-//       params,
-//     );
-//   },
-// };
+const vidyAdapter: PlayerAdapter = {
+  name: 'vidy',
+  displayName: 'Nova',
+  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
+    const params = new URLSearchParams({
+      color: 'E11D48',
+    });
+
+    if (autoPlay) {
+      params.set('autoplay', 'true');
+    }
+    if (mediaType === 'tv' && autoSkip) {
+      params.set('nextEpisode', 'true');
+      params.set('episodeSelector', 'true');
+      params.set('autoplayNextEpisode', 'true');
+    }
+
+    const path =
+      mediaType === 'tv'
+        ? `/tv/${tmdbId}/${season ?? 1}/${episode ?? 1}`
+        : `/movie/${tmdbId}`;
+
+    return withQuery(`https://vidy.st${path}`, params);
+  },
+};
 
 const vidSparkAdapter: PlayerAdapter = {
   name: 'vidspark',
-  displayName: 'Spark',
+  displayName: 'Comet',
   getEmbedUrl: ({ mediaType, tmdbId, season, episode }) =>
     `https://vidspark.to${getMediaPath({ mediaType, tmdbId, season, episode })}`,
 };
 
 export const availableAdapters: PlayerAdapter[] = [
+  cinesrcAdapter,
   videasyAdapter,
   vidlinkAdapter,
+  vidyAdapter,
   multiEmbedAdapter,
   vidnestAdapter,
   vidzeeAdapter,
