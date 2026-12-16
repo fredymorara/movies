@@ -14,6 +14,7 @@ export interface MediaItem {
   first_air_date?: string;
   genre_ids?: number[];
   media_type?: 'movie' | 'tv' | 'person';
+  original_language?: string;
 }
 
 export interface Genre {
@@ -150,6 +151,28 @@ interface SeasonDetail {
   air_date: string | null;
   poster_path: string | null;
   overview: string;
+}
+
+export interface TMDBCollection {
+  id: number;
+  name: string;
+  overview?: string;
+  poster_path: string | null;
+  backdrop_path: string | null;
+}
+
+export interface TMDBLogo {
+  file_path: string;
+  iso_639_1: string | null;
+  vote_average: number;
+  vote_count?: number;
+  width: number;
+  height: number;
+}
+
+export interface TMDBImagesResponse {
+  id: number;
+  logos: TMDBLogo[];
 }
 
 export interface TMDBPaginatedResponse<T> {

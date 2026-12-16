@@ -9,6 +9,8 @@ import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
 import { ServerSelector } from '@/components/VideoPlayer';
+import { AmbientBackdrop } from '@/components/AmbientBackdrop';
+import { TitleLogo } from '@/components/TitleLogo';
 import { availableAdapters, type PlayerAdapter } from '@/lib/player-adapters';
 import { getBackdropUrl, getImageUrl } from '@/lib/tmdb';
 import type { MediaItem, MovieDetails } from '@/lib/tmdb-types';
@@ -24,9 +26,10 @@ const CommentsSection = dynamic(
 interface MovieWatchViewProps {
   movie: MovieDetails;
   isAvailable: boolean;
+  logoPath?: string | null;
 }
 
-export function MovieWatchView({ movie, isAvailable }: MovieWatchViewProps) {
+export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewProps) {
   const [selectedAdapter, setSelectedAdapter] = useState<PlayerAdapter>(
     () => availableAdapters[0]
   );
@@ -46,19 +49,23 @@ export function MovieWatchView({ movie, isAvailable }: MovieWatchViewProps) {
 
   return (
     <div className="relative min-h-screen pb-12 bg-bg-primary overflow-x-clip animate-fade-in">
+      <AmbientBackdrop
+        backdropPath={backdropSource}
+        heightClassName="h-[145svh]"
+        intensity="section"
+      />
       {backdropSource && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[85vh] min-h-[600px] max-h-[960px] overflow-hidden z-0">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[88svh] overflow-hidden hero-backdrop-mask z-0"
+        >
           <img
             src={getBackdropUrl(backdropSource, 'w1280')}
             alt=""
-            aria-hidden="true"
             decoding="async"
-            fetchPriority="high"
-            className="w-full h-full object-cover object-top opacity-35"
+            className="w-full h-full object-cover object-center opacity-25 md:opacity-30 scale-105"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/70 to-bg-primary" />
-          <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-bg-primary/75 to-transparent" />
-          <div className="absolute inset-0 bg-linear-to-b from-bg-primary/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-b from-bg-primary/55 via-bg-primary/40 to-transparent" />
         </div>
       )}
 
@@ -106,6 +113,8 @@ export function MovieWatchView({ movie, isAvailable }: MovieWatchViewProps) {
               tmdbId={movie.id}
               title={movie.title}
               posterPath={movie.poster_path}
+              backdropPath={backdropSource}
+              logoPath={logoPath}
               selectedAdapter={selectedAdapter}
               onSelectAdapter={handleSelectAdapter}
               hideServerSelector
@@ -124,7 +133,7 @@ export function MovieWatchView({ movie, isAvailable }: MovieWatchViewProps) {
               />
             </div>
 
-            <section className="md:col-span-7 xl:col-span-1 rounded-2xl border border-white/10 bg-bg-secondary/85 p-5 sm:p-6 shadow-xl space-y-4">
+            <section className="md:col-span-7 xl:col-span-1 rounded-2xl glass-acrylic p-5 sm:p-6 space-y-4">
               <div className="flex items-start gap-4">
                 {movie.poster_path && (
                   <div className="w-16 sm:w-20 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
@@ -135,10 +144,14 @@ export function MovieWatchView({ movie, isAvailable }: MovieWatchViewProps) {
                     />
                   </div>
                 )}
-                <div className="flex-1 min-w-0 space-y-1">
-                  <h1 className="text-xl sm:text-2xl font-outfit font-bold text-white tracking-tight leading-tight">
-                    {movie.title}
-                  </h1>
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <TitleLogo
+                    logoPath={logoPath}
+                    title={movie.title}
+                    as="h1"
+                    imgClassName="max-h-12 sm:max-h-14 w-auto max-w-[230px] object-contain object-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
+                    textClassName="text-xl sm:text-2xl font-outfit font-bold text-white tracking-tight leading-tight"
+                  />
                   {movie.tagline && (
                     <p className="text-xs sm:text-sm italic text-zinc-400">
                       {movie.tagline}

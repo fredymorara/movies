@@ -7,6 +7,8 @@
   --color-bg-secondary: #07070a;
   --color-bg-tertiary: #0e0e14;
   --color-bg-hover: #14141c;
+  --color-surface-1: #0a0a0f;
+  --color-surface-2: #111118;
   
   --color-accent-red: #E11D48;
   --color-accent-red-light: #F43F5E;
@@ -153,6 +155,77 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.05);
 }
 
+.glass-acrylic {
+  background-color: rgba(10, 10, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ambient-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 32%,
+    rgba(0, 0, 0, 0.72) 55%,
+    rgba(0, 0, 0, 0.3) 78%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 32%,
+    rgba(0, 0, 0, 0.72) 55%,
+    rgba(0, 0, 0, 0.3) 78%,
+    transparent 100%
+  );
+}
+
+.hero-backdrop-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 54%,
+    rgba(0, 0, 0, 0.65) 74%,
+    rgba(0, 0, 0, 0.22) 89%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 54%,
+    rgba(0, 0, 0, 0.65) 74%,
+    rgba(0, 0, 0, 0.22) 89%,
+    transparent 100%
+  );
+}
+
+.spotlight-backdrop-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.65) 14%,
+    #000 26%,
+    #000 74%,
+    rgba(0, 0, 0, 0.65) 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.65) 14%,
+    #000 26%,
+    #000 74%,
+    rgba(0, 0, 0, 0.65) 86%,
+    transparent 100%
+  );
+}
+
+.rank-numeral {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92);
+  color: rgba(3, 3, 5, 0.35);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -182,6 +255,11 @@ h1, h2, h3, h4, h5, h6 {
   .glass-navbar {
     background-color: rgba(3, 3, 5, 0.7);
     backdrop-filter: blur(24px);
+  }
+
+  .glass-acrylic {
+    background-color: rgba(14, 14, 20, 0.58);
+    backdrop-filter: blur(16px) saturate(140%);
   }
 }
 

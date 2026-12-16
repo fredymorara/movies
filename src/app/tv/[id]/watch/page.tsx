@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTVDetails } from '@/lib/tmdb';
+import { getTVDetails, getTitleLogo } from '@/lib/tmdb';
 import { TVWatchView } from '@/components/TVWatchView';
 import { NotFoundState } from '@/components/NotFoundState';
 
@@ -39,9 +39,15 @@ export default async function TVWatchPage(props: {
   const id = Number(idParam);
 
   let tvShow = null;
+  let logoPath: string | null = null;
   if (Number.isInteger(id) && id > 0) {
     try {
-      tvShow = await getTVDetails(id);
+      const [tvResult, logoResult] = await Promise.all([
+        getTVDetails(id),
+        getTitleLogo('tv', id),
+      ]);
+      tvShow = tvResult;
+      logoPath = logoResult;
     } catch {
       tvShow = null;
     }
@@ -56,5 +62,5 @@ export default async function TVWatchPage(props: {
     );
   }
 
-  return <TVWatchView tvShow={tvShow} />;
+  return <TVWatchView tvShow={tvShow} logoPath={logoPath} />;
 }

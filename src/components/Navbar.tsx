@@ -69,10 +69,10 @@ const Navbar = () => {
 
   return (
     <>
-      <div className={`fixed top-0 w-full flex flex-col items-center transition-all duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-6 px-2 md:px-4' : 'pt-4 md:pt-6 px-4'}`} style={{ zIndex: 9999 }}>
+      <div className={`fixed top-0 w-full flex flex-col items-center transition-all duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-5 px-2 md:px-4' : 'pt-3 md:pt-5 px-4 bg-linear-to-b from-bg-primary/70 via-bg-primary/25 to-transparent'}`} style={{ zIndex: 9999 }}>
         <nav 
           className={`pointer-events-auto transition-all duration-300 w-full ${
-            isScrolled ? 'glass-navbar py-2.5 md:py-3 px-4 md:px-6 lg:w-max rounded-full' : 'bg-transparent border border-transparent py-3 md:py-4 px-4 md:px-6 max-w-7xl rounded-full'
+            isScrolled ? 'glass-acrylic py-2 md:py-2.5 px-4 md:px-6 lg:w-max rounded-full' : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-[1680px] rounded-full'
           }`}
         >
           <div className="flex items-center justify-between gap-4 lg:gap-8">
@@ -136,7 +136,7 @@ const Navbar = () => {
                 {user && userMenuOpen && (
                   <>
                     <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 w-full h-full cursor-default bg-transparent border-none p-0 m-0" onClick={() => setUserMenuOpen(false)}></button>
-                    <div role="menu" aria-label="User account menu" className="absolute right-0 mt-4 w-56 glass-navbar rounded-2xl py-2 z-50 animate-fade-in origin-top-right">
+                    <div role="menu" aria-label="User account menu" className="absolute right-0 mt-4 w-56 glass-acrylic rounded-2xl py-2 z-50 animate-fade-in origin-top-right">
                       <div className="px-4 py-3 border-b border-white/5 mb-2">
                         <p className="text-white font-bold truncate">{user.name}</p>
                         <p className="text-zinc-500 text-xs truncate">{user.email}</p>

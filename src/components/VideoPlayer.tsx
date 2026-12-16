@@ -1,9 +1,12 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import React, { useEffect, useState } from "react";
 import { AlertCircle, Play } from "lucide-react";
 import { availableAdapters, type PlayerAdapter } from "@/lib/player-adapters";
+import { getBackdropUrl } from "@/lib/tmdb";
 import { NextEpisodeNotice } from "@/components/NextEpisodeNotice";
+import { TitleLogo } from "@/components/TitleLogo";
 import type { NextEpisode } from "@/lib/tmdb-types";
 
 interface ServerSelectorProps {
@@ -21,7 +24,7 @@ export const ServerSelector: React.FC<ServerSelectorProps> = ({
   streamError,
   isPlaying,
 }) => (
-  <section className="rounded-2xl border border-white/10 bg-bg-secondary/85 p-4 sm:p-5 shadow-xl">
+  <section className="rounded-2xl glass-acrylic p-4 sm:p-5">
     <div className="flex items-center justify-between gap-2 mb-3.5">
       <div className="flex items-center gap-2">
         <span className="w-1.5 h-1.5 rounded-full bg-accent-red" />
@@ -86,6 +89,8 @@ interface VideoPlayerProps {
   episode?: number;
   title?: string;
   posterPath?: string | null;
+  backdropPath?: string | null;
+  logoPath?: string | null;
   nextEpisode?: NextEpisode | null;
   selectedAdapter?: PlayerAdapter;
   onSelectAdapter?: (adapter: PlayerAdapter) => void;
@@ -100,6 +105,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   season,
   episode,
   title,
+  posterPath,
+  backdropPath,
+  logoPath,
   nextEpisode,
   selectedAdapter,
   onSelectAdapter,
@@ -163,28 +171,40 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     onStreamError?.(null);
   };
 
+  const prePlayBackdrop = backdropPath || posterPath || null;
+
   // If we haven't clicked play yet, or it's a placeholder
   if (!isPlaying || isPlaceholder) {
     return (
       <div className="w-full">
         <div
-          className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-accent-red/20 shadow-[0_0_15px_rgba(225,29,72,0.1)] transition-all duration-700 ease-spring group hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] hover:border-accent-red/50 flex flex-col items-center justify-center ${
+          className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.65)] transition-all duration-500 ease-spring group hover:border-white/20 flex flex-col items-center justify-center ${
             hideServerSelector ? "" : "mb-6"
           }`}
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.15)_0%,#030305_70%)] opacity-50"></div>
+          {prePlayBackdrop && (
+            <img
+              src={getBackdropUrl(prePlayBackdrop, "w1280")}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-45 scale-105 transition-transform duration-700 ease-spring group-hover:scale-110 pointer-events-none"
+            />
+          )}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(3,3,5,0.35)_0%,rgba(3,3,5,0.88)_85%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.16)_0%,transparent_60%)] pointer-events-none" />
 
-          {/* Central Play Button Area */}
-          <div className="relative z-10 flex flex-col items-center">
+          {/* Central Play Button & Title Artwork */}
+          <div className="relative z-10 flex flex-col items-center px-6 text-center max-w-xl">
             <button
               onClick={() => {
                 setIsPlaying(true);
                 onPlayStateChange?.(true);
               }}
               aria-label={`Play ${title || (mediaType === "movie" ? "Movie" : "Episode")}`}
-              className="w-20 h-20 rounded-full flex items-center justify-center mb-6 group/btn relative focus:outline-none"
+              className="w-20 h-20 rounded-full flex items-center justify-center mb-5 group/btn relative focus:outline-none active:scale-95 transition-transform duration-200"
             >
-              <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-bg-secondary/90 border border-white/20 text-white transition-all duration-300 group-hover/btn:bg-accent-red group-hover/btn:border-accent-red group-hover/btn:scale-110 shadow-[0_8px_24px_rgba(225,29,72,0.28)]">
+              <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-bg-secondary/85 backdrop-blur-md border border-white/20 text-white transition-all duration-300 group-hover/btn:bg-accent-red group-hover/btn:border-accent-red group-hover/btn:scale-110 shadow-[0_8px_28px_rgba(225,29,72,0.35)]">
                 <Play className="w-8 h-8 ml-1 fill-current" />
               </div>
             </button>
@@ -206,8 +226,17 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   to enable playback.
                 </p>
               </div>
+            ) : logoPath && title ? (
+              <TitleLogo
+                logoPath={logoPath}
+                title={title}
+                as="div"
+                priority
+                imgClassName="max-h-14 sm:max-h-20 md:max-h-24 w-auto max-w-[260px] sm:max-w-[340px] mx-auto object-contain object-center drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)]"
+                textClassName="text-lg md:text-2xl font-bold font-outfit text-white drop-shadow-lg"
+              />
             ) : (
-              <h3 className="text-lg md:text-xl font-bold font-outfit text-white">
+              <h3 className="text-lg md:text-xl font-bold font-outfit text-white drop-shadow-lg">
                 Play {title || (mediaType === "movie" ? "Movie" : "Episode")}
               </h3>
             )}
@@ -232,7 +261,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div className="w-full animate-fade-in">
       <div
-        className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-accent-red/20 shadow-[0_0_15px_rgba(225,29,72,0.1)] transition-all duration-700 ease-spring hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] hover:border-accent-red/50 ${
+        className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.65)] transition-all duration-500 ease-spring hover:border-white/20 ${
           hideServerSelector ? "" : "mb-6"
         }`}
       >

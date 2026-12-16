@@ -7,7 +7,10 @@ import type {
   TVShowDetails,
   SeasonDetails,
   Genre,
+  TMDBCollection,
+  TMDBImagesResponse,
 } from './tmdb-types';
+import { filterDiscoverable, releasedDiscoverParams } from './content-filter';
 
 const BASE_URL = 'https://api.themoviedb.org/3';
 const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
@@ -120,18 +123,99 @@ export async function getTopRated(
 
 
 
+/** Get trending movies, TV shows, or both, filtered to released discoverable items. */
+export async function getTrendingFiltered(
+  mediaType: 'all' | 'movie' | 'tv' = 'all',
+  timeWindow: 'day' | 'week' = 'day'
+): Promise<MediaItem[]> {
+  const res = await getTrending(mediaType, timeWindow);
+  const fallback = mediaType === 'all' ? undefined : mediaType;
+  return filterDiscoverable(res.results, fallback);
+}
+
+/** Discover released movies or TV shows with custom TMDB filters. */
+export async function discoverMedia(
+  mediaType: 'movie' | 'tv',
+  params: Record<string, string> = {},
+  page: number = 1
+): Promise<MediaItem[]> {
+  const mergedParams: Record<string, string> = {
+    ...releasedDiscoverParams(mediaType),
+    ...params,
+    page: String(page),
+  };
+  const res = await tmdbFetch<TMDBPaginatedResponse<MediaItem>>(
+    `/discover/${mediaType}`,
+    mergedParams
+  );
+  return filterDiscoverable(res.results, mediaType);
+}
+
+/** Get movies currently playing in US theaters, filtered to released items. */
+export async function getNowPlayingMovies(page: number = 1): Promise<MediaItem[]> {
+  const res = await tmdbFetch<TMDBPaginatedResponse<MediaItem>>(
+    '/movie/now_playing',
+    { page: String(page), region: 'US' }
+  );
+  return filterDiscoverable(res.results, 'movie');
+}
+
+/** Get a TMDB franchise collection for backdrop artwork. */
+export async function getCollection(id: number): Promise<TMDBCollection> {
+  return tmdbFetch<TMDBCollection>(`/collection/${id}`);
+}
+
+/** Get the best English title logo path for a movie or TV show. */
+export async function getTitleLogo(
+  mediaType: 'movie' | 'tv',
+  id: number
+): Promise<string | null> {
+  try {
+    const res = await tmdbFetch<TMDBImagesResponse>(`/${mediaType}/${id}/images`, {
+      include_image_language: 'en,null',
+    });
+    if (!res.logos || res.logos.length === 0) return null;
+
+    const sorted = [...res.logos].sort((a, b) => {
+      const aEn = a.iso_639_1 === 'en' ? 1 : 0;
+      const bEn = b.iso_639_1 === 'en' ? 1 : 0;
+      if (aEn !== bEn) return bEn - aEn;
+      if (b.vote_average !== a.vote_average) return b.vote_average - a.vote_average;
+      return (b.width || 0) - (a.width || 0);
+    });
+
+    return sorted[0]?.file_path ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** Get full movie details with credits, videos, recommendations, and release dates. */
 export async function getMovieDetails(id: number): Promise<MovieDetails> {
-  return tmdbFetch<MovieDetails>(`/movie/${id}`, {
+  const movie = await tmdbFetch<MovieDetails>(`/movie/${id}`, {
     append_to_response: 'credits,videos,recommendations,release_dates',
   });
+  if (movie.recommendations?.results) {
+    movie.recommendations.results = filterDiscoverable(
+      movie.recommendations.results,
+      'movie'
+    );
+  }
+  return movie;
 }
 
 /** Get full TV show details with credits, videos, and recommendations. */
 export async function getTVDetails(id: number): Promise<TVShowDetails> {
-  return tmdbFetch<TVShowDetails>(`/tv/${id}`, {
+  const tvShow = await tmdbFetch<TVShowDetails>(`/tv/${id}`, {
     append_to_response: 'credits,videos,recommendations',
   });
+  if (tvShow.recommendations?.results) {
+    tvShow.recommendations.results = filterDiscoverable(
+      tvShow.recommendations.results,
+      'tv'
+    );
+  }
+  return tvShow;
 }
 
 /** Get basic TV show details without extra appended payloads. */

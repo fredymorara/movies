@@ -1,5 +1,9 @@
 export const SkeletonCard = ({ aspect = '2/3' }: { aspect?: string }) => (
-  <div className="w-full rounded-lg skeleton-shimmer" style={{ aspectRatio: aspect }}></div>
+  <div className="w-full rounded-xl skeleton-shimmer" style={{ aspectRatio: aspect }}></div>
+);
+
+export const SkeletonLandscape = () => (
+  <div className="w-full aspect-video rounded-xl skeleton-shimmer"></div>
 );
 
 export const SkeletonGrid = () => (

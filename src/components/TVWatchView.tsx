@@ -14,6 +14,8 @@ import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
 import { SkeletonEpisode, SkeletonWatchTV } from '@/components/SkeletonLoader';
 import { ServerSelector } from '@/components/VideoPlayer';
+import { AmbientBackdrop } from '@/components/AmbientBackdrop';
+import { TitleLogo } from '@/components/TitleLogo';
 import { availableAdapters, type PlayerAdapter } from '@/lib/player-adapters';
 import { getBackdropUrl, getImageUrl } from '@/lib/tmdb';
 import type { MediaItem, TVShowDetails } from '@/lib/tmdb-types';
@@ -28,9 +30,10 @@ const CommentsSection = dynamic(
 
 interface TVWatchViewProps {
   tvShow: TVShowDetails;
+  logoPath?: string | null;
 }
 
-function TVWatchContent({ tvShow }: TVWatchViewProps) {
+function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
   const searchParams = useSearchParams();
   const requestedSeason = Number(searchParams.get('season'));
   const requestedEpisode = Number(searchParams.get('episode'));
@@ -77,19 +80,23 @@ function TVWatchContent({ tvShow }: TVWatchViewProps) {
 
   return (
     <div className="relative min-h-screen pb-12 bg-bg-primary overflow-x-clip animate-fade-in">
+      <AmbientBackdrop
+        backdropPath={backdropSource}
+        heightClassName="h-[145svh]"
+        intensity="section"
+      />
       {backdropSource && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[85vh] min-h-[600px] max-h-[960px] overflow-hidden z-0">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[88svh] overflow-hidden hero-backdrop-mask z-0"
+        >
           <img
             src={getBackdropUrl(backdropSource, 'w1280')}
             alt=""
-            aria-hidden="true"
             decoding="async"
-            fetchPriority="high"
-            className="w-full h-full object-cover object-top opacity-35"
+            className="w-full h-full object-cover object-center opacity-25 md:opacity-30 scale-105"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/70 to-bg-primary" />
-          <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-bg-primary/75 to-transparent" />
-          <div className="absolute inset-0 bg-linear-to-b from-bg-primary/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-b from-bg-primary/55 via-bg-primary/40 to-transparent" />
         </div>
       )}
 
@@ -119,6 +126,8 @@ function TVWatchContent({ tvShow }: TVWatchViewProps) {
                   episode={activeEpisode}
                   title={tvShow.name}
                   posterPath={tvShow.poster_path}
+                  backdropPath={backdropSource}
+                  logoPath={logoPath}
                   nextEpisode={tvShow.next_episode_to_air}
                   selectedAdapter={selectedAdapter}
                   onSelectAdapter={handleSelectAdapter}
@@ -138,7 +147,7 @@ function TVWatchContent({ tvShow }: TVWatchViewProps) {
                   />
                 </div>
 
-                <section className="md:col-span-7 rounded-2xl border border-white/10 bg-bg-secondary/85 p-5 sm:p-6 shadow-xl space-y-4">
+                <section className="md:col-span-7 rounded-2xl glass-acrylic p-5 sm:p-6 space-y-4">
                   <div className="flex items-start gap-4">
                     {tvShow.poster_path && (
                       <div className="w-16 sm:w-20 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
@@ -149,10 +158,14 @@ function TVWatchContent({ tvShow }: TVWatchViewProps) {
                         />
                       </div>
                     )}
-                    <div className="flex-1 min-w-0 space-y-1">
-                      <h1 className="text-xl sm:text-2xl font-outfit font-bold text-white tracking-tight leading-tight">
-                        {tvShow.name}
-                      </h1>
+                    <div className="flex-1 min-w-0 space-y-1.5">
+                      <TitleLogo
+                        logoPath={logoPath}
+                        title={tvShow.name}
+                        as="h1"
+                        imgClassName="max-h-12 sm:max-h-14 w-auto max-w-[230px] object-contain object-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
+                        textClassName="text-xl sm:text-2xl font-outfit font-bold text-white tracking-tight leading-tight"
+                      />
                       {tvShow.tagline && (
                         <p className="text-xs sm:text-sm italic text-zinc-400">
                           {tvShow.tagline}
@@ -201,7 +214,7 @@ function TVWatchContent({ tvShow }: TVWatchViewProps) {
 
             {/* Right Column: Season & Episode Selector */}
             <div className="xl:col-span-4">
-              <div className="bg-bg-secondary/85 border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-xl">
+              <div className="glass-acrylic rounded-2xl flex flex-col overflow-hidden">
                 <div className="p-4 border-b border-white/5 bg-bg-tertiary">
                   {tvShow.seasons && (
                     <SeasonSelector
@@ -278,10 +291,10 @@ function TVWatchContent({ tvShow }: TVWatchViewProps) {
   );
 }
 
-export function TVWatchView({ tvShow }: TVWatchViewProps) {
+export function TVWatchView({ tvShow, logoPath }: TVWatchViewProps) {
   return (
     <Suspense fallback={<SkeletonWatchTV />}>
-      <TVWatchContent tvShow={tvShow} />
+      <TVWatchContent tvShow={tvShow} logoPath={logoPath} />
     </Suspense>
   );
 }

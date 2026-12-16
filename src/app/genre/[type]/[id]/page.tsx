@@ -39,48 +39,53 @@ export default function GenreCategoryPage() {
   const results = data?.results || [];
 
   return (
-    <div className="min-h-screen w-full pt-24 pb-12 px-4 md:px-8">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-border pb-6">
-        <div>
-          <h1 className="text-3xl md:text-5xl font-outfit font-bold text-white mb-2 capitalize">
-            {genreName}
-          </h1>
-          <p className="text-zinc-400">
-            Explore {type === 'movie' ? 'movies' : 'TV shows'} in this category
-          </p>
+    <div className="relative min-h-screen w-full overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(225,29,72,0.14),transparent_68%)] z-0"
+      />
+      <div className="relative z-10 max-w-[1680px] mx-auto pt-24 pb-12 px-4 sm:px-6 lg:px-10 xl:px-12">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
+          <div>
+            <h1 className="text-3xl md:text-5xl font-outfit font-bold text-white mb-2 capitalize tracking-tight">
+              {genreName}
+            </h1>
+            <p className="text-zinc-400 text-sm sm:text-base">
+              Explore released {type === 'movie' ? 'movies' : 'TV shows'} in this category
+            </p>
+          </div>
+
+          {/* Sort Select */}
+          <div className="flex items-center gap-3 glass-acrylic px-4 py-2.5 rounded-full self-start md:self-auto">
+            <span className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Sort by</span>
+            <select 
+              aria-label="Sort media"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="bg-transparent text-white text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light rounded cursor-pointer"
+            >
+              <option value="popularity.desc" className="bg-surface-1 text-white">Popularity (Desc)</option>
+              <option value="popularity.asc" className="bg-surface-1 text-white">Popularity (Asc)</option>
+              <option value="vote_average.desc" className="bg-surface-1 text-white">Rating (Desc)</option>
+              <option value="vote_average.asc" className="bg-surface-1 text-white">Rating (Asc)</option>
+              {type === 'movie' ? (
+                <>
+                  <option value="primary_release_date.desc" className="bg-surface-1 text-white">Release Date (Newest)</option>
+                  <option value="primary_release_date.asc" className="bg-surface-1 text-white">Release Date (Oldest)</option>
+                </>
+              ) : (
+                <>
+                  <option value="first_air_date.desc" className="bg-surface-1 text-white">Release Date (Newest)</option>
+                  <option value="first_air_date.asc" className="bg-surface-1 text-white">Release Date (Oldest)</option>
+                </>
+              )}
+            </select>
+          </div>
         </div>
 
-        {/* Sort Select */}
-        <div className="flex items-center gap-3 bg-bg-secondary px-4 py-2 rounded-lg border border-border">
-          <span className="text-sm text-zinc-400 font-medium">Sort by:</span>
-          <select 
-            aria-label="Sort media"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="bg-transparent text-white text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light rounded cursor-pointer"
-          >
-            <option value="popularity.desc" className="bg-bg-secondary text-white">Popularity (Desc)</option>
-            <option value="popularity.asc" className="bg-bg-secondary text-white">Popularity (Asc)</option>
-            <option value="vote_average.desc" className="bg-bg-secondary text-white">Rating (Desc)</option>
-            <option value="vote_average.asc" className="bg-bg-secondary text-white">Rating (Asc)</option>
-            {type === 'movie' ? (
-              <>
-                <option value="primary_release_date.desc" className="bg-bg-secondary text-white">Release Date (Newest)</option>
-                <option value="primary_release_date.asc" className="bg-bg-secondary text-white">Release Date (Oldest)</option>
-              </>
-            ) : (
-              <>
-                <option value="first_air_date.desc" className="bg-bg-secondary text-white">Release Date (Newest)</option>
-                <option value="first_air_date.asc" className="bg-bg-secondary text-white">Release Date (Oldest)</option>
-              </>
-            )}
-          </select>
-        </div>
-      </div>
-
-      {/* Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 animate-fade-in">
+        {/* Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-3.5 md:gap-5 animate-fade-in">
         {isLoading ? (
           <>
             {Array.from({ length: 24 }, (_, index) => index + 1).map((n) => (
@@ -121,6 +126,7 @@ export default function GenreCategoryPage() {
           <p className="text-zinc-400">Try changing your sort criteria or check back later.</p>
         </div>
       )}
+      </div>
     </div>
   );
 }

@@ -38,11 +38,9 @@ function SearchContent() {
   const renderContent = () => {
     if (isLoading) {
       return (
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => (
-            <div key={n} className="w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0">
-              <SkeletonCard />
-            </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-3.5 md:gap-5">
+          {Array.from({ length: 14 }, (_, idx) => idx + 1).map((n) => (
+            <SkeletonCard key={n} />
           ))}
         </div>
       );
@@ -51,18 +49,17 @@ function SearchContent() {
     if (filteredResults.length > 0) {
       return (
         <>
-          <div className="flex flex-wrap justify-center gap-4 md:gap-6 animate-fade-in">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-3.5 md:gap-5 animate-fade-in">
             {filteredResults.map((item: MediaItem) => (
-              <div key={`${item.media_type}-${item.id}`} className="w-[140px] sm:w-[160px] md:w-[180px] lg:w-[200px] shrink-0">
-                <MediaCard
-                  id={item.id}
-                  title={item.media_type === 'movie' ? (item.title || '') : (item.name || '')}
-                  posterPath={item.poster_path}
-                  voteAverage={item.vote_average}
-                  releaseDate={item.media_type === 'movie' ? item.release_date : item.first_air_date}
-                  mediaType={item.media_type as 'movie' | 'tv'}
-                />
-              </div>
+              <MediaCard
+                key={`${item.media_type}-${item.id}`}
+                id={item.id}
+                title={item.media_type === 'movie' ? (item.title || '') : (item.name || '')}
+                posterPath={item.poster_path}
+                voteAverage={item.vote_average}
+                releaseDate={item.media_type === 'movie' ? item.release_date : item.first_air_date}
+                mediaType={item.media_type as 'movie' | 'tv'}
+              />
             ))}
           </div>
           
@@ -89,46 +86,53 @@ function SearchContent() {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-12 max-w-7xl mx-auto px-4 md:px-8">
-      {/* Search Header */}
-      <div className="mb-12">
-        <h1 className="text-3xl md:text-5xl font-outfit font-bold text-center mb-8">
-          Search
-        </h1>
-        <SearchBar variant="page" defaultValue={initialQuery} />
-      </div>
+    <div className="relative min-h-screen overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(225,29,72,0.14),transparent_68%)] z-0"
+      />
+      <div className="relative z-10 pt-24 pb-12 max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+        {/* Search Header */}
+        <div className="mb-10 max-w-3xl mx-auto">
+          <h1 className="text-3xl md:text-5xl font-outfit font-bold text-center mb-6 tracking-tight">
+            Search
+          </h1>
+          <SearchBar variant="page" defaultValue={initialQuery} />
+        </div>
 
-      {initialQuery && (
-        <>
-          {/* Tabs */}
-          <div className="flex items-center justify-center gap-4 mb-8">
-            {(['all', 'movie', 'tv'] as const).map((t) => (
-              <button
-                key={t}
-                onClick={() => setFilter(t)}
-                className={`px-6 py-2 rounded-full font-medium transition-colors capitalize border
-                  ${filter === t
-                    ? 'bg-accent-red border-accent-red text-white glow-red'
-                    : 'bg-bg-secondary border-border text-zinc-400 hover:text-white hover:border-zinc-500'
+        {initialQuery && (
+          <>
+            {/* Tabs */}
+            <div className="flex items-center justify-center gap-3 mb-8">
+              {(['all', 'movie', 'tv'] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setFilter(t)}
+                  className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 active:scale-[0.97] capitalize border ${
+                    filter === t
+                      ? 'bg-accent-red border-accent-red text-white shadow-[0_6px_20px_rgba(225,29,72,0.35)]'
+                      : 'glass-acrylic text-zinc-300 hover:text-white hover:border-white/25'
                   }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
 
-          {/* Results Info */}
-          <div className="mb-6 flex justify-between items-center text-zinc-400">
-            <p>
-              Showing results for <span className="text-white font-medium">&quot;{initialQuery}&quot;</span>
-            </p>
-            {data && <p>Page {data.page} of {data.total_pages}</p>}
-          </div>
+            {/* Results Info */}
+            <div className="mb-6 flex justify-between items-center text-sm text-zinc-400">
+              <p>
+                Showing results for <span className="text-white font-medium">&quot;{initialQuery}&quot;</span>
+              </p>
+              {data && <p>Page {data.page} of {data.total_pages}</p>}
+            </div>
 
-          {/* Results Grid */}
-          {renderContent()}
-        </>
-      )}
+            {/* Results Grid */}
+            {renderContent()}
+          </>
+        )}
+      </div>
     </div>
   );
 }

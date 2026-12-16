@@ -15,8 +15,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer aria-label="Site Footer" className="w-full bg-bg-primary border-t border-white/5 mt-auto py-12">
-      <div className="w-full px-6 md:px-10 lg:px-16 flex flex-col md:flex-row justify-between items-center gap-8">
+    <footer aria-label="Site Footer" className="w-full bg-surface-1 border-t border-white/8 mt-auto py-12">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 flex flex-col md:flex-row justify-between items-center gap-8">
         
         {/* Logo Section */}
         <div className="flex flex-col items-center md:items-start gap-4 mb-4 md:mb-0">

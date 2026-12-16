@@ -1,6 +1,7 @@
-import { getMovieDetails, getImageUrl } from '@/lib/tmdb';
+import { getMovieDetails, getImageUrl, getTitleLogo } from '@/lib/tmdb';
 import { SITE_URL, serializeJsonLd } from '@/lib/seo';
 import { isMovieAvailableToStream } from '@/lib/tmdb-filter';
+import { AmbientBackdrop } from '@/components/AmbientBackdrop';
 import { DetailHero } from '@/components/DetailHero';
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
@@ -15,9 +16,15 @@ export default async function MoviePage(props: { params: Promise<{ id: string }>
   const id = Number(idParam);
 
   let movie = null;
+  let logoPath: string | null = null;
   if (Number.isInteger(id) && id > 0) {
     try {
-      movie = await getMovieDetails(id);
+      const [movieResult, logoResult] = await Promise.all([
+        getMovieDetails(id),
+        getTitleLogo('movie', id),
+      ]);
+      movie = movieResult;
+      logoPath = logoResult;
     } catch {
       movie = null;
     }
@@ -68,7 +75,12 @@ export default async function MoviePage(props: { params: Promise<{ id: string }>
   };
 
   return (
-    <div className="min-h-screen pb-12 animate-fade-in">
+    <div className="relative min-h-screen pb-12 overflow-x-clip bg-bg-primary animate-fade-in">
+      <AmbientBackdrop
+        backdropPath={movie.backdrop_path || movie.poster_path}
+        heightClassName="h-[155svh]"
+        intensity="hero"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(movieJsonLd) }}
@@ -79,6 +91,7 @@ export default async function MoviePage(props: { params: Promise<{ id: string }>
         tagline={movie.tagline}
         backdropPath={movie.backdrop_path}
         posterPath={movie.poster_path}
+        logoPath={logoPath}
         voteAverage={movie.vote_average}
         runtime={movie.runtime}
         releaseDate={movie.release_date}
@@ -90,7 +103,7 @@ export default async function MoviePage(props: { params: Promise<{ id: string }>
         availabilityNotice={!isAvailable}
       />
 
-      <div className="max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">
+      <div className="relative z-10 max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">
         {movie.credits?.cast && movie.credits.cast.length > 0 && (
           <CastCarousel cast={movie.credits.cast} />
         )}

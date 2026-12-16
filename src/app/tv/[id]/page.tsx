@@ -1,5 +1,6 @@
-import { getTVDetails, getImageUrl } from '@/lib/tmdb';
+import { getTVDetails, getImageUrl, getTitleLogo } from '@/lib/tmdb';
 import { SITE_URL, serializeJsonLd } from '@/lib/seo';
+import { AmbientBackdrop } from '@/components/AmbientBackdrop';
 import { DetailHero } from '@/components/DetailHero';
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
@@ -14,9 +15,15 @@ export default async function TVPage(props: { params: Promise<{ id: string }> })
   const id = Number(idParam);
 
   let tvShow = null;
+  let logoPath: string | null = null;
   if (Number.isInteger(id) && id > 0) {
     try {
-      tvShow = await getTVDetails(id);
+      const [tvResult, logoResult] = await Promise.all([
+        getTVDetails(id),
+        getTitleLogo('tv', id),
+      ]);
+      tvShow = tvResult;
+      logoPath = logoResult;
     } catch {
       tvShow = null;
     }
@@ -65,7 +72,12 @@ export default async function TVPage(props: { params: Promise<{ id: string }> })
   };
 
   return (
-    <div className="min-h-screen pb-12 animate-fade-in">
+    <div className="relative min-h-screen pb-12 overflow-x-clip bg-bg-primary animate-fade-in">
+      <AmbientBackdrop
+        backdropPath={tvShow.backdrop_path || tvShow.poster_path}
+        heightClassName="h-[155svh]"
+        intensity="hero"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(tvJsonLd) }}
@@ -76,6 +88,7 @@ export default async function TVPage(props: { params: Promise<{ id: string }> })
         tagline={tvShow.tagline}
         backdropPath={tvShow.backdrop_path}
         posterPath={tvShow.poster_path}
+        logoPath={logoPath}
         voteAverage={tvShow.vote_average}
         releaseDate={tvShow.first_air_date}
         genres={tvShow.genres || []}
@@ -86,7 +99,7 @@ export default async function TVPage(props: { params: Promise<{ id: string }> })
         nextEpisode={tvShow.next_episode_to_air}
       />
 
-      <div className="max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">
+      <div className="relative z-10 max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">
         {tvShow.credits?.cast && tvShow.credits.cast.length > 0 && (
           <CastCarousel cast={tvShow.credits.cast} />
         )}

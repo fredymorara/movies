@@ -10,6 +10,7 @@ import { RatingBadge } from './RatingBadge';
 import { useWatchlist } from '@/hooks/useWatchlist';
 import { AuthModal } from './AuthModal';
 import { NextEpisodeNotice } from './NextEpisodeNotice';
+import { TitleLogo } from './TitleLogo';
 import type { NextEpisode } from '@/lib/tmdb-types';
 
 interface DetailHeroProps {
@@ -18,6 +19,7 @@ interface DetailHeroProps {
   tagline?: string | null;
   backdropPath: string | null;
   posterPath: string | null;
+  logoPath?: string | null;
   voteAverage: number;
   runtime?: number | null;
   releaseDate?: string;
@@ -37,6 +39,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   tagline,
   backdropPath,
   posterPath,
+  logoPath,
   voteAverage,
   runtime,
   releaseDate,
@@ -84,20 +87,19 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   };
 
   return (
-    <div className="relative w-full min-h-svh flex items-center pt-32 pb-16 overflow-hidden bg-bg-primary">
-      {/* Background Image with Ethereal Mask */}
+    <div className="relative z-10 w-full min-h-svh flex items-center pt-32 pb-16 overflow-x-clip">
+      {/* Crisp Background Image — alpha-masked at bottom so it melts into page AmbientBackdrop with zero seam */}
       {backdropPath && (
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none hero-backdrop-mask">
           <img
             src={getBackdropUrl(backdropPath, 'w1280')}
             alt={title}
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-40 animate-ken-burns origin-center"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-50 animate-ken-burns origin-center"
             fetchPriority="high"
           />
-          {/* Lightweight Radial Gradient */}
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/10 via-bg-primary/80 to-bg-primary" />
-          <div className="absolute inset-0 z-0 bg-linear-to-t from-bg-primary via-bg-primary/60 to-transparent opacity-100" />
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/12 via-bg-primary/65 to-bg-primary/85" />
+          <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/60 via-black/20 to-transparent" />
         </div>
       )}
 
@@ -128,9 +130,16 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
 
           {/* Details */}
           <div className="flex flex-col flex-1 max-w-3xl text-center md:text-left pt-6">
-            <h1 className="font-outfit text-4xl md:text-6xl lg:text-[4rem] font-black text-white tracking-[-0.03em] leading-[1.05] mb-4 drop-shadow-2xl animate-slide-up opacity-0" style={{ animationDelay: '150ms', animationFillMode: 'both' }}>
-              {title} <span className="font-normal text-zinc-400 tracking-normal">({year})</span>
-            </h1>
+            <div className="mb-4 animate-slide-up opacity-0" style={{ animationDelay: '150ms', animationFillMode: 'both' }}>
+              <TitleLogo
+                logoPath={logoPath}
+                title={title}
+                as="h1"
+                priority
+                imgClassName="max-h-20 sm:max-h-24 md:max-h-28 lg:max-h-32 w-auto max-w-[85%] mx-auto md:mx-0 object-contain object-center md:object-left drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)]"
+                textClassName="font-outfit text-4xl md:text-6xl lg:text-[4rem] font-black text-white tracking-[-0.03em] leading-[1.05] drop-shadow-2xl"
+              />
+            </div>
             
             {tagline && (
               <p className="text-zinc-400 text-xl font-medium italic mb-8 animate-slide-up opacity-0" style={{ animationDelay: '200ms', animationFillMode: 'both' }}>{tagline}</p>
@@ -149,6 +158,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                   <span className="px-2 py-0.5 bg-bg-primary/80 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10">
                     {mediaType}
                   </span>
+                  {year && <span>• {year}</span>}
                   {runtime && <span>• {formatRuntime(runtime)}</span>}
                 </div>
                 
@@ -192,14 +202,14 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                   </div>
                 </button>
               )}
-              <button onClick={handleListToggle} className={`group flex items-center gap-4 rounded-full py-2 pl-6 pr-2 font-bold transition-all duration-300 border active:scale-95 ${isSaved ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' : 'glass-panel text-white hover:bg-white/10 hover:border-white/20'}`} title={isSaved ? "Remove from List" : "Add to List"}>
+              <button onClick={handleListToggle} className={`group flex items-center gap-4 rounded-full py-2 pl-6 pr-2 font-bold transition-all duration-300 border active:scale-95 ${isSaved ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' : 'glass-acrylic text-white hover:bg-white/10 hover:border-white/20'}`} title={isSaved ? "Remove from List" : "Add to List"}>
                 <span className="text-sm uppercase tracking-wide transition-colors duration-300 group-hover:text-white">{isSaved ? 'Saved' : 'My List'}</span>
                 <div className={`flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/40' : 'bg-white/5 group-hover:bg-white/20'}`}>
                   {isSaved ? <Check size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
                 </div>
               </button>
               {trailerKey && (
-                <button type="button" onClick={() => setIsTrailerOpen(true)} className="group flex items-center gap-4 rounded-full border border-white/15 bg-bg-secondary/80 py-2 pl-5 pr-2 text-white transition-all duration-300 hover:border-accent-red/60 hover:bg-bg-hover active:scale-95">
+                <button type="button" onClick={() => setIsTrailerOpen(true)} className="group flex items-center gap-4 rounded-full glass-acrylic py-2 pl-5 pr-2 text-white transition-all duration-300 hover:border-accent-red/60 hover:bg-white/10 active:scale-95">
                   <span className="text-sm font-bold uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Trailer</span>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 group-hover:bg-accent-red">
                     <Clapperboard size={17} aria-hidden="true" />

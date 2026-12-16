@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getMovieDetails } from '@/lib/tmdb';
+import { getMovieDetails, getTitleLogo } from '@/lib/tmdb';
 import { isMovieAvailableToStream } from '@/lib/tmdb-filter';
 import { MovieWatchView } from '@/components/MovieWatchView';
 import { NotFoundState } from '@/components/NotFoundState';
@@ -40,9 +40,15 @@ export default async function MovieWatchPage(props: {
   const id = Number(idParam);
 
   let movie = null;
+  let logoPath: string | null = null;
   if (Number.isInteger(id) && id > 0) {
     try {
-      movie = await getMovieDetails(id);
+      const [movieResult, logoResult] = await Promise.all([
+        getMovieDetails(id),
+        getTitleLogo('movie', id),
+      ]);
+      movie = movieResult;
+      logoPath = logoResult;
     } catch {
       movie = null;
     }
@@ -58,5 +64,5 @@ export default async function MovieWatchPage(props: {
   }
 
   const isAvailable = isMovieAvailableToStream(movie.release_dates);
-  return <MovieWatchView movie={movie} isAvailable={isAvailable} />;
+  return <MovieWatchView movie={movie} isAvailable={isAvailable} logoPath={logoPath} />;
 }

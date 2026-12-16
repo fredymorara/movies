@@ -1,14 +1,31 @@
 'use client';
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+export type ContentRowVariant = 'poster' | 'landscape' | 'ranked' | 'tile';
 
 interface ContentRowProps {
   title: string;
   children: React.ReactNode;
+  variant?: ContentRowVariant;
+  href?: string;
 }
 
-export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
+const ITEM_WIDTH_BY_VARIANT: Record<ContentRowVariant, string> = {
+  poster: 'shrink-0 w-[37vw] sm:w-40 md:w-44 lg:w-48 2xl:w-56',
+  landscape: 'shrink-0 w-[72vw] sm:w-72 md:w-80 lg:w-[21rem] 2xl:w-[25rem]',
+  ranked: 'shrink-0 w-[72vw] sm:w-72 md:w-80 lg:w-[21rem] 2xl:w-[25rem]',
+  tile: 'shrink-0 w-[68vw] sm:w-64 md:w-72 lg:w-80 2xl:w-96',
+};
+
+export const ContentRow: React.FC<ContentRowProps> = ({
+  title,
+  children,
+  variant = 'poster',
+  href,
+}) => {
   const rowRef = useRef<HTMLDivElement>(null);
   const scrollRafRef = useRef<number | null>(null);
   const glideRafRef = useRef<number | null>(null);
@@ -205,57 +222,63 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
     }
   };
 
+  const itemWidthClass = ITEM_WIDTH_BY_VARIANT[variant];
+
   const memoizedChildren = React.useMemo(() => {
     return React.Children.map(children, (child) => (
-      <div className="shrink-0 w-35 sm:w-40 md:w-45 lg:w-50 2xl:w-64">
+      <div className={itemWidthClass}>
         {child}
       </div>
     ));
-  }, [children]);
+  }, [children, itemWidthClass]);
+
+  const titleContent = (
+    <h2 className="inline-flex items-center gap-2.5 text-lg md:text-xl 2xl:text-2xl font-outfit font-bold text-white tracking-[-0.02em] leading-none">
+      <span className="h-5 w-1 rounded-full bg-accent-red shadow-[0_0_12px_rgba(225,29,72,0.65)]" aria-hidden="true" />
+      <span>{title}</span>
+      {href && (
+        <ChevronRight
+          size={18}
+          className="text-zinc-400 transition-transform duration-200 group-hover/title:translate-x-1 group-hover/title:text-white"
+          aria-hidden="true"
+        />
+      )}
+    </h2>
+  );
 
   return (
-    <div className="py-2 group/row relative [content-visibility:auto] [contain-intrinsic-size:auto_340px]">
-      <div className="flex items-end justify-between mb-3 px-5 md:px-12 2xl:px-20">
-        <h2 className="flex items-center gap-3 text-xl md:text-2xl 2xl:text-3xl font-outfit font-black text-white tracking-[-0.03em] leading-none">
-          <span className="h-6 w-1 bg-accent-red shadow-[0_0_14px_rgba(225,29,72,0.65)]" aria-hidden="true" />
-          {title}
-        </h2>
-        
-        {/* Navigation Buttons */}
-        <div className="flex items-center gap-2">
-          <button 
-            onClick={() => scroll('left')}
-            disabled={!showLeftArrow}
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
-              showLeftArrow 
-                ? 'bg-white/5 border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]' 
-                : 'bg-transparent border-white/5 text-white/20 cursor-not-allowed'
-            }`}
-            aria-label="Scroll left"
+    <section className="py-1.5 group/row relative [content-visibility:auto] [contain-intrinsic-size:auto_280px]">
+      <div className="flex items-center justify-between mb-2.5 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20">
+        {href ? (
+          <Link
+            href={href}
+            className="group/title inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light rounded-md"
           >
-            <ChevronLeft size={20} className="pr-0.5" />
-          </button>
-          <button 
-            onClick={() => scroll('right')}
-            disabled={!showRightArrow}
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 ease-spring border ${
-              showRightArrow 
-                ? 'bg-white/5 border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 hover:shadow-[0_4px_20px_rgba(255,255,255,0.1)]' 
-                : 'bg-transparent border-white/5 text-white/20 cursor-not-allowed'
-            }`}
-            aria-label="Scroll right"
-          >
-            <ChevronRight size={20} className="pl-0.5" />
-          </button>
-        </div>
+            {titleContent}
+          </Link>
+        ) : (
+          titleContent
+        )}
       </div>
-      
+
       <div className="relative">
-        {/* Left Fade Mask */}
-        <div className={`absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-linear-to-r from-bg-primary to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showLeftArrow ? 'opacity-100' : 'opacity-0'}`} />
+        {/* Desktop Hover Edge Buttons */}
+        <button
+          type="button"
+          onClick={() => scroll('left')}
+          disabled={!showLeftArrow}
+          aria-label={`Scroll ${title} left`}
+          className={`hidden md:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center glass-acrylic text-white transition-all duration-200 ease-spring active:scale-95 ${
+            showLeftArrow
+              ? 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 hover:border-accent-red/50 hover:text-accent-red-light cursor-pointer'
+              : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <ChevronLeft size={20} className="pr-0.5" />
+        </button>
 
         {/* Scroll Container */}
-        <div 
+        <div
           ref={rowRef}
           onScroll={handleScroll}
           onWheel={stopGlide}
@@ -265,16 +288,27 @@ export const ContentRow: React.FC<ContentRowProps> = ({ title, children }) => {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onClickCapture={handleClickCapture}
-          className={`flex overflow-x-auto overscroll-x-contain will-change-scroll gap-3.5 md:gap-5 2xl:gap-6 px-5 md:px-12 2xl:px-20 pb-5 pt-3 no-scrollbar ${
+          className={`flex overflow-x-auto overscroll-x-contain will-change-scroll gap-3 sm:gap-3.5 md:gap-4 2xl:gap-5 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20 pb-4 pt-2 no-scrollbar ${
             isDragging ? 'cursor-grabbing select-none [&>*]:pointer-events-none' : 'md:cursor-grab'
           }`}
         >
           {memoizedChildren}
         </div>
 
-        {/* Right Fade Mask */}
-        <div className={`absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-linear-to-l from-bg-primary to-transparent pointer-events-none transition-opacity duration-500 z-10 ${showRightArrow ? 'opacity-100' : 'opacity-0'}`} />
+        <button
+          type="button"
+          onClick={() => scroll('right')}
+          disabled={!showRightArrow}
+          aria-label={`Scroll ${title} right`}
+          className={`hidden md:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center glass-acrylic text-white transition-all duration-200 ease-spring active:scale-95 ${
+            showRightArrow
+              ? 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 hover:border-accent-red/50 hover:text-accent-red-light cursor-pointer'
+              : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <ChevronRight size={20} className="pl-0.5" />
+        </button>
       </div>
-    </div>
+    </section>
   );
 };
