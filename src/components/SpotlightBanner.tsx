@@ -29,7 +29,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
   return (
     <section
       aria-label={`Featured: ${title}`}
-      className="relative w-full min-h-[500px] h-[72svh] max-h-[800px] flex items-end pb-12 md:pb-16 lg:pb-20 overflow-hidden my-6 md:my-10"
+      className="relative w-full min-h-[460px] h-[62svh] max-h-[700px] flex items-end pt-16 pb-12 md:pb-16 overflow-hidden my-5 md:my-9"
     >
       {/* Ambient Acrylic Bleed Behind Banner */}
       <div className="pointer-events-none absolute inset-0 z-0 spotlight-backdrop-mask">

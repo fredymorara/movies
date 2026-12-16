@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <div className="w-full bg-bg-primary" aria-hidden="true">
       {/* Taller Hero Skeleton matching HeroSection */}
-      <div className="relative w-full h-[90svh] lg:h-[96svh] min-h-[560px] max-h-[1040px] bg-bg-primary overflow-hidden flex flex-col justify-end pb-[16svh] md:pb-[19svh]">
+      <div className="relative w-full h-[76svh] md:h-[84svh] lg:h-[94svh] min-h-[520px] max-h-[1040px] bg-bg-primary overflow-hidden flex flex-col justify-end pt-24 pb-[13svh] md:pb-[15svh] lg:pb-[18svh]">
         <div className="w-full px-5 sm:px-8 md:px-12 lg:px-16 2xl:px-20">
           <div className="max-w-2xl space-y-4">
             <div className="h-14 sm:h-20 md:h-24 w-3/4 max-w-lg rounded-xl skeleton-shimmer" />
@@ -24,7 +24,7 @@ export default function Loading() {
       </div>
 
       {/* Overlapping Top Swimlanes Skeleton (2 landscape + 2 poster) */}
-      <div className="relative z-20 -mt-[11svh] md:-mt-[13svh] space-y-6 md:space-y-8">
+      <div className="relative z-20 -mt-[9svh] md:-mt-[11svh] lg:-mt-[13svh] space-y-6 md:space-y-8">
         {[0, 1].map((row) => (
           <div key={`land-${row}`} className="py-1.5">
             <div className="flex items-center gap-2.5 mb-2.5 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20">

@@ -14,6 +14,7 @@ import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
 import { LandscapeCard } from '@/components/LandscapeCard';
 import { CategoryTile } from '@/components/CategoryTile';
+import { ExpandableCollections } from '@/components/ExpandableCollections';
 import { SpotlightBanner } from '@/components/SpotlightBanner';
 import type { MediaItem } from '@/lib/tmdb-types';
 
@@ -277,6 +278,17 @@ export default async function Home() {
       );
     });
 
+  const moreCollectionLabels = [
+    comedySeries.length >= 4 ? 'Comedy Series' : null,
+    crimeSeries.length >= 4 ? 'Crime Series' : null,
+    animation.length >= 4 ? 'Animation' : null,
+    documentaries.length >= 4 ? 'Documentaries' : null,
+    boxOfficeHits.length >= 4 ? 'Box Office Hits' : null,
+    timelessClassics.length >= 4 ? 'Timeless Classics' : null,
+  ].filter((label): label is string => label !== null);
+
+  const hasMoreCollections = moreCollectionLabels.length > 0;
+
   return (
     <div className="w-full bg-bg-primary">
       {/* Hero + Acrylic Bleed + Top 4 Overlapping Lanes */}
@@ -372,44 +384,47 @@ export default async function Home() {
         />
       )}
 
-      {/* Bottom Swimlanes */}
-      <div className="relative z-10 space-y-6 md:space-y-8 pb-8">
-        {comedySeries.length >= 4 && (
-          <ContentRow title="Comedy Series" variant="poster" href="/genre/tv/35">
-            {renderPosters(comedySeries, 'tv')}
-          </ContentRow>
-        )}
+      {hasMoreCollections && (
+        <ExpandableCollections collectionLabels={moreCollectionLabels}>
+          <div className="relative z-10 space-y-6 md:space-y-8">
+            {comedySeries.length >= 4 && (
+              <ContentRow title="Comedy Series" variant="poster" href="/genre/tv/35">
+                {renderPosters(comedySeries, 'tv')}
+              </ContentRow>
+            )}
 
-        {crimeSeries.length >= 4 && (
-          <ContentRow title="Crime Series" variant="landscape" href="/genre/tv/80">
-            {renderLandscapes(crimeSeries, 'tv')}
-          </ContentRow>
-        )}
+            {crimeSeries.length >= 4 && (
+              <ContentRow title="Crime Series" variant="landscape" href="/genre/tv/80">
+                {renderLandscapes(crimeSeries, 'tv')}
+              </ContentRow>
+            )}
 
-        {animation.length >= 4 && (
-          <ContentRow title="Animation" variant="poster" href="/genre/movie/16">
-            {renderPosters(animation, 'movie')}
-          </ContentRow>
-        )}
+            {animation.length >= 4 && (
+              <ContentRow title="Animation" variant="poster" href="/genre/movie/16">
+                {renderPosters(animation, 'movie')}
+              </ContentRow>
+            )}
 
-        {documentaries.length >= 4 && (
-          <ContentRow title="Documentaries" variant="landscape" href="/genre/movie/99">
-            {renderLandscapes(documentaries, 'movie')}
-          </ContentRow>
-        )}
+            {documentaries.length >= 4 && (
+              <ContentRow title="Documentaries" variant="landscape" href="/genre/movie/99">
+                {renderLandscapes(documentaries, 'movie')}
+              </ContentRow>
+            )}
 
-        {boxOfficeHits.length >= 4 && (
-          <ContentRow title="Box Office Hits" variant="landscape" href="/genre/movie/all">
-            {renderLandscapes(boxOfficeHits, 'movie')}
-          </ContentRow>
-        )}
+            {boxOfficeHits.length >= 4 && (
+              <ContentRow title="Box Office Hits" variant="landscape" href="/genre/movie/all">
+                {renderLandscapes(boxOfficeHits, 'movie')}
+              </ContentRow>
+            )}
 
-        {timelessClassics.length >= 4 && (
-          <ContentRow title="Timeless Classics" variant="poster" href="/genre/movie/all">
-            {renderPosters(timelessClassics, 'movie')}
-          </ContentRow>
-        )}
-      </div>
+            {timelessClassics.length >= 4 && (
+              <ContentRow title="Timeless Classics" variant="poster" href="/genre/movie/all">
+                {renderPosters(timelessClassics, 'movie')}
+              </ContentRow>
+            )}
+          </div>
+        </ExpandableCollections>
+      )}
     </div>
   );
 }

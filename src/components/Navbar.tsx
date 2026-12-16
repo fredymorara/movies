@@ -45,6 +45,20 @@ const Navbar = () => {
     setUserMenuOpen(false);
   }, [pathname]);
 
+  // Close menus on Escape key
+  useEffect(() => {
+    if (!mobileMenuOpen && !mobileSearchOpen && !userMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setMobileSearchOpen(false);
+        setUserMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen, mobileSearchOpen, userMenuOpen]);
+
   // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -72,27 +86,29 @@ const Navbar = () => {
       <div className={`fixed top-0 w-full flex flex-col items-center transition-all duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-5 px-2 md:px-4' : 'pt-3 md:pt-5 px-4 bg-linear-to-b from-bg-primary/70 via-bg-primary/25 to-transparent'}`} style={{ zIndex: 9999 }}>
         <nav 
           className={`pointer-events-auto transition-all duration-300 w-full ${
-            isScrolled ? 'glass-acrylic py-2 md:py-2.5 px-4 md:px-6 lg:w-max rounded-full' : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-[1680px] rounded-full'
+            isScrolled ? 'glass-acrylic py-2 md:py-2.5 px-4 md:px-5 xl:px-6 lg:w-max rounded-full' : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-[1680px] rounded-full'
           }`}
         >
-          <div className="flex items-center justify-between gap-4 lg:gap-8">
+          <div className="flex items-center justify-between gap-3 xl:gap-8">
             {/* Logo */}
             <Link href="/" className="z-50 relative shrink-0 transition-transform hover:scale-105 duration-500 ease-spring">
               <Logo showText={true} />
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1 lg:space-x-2">
+            <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-2">
               {navLinks.map((link) => {
                 const isExternal = link.href.startsWith('http');
+                const isActive = !isExternal && pathname === link.href;
                 return (
                   <Link 
                     key={link.name} 
                     href={link.href}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
-                    className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ease-spring ${
-                      !isExternal && pathname === link.href ? 'bg-white/10 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`px-2.5 xl:px-4 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap rounded-full transition-all duration-300 ease-spring active:scale-95 ${
+                      isActive ? 'bg-white/10 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     {link.name}
@@ -102,8 +118,8 @@ const Navbar = () => {
             </div>
 
             {/* Right Side: Search, User Menu & Mobile Toggle */}
-            <div className="flex items-center gap-2 md:gap-4 shrink-0">
-              <div className={`hidden lg:block transition-all duration-500 ease-spring ${isScrolled ? 'w-48 lg:w-64' : 'w-64'}`}>
+            <div className="flex items-center gap-2 xl:gap-4 shrink-0">
+              <div className={`hidden lg:block transition-all duration-500 ease-spring ${isScrolled ? 'w-44 xl:w-64' : 'w-48 xl:w-64'}`}>
                 <SearchBar variant="navbar" />
               </div>
               
@@ -156,19 +172,27 @@ const Navbar = () => {
               </div>
 
               <button 
+                type="button"
                 aria-label="Toggle Search"
                 aria-expanded={mobileSearchOpen}
-                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
-                onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
+                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setMobileSearchOpen((open) => !open);
+                }}
               >
                 <SearchIcon className="w-5 h-5" strokeWidth={1.5} />
               </button>
 
               <button 
+                type="button"
                 aria-label="Toggle Mobile Menu"
                 aria-expanded={mobileMenuOpen}
-                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-colors z-50 relative"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all z-50 relative"
+                onClick={() => {
+                  setMobileSearchOpen(false);
+                  setMobileMenuOpen((open) => !open);
+                }}
               >
                 <div className="relative w-5 h-5">
                   <span className={`absolute left-0 w-full h-[1.5px] bg-current transition-all duration-500 ease-spring ${mobileMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-1'}`} />
@@ -190,63 +214,73 @@ const Navbar = () => {
       {/* Mobile Menu Fullscreen Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-bg-primary z-40 flex flex-col pt-28 px-8 overflow-y-auto pb-12 animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          className="fixed inset-0 z-40 flex flex-col items-center overflow-y-auto bg-bg-primary px-5 pb-8 pt-24 animate-fade-in sm:px-8 sm:pt-28"
         >
-          <div className="mb-8 animate-slide-up">
-            <SearchBar variant="page" onClose={() => setMobileMenuOpen(false)} />
-          </div>
-          
-          <div className="flex flex-col items-center space-y-6 flex-1 text-center">
-            {navLinks.map((link) => {
-              const isExternal = link.href.startsWith('http');
-              return (
-                <div key={link.name}>
-                  <Link 
+          <div className="mx-auto flex min-h-[calc(100svh-8rem)] w-full max-w-2xl flex-col items-center justify-center py-3 sm:min-h-[calc(100svh-9rem)]">
+            <div className="mb-6 w-full animate-slide-up sm:mb-8">
+              <SearchBar variant="page" onClose={() => setMobileMenuOpen(false)} />
+            </div>
+
+            <nav
+              aria-label="Mobile navigation"
+              className="flex w-full flex-col items-center space-y-3 text-center sm:space-y-4"
+            >
+              {navLinks.map((link) => {
+                const isExternal = link.href.startsWith('http');
+                const isActive = !isExternal && pathname === link.href;
+                return (
+                  <Link
+                    key={link.name}
                     href={link.href}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex min-h-11 items-center justify-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
                   >
                     <span className={`text-3xl font-outfit font-bold tracking-tight transition-colors ${
-                      !isExternal && pathname === link.href ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
+                      isActive ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
                     }`}>
                       {link.name}
                     </span>
                   </Link>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </nav>
 
-          {/* Mobile User Section */}
-          <div className="mt-8 pt-8 border-t border-white/10">
-            {user ? (
-              <div className="flex flex-col items-center space-y-6 text-center">
-                <div className="flex flex-col items-center gap-4 mb-2">
-                  <div className="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden border border-white/10 shrink-0">
-                    {user.avatarUrl ? (
-                      <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="font-bold text-white text-xl">{user.name.charAt(0).toUpperCase()}</span>
-                    )}
+            <div className="mt-7 w-full border-t border-white/10 pt-7 sm:mt-8 sm:pt-8">
+              {user ? (
+                <div className="flex flex-col items-center space-y-5 text-center">
+                  <div className="mb-2 flex max-w-full flex-col items-center gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-zinc-800">
+                      {user.avatarUrl ? (
+                        <img src={user.avatarUrl} alt={user.name} className="h-full w-full object-cover" />
+                      ) : (
+                        <span className="text-xl font-bold text-white">{user.name.charAt(0).toUpperCase()}</span>
+                      )}
+                    </div>
+                    <div className="min-w-0 max-w-full">
+                      <p className="truncate text-lg font-bold text-white">{user.name}</p>
+                      <p className="truncate text-sm text-zinc-500">{user.email}</p>
+                    </div>
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-white font-bold text-lg truncate">{user.name}</p>
-                    <p className="text-zinc-500 text-sm truncate">{user.email}</p>
-                  </div>
+                  <Link href="/profile" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>Account Settings</Link>
+                  <Link href="/profile?tab=watchlist" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>My Watchlist</Link>
+                  <button type="button" onClick={() => { logout(); setMobileMenuOpen(false); }} className="mt-4 text-2xl font-outfit font-bold text-accent-red active:scale-95 transition-transform">Sign Out</button>
                 </div>
-                <Link href="/profile" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>Account Settings</Link>
-                <Link href="/profile?tab=watchlist" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>My Watchlist</Link>
-                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="text-2xl font-outfit font-bold text-accent-red mt-4">Sign Out</button>
-              </div>
-            ) : (
-              <button 
-                onClick={() => { setMobileMenuOpen(false); setIsAuthModalOpen(true); }} 
-                className="w-full py-4 bg-accent-red hover:bg-accent-red/80 text-white text-xl font-bold rounded-2xl transition-colors shadow-[0_0_20px_rgba(225,29,72,0.3)]"
-              >
-                Sign In / Sign Up
-              </button>
-            )}
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => { setMobileMenuOpen(false); setIsAuthModalOpen(true); }}
+                  className="w-full rounded-2xl bg-accent-red py-4 text-xl font-bold text-white shadow-[0_0_20px_rgba(225,29,72,0.3)] transition-all hover:bg-accent-red/80 active:scale-[0.98]"
+                >
+                  Sign In / Sign Up
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

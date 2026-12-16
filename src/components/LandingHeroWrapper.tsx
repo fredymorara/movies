@@ -29,7 +29,7 @@ export const LandingHeroWrapper: React.FC<LandingHeroWrapperProps> = ({
         <HeroSection items={heroItems} onActiveChange={setActiveBackdrop} />
       )}
 
-      <div className="relative z-20 -mt-[11svh] md:-mt-[13svh]">
+      <div className="relative z-20 -mt-[9svh] md:-mt-[11svh] lg:-mt-[13svh]">
         {children}
       </div>
     </div>

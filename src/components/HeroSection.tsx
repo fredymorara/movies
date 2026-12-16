@@ -89,7 +89,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <div
-      className="relative w-full h-[90svh] lg:h-[96svh] min-h-[560px] max-h-[1040px] overflow-hidden group"
+      className="relative w-full h-[76svh] md:h-[84svh] lg:h-[94svh] min-h-[520px] max-h-[1040px] overflow-hidden group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
@@ -98,7 +98,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Active Slide */}
       <div
         key={currentItem.id}
-        className="relative w-full h-full flex flex-col justify-end pb-[16svh] md:pb-[19svh] animate-fade-in"
+        className="relative w-full h-full flex flex-col justify-end pt-24 pb-[13svh] md:pb-[15svh] lg:pb-[18svh] animate-fade-in"
       >
         {/* Full-Bleed Crisp Backdrop — alpha-masked at bottom so it melts into AmbientBackdrop with zero seam */}
         {currentItem.backdrop_path && (
@@ -255,7 +255,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Dot Indicators (Bottom-Right above overlap) */}
       {items.length > 1 && (
         <div
-          className="absolute bottom-[15svh] md:bottom-[17svh] right-5 sm:right-8 md:right-12 lg:right-16 z-30 flex items-center gap-1.5"
+          className="absolute bottom-[10svh] md:bottom-[12svh] lg:bottom-[15svh] right-5 sm:right-8 md:right-12 lg:right-16 z-30 flex items-center gap-1.5"
           role="tablist"
           aria-label="Featured slides"
         >
