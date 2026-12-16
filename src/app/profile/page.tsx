@@ -4,9 +4,46 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Settings, Bookmark, LogOut, Loader2 } from 'lucide-react';
+import { Settings, Bookmark, LogOut } from 'lucide-react';
 import { ProfileSettings } from '@/components/ProfileSettings';
 import { WatchlistGrid } from '@/components/WatchlistGrid';
+
+function ProfileSkeleton() {
+  return (
+    <div className="relative min-h-screen bg-bg-primary pt-24 pb-16 overflow-x-clip" aria-hidden="true">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-8">
+        <div className="space-y-2.5">
+          <div className="h-10 w-56 rounded-xl skeleton-shimmer" />
+          <div className="h-4 w-80 max-w-full rounded skeleton-shimmer" />
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-6 xl:gap-8 items-start">
+          <div className="w-full lg:w-72 xl:w-80 shrink-0 space-y-4">
+            <div className="glass-acrylic rounded-2xl p-6 flex flex-col items-center gap-3">
+              <div className="w-24 h-24 rounded-full skeleton-shimmer" />
+              <div className="h-5 w-32 rounded skeleton-shimmer" />
+              <div className="h-3.5 w-44 rounded skeleton-shimmer" />
+            </div>
+            <div className="glass-acrylic rounded-2xl p-2.5 space-y-2">
+              <div className="h-11 w-full rounded-xl skeleton-shimmer" />
+              <div className="h-11 w-full rounded-xl skeleton-shimmer" />
+            </div>
+          </div>
+
+          <div className="flex-1 min-w-0 w-full">
+            <div className="glass-acrylic rounded-2xl p-5 sm:p-8 lg:p-10 min-h-[540px] space-y-6">
+              <div className="h-7 w-48 rounded-lg skeleton-shimmer" />
+              <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                <div className="xl:col-span-7 h-72 rounded-2xl skeleton-shimmer" />
+                <div className="xl:col-span-5 h-72 rounded-2xl skeleton-shimmer" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function ProfileDashboard() {
   const { user, loading, logout } = useAuth();
@@ -22,18 +59,15 @@ function ProfileDashboard() {
   }, [user, loading, router]);
 
   useEffect(() => {
-    if (searchParams.get('tab')) {
+    const tabParam = searchParams.get('tab');
+    if (tabParam) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setActiveTab(searchParams.get('tab')!);
+      setActiveTab(tabParam);
     }
   }, [searchParams]);
 
   if (loading || !user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center pt-20">
-        <Loader2 className="w-10 h-10 text-accent-red animate-spin" />
-      </div>
-    );
+    return <ProfileSkeleton />;
   }
 
   const handleTabChange = (tab: string) => {
@@ -42,17 +76,83 @@ function ProfileDashboard() {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-12 px-4 animate-fade-in">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl md:text-5xl font-outfit font-black text-white mb-8 tracking-tight">
-          My <span className="text-accent-red">Account</span>
-        </h1>
+    <div className="relative min-h-screen bg-bg-primary pt-24 pb-16 overflow-x-clip animate-fade-in">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[45svh] bg-[radial-gradient(ellipse_at_top,rgba(225,29,72,0.12)_0%,transparent_65%)]"
+      />
 
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* Sidebar */}
-          <div className="w-full md:w-64 shrink-0 space-y-2">
-            <div className="bg-[#111] border border-white/5 rounded-2xl p-6 mb-6 flex flex-col items-center text-center">
-              <div className="w-24 h-24 rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden border-2 border-white/10 mb-4 shadow-xl">
+      <div className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-6 lg:space-y-8">
+        <header className="space-y-1.5">
+          <h1 className="text-3xl sm:text-4xl font-outfit font-black text-white tracking-tight">
+            My <span className="text-accent-red">Account</span>
+          </h1>
+          <p className="text-sm sm:text-base text-zinc-400">
+            Manage your profile details, security, and saved titles.
+          </p>
+        </header>
+
+        {/* Mobile / Tablet Compact Identity + Segmented Switcher */}
+        <div className="lg:hidden space-y-4">
+          <div className="glass-acrylic rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-12 h-12 rounded-full bg-bg-tertiary border-2 border-accent-red/40 flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_16px_rgba(225,29,72,0.2)]">
+                {user.avatarUrl ? (
+                  <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                ) : (
+                  <span className="font-bold text-white text-lg">{user.name.charAt(0).toUpperCase()}</span>
+                )}
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-white truncate">{user.name}</h2>
+                <p className="text-xs text-zinc-400 truncate">{user.email}</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => { logout(); router.push('/'); }}
+              className="shrink-0 inline-flex items-center gap-2 rounded-xl border border-accent-red/25 bg-accent-red/10 px-3.5 py-2 text-xs font-semibold text-accent-red-light hover:bg-accent-red/20 hover:text-white active:scale-95 transition-all"
+            >
+              <LogOut size={15} />
+              <span>Sign Out</span>
+            </button>
+          </div>
+
+          <nav aria-label="Account sections" className="glass-acrylic rounded-2xl p-1.5 grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onClick={() => handleTabChange('settings')}
+              className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold active:scale-[0.98] transition-all ${
+                activeTab === 'settings'
+                  ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.25)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Settings size={17} />
+              <span>Settings</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleTabChange('watchlist')}
+              className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold active:scale-[0.98] transition-all ${
+                activeTab === 'watchlist'
+                  ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.25)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Bookmark size={17} />
+              <span>My Watchlist</span>
+            </button>
+          </nav>
+        </div>
+
+        {/* Full-Viewport Two-Column Workspace */}
+        <div className="flex flex-col lg:flex-row gap-6 xl:gap-8 items-start">
+          {/* Desktop Sticky Sidebar Rail */}
+          <aside className="hidden lg:flex lg:flex-col lg:w-72 xl:w-80 shrink-0 lg:sticky lg:top-28 space-y-4">
+            <div className="glass-acrylic rounded-2xl p-6 flex flex-col items-center text-center">
+              <div className="w-24 h-24 rounded-full bg-bg-tertiary flex items-center justify-center overflow-hidden border-2 border-accent-red/40 mb-4 shadow-[0_0_24px_rgba(225,29,72,0.2)]">
                 {user.avatarUrl ? (
                   <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
                 ) : (
@@ -60,47 +160,55 @@ function ProfileDashboard() {
                 )}
               </div>
               <h2 className="text-xl font-bold text-white truncate w-full">{user.name}</h2>
-              <p className="text-zinc-500 text-sm truncate w-full">{user.email}</p>
+              <p className="text-zinc-400 text-sm truncate w-full mt-0.5">{user.email}</p>
             </div>
 
-            <nav className="flex flex-col gap-2 pb-2 md:pb-0">
-              <button 
+            <nav aria-label="Account navigation" className="glass-acrylic rounded-2xl p-2.5 space-y-1.5">
+              <button
+                type="button"
                 onClick={() => handleTabChange('settings')}
-                className={`flex items-center gap-3 px-5 py-3 rounded-xl font-medium transition-colors w-full
-                  ${activeTab === 'settings' 
-                    ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.2)]' 
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold active:scale-[0.98] transition-all w-full ${
+                  activeTab === 'settings'
+                    ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.25)]'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
+                }`}
               >
-                <Settings size={20} /> Account Settings
+                <Settings size={18} />
+                <span>Account Settings</span>
               </button>
-              <button 
+              <button
+                type="button"
                 onClick={() => handleTabChange('watchlist')}
-                className={`flex items-center gap-3 px-5 py-3 rounded-xl font-medium transition-colors w-full
-                  ${activeTab === 'watchlist' 
-                    ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.2)]' 
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold active:scale-[0.98] transition-all w-full ${
+                  activeTab === 'watchlist'
+                    ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.25)]'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
+                }`}
               >
-                <Bookmark size={20} /> My Watchlist
+                <Bookmark size={18} />
+                <span>My Watchlist</span>
               </button>
-              
-              <div className="h-px w-full bg-white/10 my-2"></div>
-              
-              <button 
+
+              <div className="h-px w-full bg-white/10 my-2" />
+
+              <button
+                type="button"
                 onClick={() => { logout(); router.push('/'); }}
-                className="flex items-center gap-3 px-5 py-3 rounded-xl font-medium text-red-400 hover:bg-red-500/10 transition-colors w-full"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-[0.98] transition-all w-full"
               >
-                <LogOut size={20} /> Sign Out
+                <LogOut size={18} />
+                <span>Sign Out</span>
               </button>
             </nav>
-          </div>
+          </aside>
 
-          {/* Main Content Area */}
-          <div className="flex-1 min-w-0">
-            <div className="bg-[#111] border border-white/5 rounded-2xl p-6 md:p-10 shadow-2xl min-h-[500px]">
+          {/* Main Content Workspace */}
+          <main className="flex-1 min-w-0 w-full">
+            <div className="glass-acrylic rounded-2xl p-5 sm:p-8 lg:p-10 min-h-[540px]">
               {activeTab === 'settings' && <ProfileSettings />}
               {activeTab === 'watchlist' && <WatchlistGrid />}
             </div>
-          </div>
+          </main>
         </div>
       </div>
     </div>
@@ -109,7 +217,7 @@ function ProfileDashboard() {
 
 export default function ProfilePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="w-10 h-10 text-accent-red animate-spin" /></div>}>
+    <Suspense fallback={<ProfileSkeleton />}>
       <ProfileDashboard />
     </Suspense>
   );

@@ -1,5 +1,6 @@
-import React, { useRef, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 
 interface SeasonSelectorProps {
   seasons: {
@@ -19,38 +20,26 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
   selectedSeason,
   onSelectSeason,
 }) => {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [showLeft, setShowLeft] = useState(false);
-  const [showRight, setShowRight] = useState(false);
-
   // Filter out specials (season 0) by default unless it's the only season
   const validSeasons = useMemo(
     () => seasons.filter(s => s.season_number > 0 || seasons.length === 1),
     [seasons],
   );
 
-  const handleScroll = useCallback(() => {
-    if (scrollContainerRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
-      setShowLeft(scrollLeft > 0);
-      setShowRight(scrollLeft < scrollWidth - clientWidth - 1); // -1 for sub-pixel rounding
-    }
-  }, []);
-
-  useEffect(() => {
-    handleScroll();
-    window.addEventListener('resize', handleScroll);
-    return () => window.removeEventListener('resize', handleScroll);
-  }, [handleScroll, validSeasons]);
+  const {
+    containerRef,
+    isDragging,
+    showStart: showLeft,
+    showEnd: showRight,
+    scrollByAmount,
+    scrollProps,
+  } = useSmoothScroll<HTMLDivElement>({
+    axis: 'x',
+    refreshKey: validSeasons.length,
+  });
 
   const scroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = 200;
-      scrollContainerRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth'
-      });
-    }
+    scrollByAmount(direction === 'left' ? -220 : 220);
   };
 
   if (validSeasons.length === 0) return null;
@@ -59,22 +48,25 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
     <div className="relative w-full group">
       {/* Left Scroll Indicator & Button */}
       {showLeft && (
-        <div className="absolute left-0 top-0 bottom-0 w-16 bg-linear-to-r from-bg-primary via-bg-primary/80 to-transparent z-10 flex items-center justify-start pointer-events-none">
-          <button 
+        <div className="absolute left-0 top-0 bottom-0 w-12 bg-linear-to-r from-bg-secondary/95 via-bg-secondary/75 to-transparent z-10 flex items-center justify-start pointer-events-none">
+          <button
+            type="button"
             onClick={() => scroll('left')}
             aria-label="Scroll left"
-            className="w-8 h-8 rounded-full bg-bg-tertiary border border-white/10 text-white flex items-center justify-center pointer-events-auto hover:bg-white/20 transition-colors shadow-lg"
+            className="w-7 h-7 rounded-full bg-bg-tertiary border border-white/10 text-white flex items-center justify-center pointer-events-auto hover:bg-white/20 active:scale-90 transition-[transform,background-color] duration-150 shadow-lg"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={15} />
           </button>
         </div>
       )}
 
       {/* Horizontally Scrolling List */}
-      <div 
-        ref={scrollContainerRef}
-        onScroll={handleScroll}
-        className="flex overflow-x-auto no-scrollbar gap-2 pb-2 relative scroll-smooth"
+      <div
+        ref={containerRef}
+        {...scrollProps}
+        className={`flex overflow-x-auto overscroll-x-contain will-change-scroll no-scrollbar gap-2 relative ${
+          isDragging ? 'cursor-grabbing select-none [&>*]:pointer-events-none' : 'md:cursor-grab'
+        }`}
       >
         {validSeasons.map((season) => (
           <button
@@ -82,26 +74,27 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
             type="button"
             aria-pressed={selectedSeason === season.season_number}
             onClick={() => onSelectSeason(season.season_number)}
-            className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-[transform,color,background-color,border-color] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red
               ${selectedSeason === season.season_number
                 ? 'bg-accent-red text-white border-accent-red glow-red'
-                : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10 hover:border-zinc-500 hover:text-white'
+                : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10 hover:border-white/25 hover:text-white'
               }`}
           >
-            Sn {season.season_number} <span className="ml-2 opacity-70">({season.episode_count})</span>
+            Sn {season.season_number} <span className="ml-1 opacity-70">({season.episode_count})</span>
           </button>
         ))}
       </div>
 
       {/* Right Scroll Indicator & Button */}
       {showRight && (
-        <div className="absolute right-0 top-0 bottom-0 w-16 bg-linear-to-l from-bg-primary via-bg-primary/80 to-transparent z-10 flex items-center justify-end pointer-events-none">
-          <button 
+        <div className="absolute right-0 top-0 bottom-0 w-12 bg-linear-to-l from-bg-secondary/95 via-bg-secondary/75 to-transparent z-10 flex items-center justify-end pointer-events-none">
+          <button
+            type="button"
             onClick={() => scroll('right')}
             aria-label="Scroll right"
-            className="w-8 h-8 rounded-full bg-bg-tertiary border border-white/10 text-white flex items-center justify-center pointer-events-auto hover:bg-white/20 transition-colors shadow-lg"
+            className="w-7 h-7 rounded-full bg-bg-tertiary border border-white/10 text-white flex items-center justify-center pointer-events-auto hover:bg-white/20 active:scale-90 transition-[transform,background-color] duration-150 shadow-lg"
           >
-            <ChevronRight size={16} />
+            <ChevronRight size={15} />
           </button>
         </div>
       )}

@@ -152,20 +152,57 @@ const Navbar = () => {
                 {user && userMenuOpen && (
                   <>
                     <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 w-full h-full cursor-default bg-transparent border-none p-0 m-0" onClick={() => setUserMenuOpen(false)}></button>
-                    <div role="menu" aria-label="User account menu" className="absolute right-0 mt-4 w-56 glass-acrylic rounded-2xl py-2 z-50 animate-fade-in origin-top-right">
-                      <div className="px-4 py-3 border-b border-white/5 mb-2">
-                        <p className="text-white font-bold truncate">{user.name}</p>
-                        <p className="text-zinc-500 text-xs truncate">{user.email}</p>
+                    <div
+                      role="menu"
+                      aria-label="User account menu"
+                      className="absolute right-0 mt-3 w-64 rounded-2xl bg-[#0a0a10]/94 backdrop-blur-2xl backdrop-saturate-150 border border-white/12 shadow-[0_24px_64px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] p-2 z-50 animate-fade-in origin-top-right"
+                    >
+                      <div className="flex items-center gap-3 px-2.5 pt-2 pb-3 mb-1.5 border-b border-white/10">
+                        <div className="w-10 h-10 rounded-full bg-bg-tertiary border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+                          {user.avatarUrl ? (
+                            <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                          ) : (
+                            <span className="font-bold text-white text-sm">{user.name.charAt(0).toUpperCase()}</span>
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-bold text-white truncate">{user.name}</p>
+                          <p className="text-xs text-zinc-400 truncate">{user.email}</p>
+                        </div>
                       </div>
-                      <Link href="/profile" className="flex items-center gap-3 px-4 py-2.5 text-zinc-300 hover:text-white hover:bg-white/5 transition-colors" onClick={() => setUserMenuOpen(false)}>
-                        <Settings size={16} /> Account Settings
-                      </Link>
-                      <Link href="/profile?tab=watchlist" className="flex items-center gap-3 px-4 py-2.5 text-zinc-300 hover:text-white hover:bg-white/5 transition-colors" onClick={() => setUserMenuOpen(false)}>
-                        <Bookmark size={16} /> My Watchlist
-                      </Link>
-                      <button onClick={() => { logout(); setUserMenuOpen(false); }} className="w-full flex items-center gap-3 px-4 py-2.5 text-accent-red hover:bg-accent-red/10 transition-colors mt-2 border-t border-white/5 pt-3">
-                        <LogOut size={16} /> Sign Out
-                      </button>
+
+                      <div className="space-y-1">
+                        <Link
+                          href="/profile"
+                          role="menuitem"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.08] active:scale-[0.98] transition-all"
+                          onClick={() => setUserMenuOpen(false)}
+                        >
+                          <Settings size={16} className="text-zinc-400" />
+                          <span>Account Settings</span>
+                        </Link>
+                        <Link
+                          href="/profile?tab=watchlist"
+                          role="menuitem"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.08] active:scale-[0.98] transition-all"
+                          onClick={() => setUserMenuOpen(false)}
+                        >
+                          <Bookmark size={16} className="text-zinc-400" />
+                          <span>My Watchlist</span>
+                        </Link>
+                      </div>
+
+                      <div className="border-t border-white/10 mt-1.5 pt-1.5">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => { logout(); setUserMenuOpen(false); }}
+                          className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-[0.98] transition-all"
+                        >
+                          <LogOut size={16} />
+                          <span>Sign Out</span>
+                        </button>
+                      </div>
                     </div>
                   </>
                 )}

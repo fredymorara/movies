@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ChevronLeft, Star } from 'lucide-react';
 import { useTVSeasonDetails } from '@/hooks/useTMDB';
+import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { SeasonSelector } from '@/components/SeasonSelector';
 import { EpisodeList } from '@/components/EpisodeList';
 import { CastCarousel } from '@/components/CastCarousel';
@@ -77,6 +78,18 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
   const currentEpisode = seasonData?.episodes?.find(
     (ep) => ep.episode_number === activeEpisode
   );
+  const activeSeasonMeta = tvShow.seasons?.find(
+    (season) => season.season_number === effectiveSeason
+  );
+  const episodeCount = seasonData?.episodes?.length ?? activeSeasonMeta?.episode_count;
+  const {
+    containerRef: episodeContainerRef,
+    isDragging: isEpisodeDragging,
+    scrollProps: episodeScrollProps,
+  } = useSmoothScroll<HTMLDivElement>({
+    axis: 'y',
+    refreshKey: `${effectiveSeason}-${seasonData?.episodes?.length ?? 0}`,
+  });
 
   return (
     <div className="relative min-h-screen pb-12 bg-bg-primary overflow-x-clip animate-fade-in">
@@ -114,108 +127,53 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
           </Link>
         </div>
 
-        <div className="max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 space-y-8">
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
-            {/* Left Column: Player, Side-by-Side Sources & Synopsis */}
-            <div className="xl:col-span-8 space-y-5 lg:space-y-6">
-              <div className="w-full">
-                <VideoPlayer
-                  mediaType="tv"
-                  tmdbId={tvShow.id}
-                  season={effectiveSeason}
-                  episode={activeEpisode}
-                  title={tvShow.name}
-                  posterPath={tvShow.poster_path}
-                  backdropPath={backdropSource}
-                  logoPath={logoPath}
-                  nextEpisode={tvShow.next_episode_to_air}
-                  selectedAdapter={selectedAdapter}
-                  onSelectAdapter={handleSelectAdapter}
-                  hideServerSelector
-                  onStreamError={setStreamError}
-                  onPlayStateChange={setIsPlaying}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-                <div className="md:col-span-5">
-                  <ServerSelector
-                    selectedAdapter={selectedAdapter}
-                    onSelectAdapter={handleSelectAdapter}
-                    streamError={streamError}
-                    isPlaying={isPlaying}
-                  />
-                </div>
-
-                <section className="md:col-span-7 rounded-2xl glass-acrylic p-5 sm:p-6 space-y-4">
-                  <div className="flex items-start gap-4">
-                    {tvShow.poster_path && (
-                      <div className="w-16 sm:w-20 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
-                        <img
-                          src={getImageUrl(tvShow.poster_path, 'w342')}
-                          alt={tvShow.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="flex-1 min-w-0 space-y-1.5">
-                      <TitleLogo
-                        logoPath={logoPath}
-                        title={tvShow.name}
-                        as="h1"
-                        imgClassName="max-h-12 sm:max-h-14 w-auto max-w-[230px] object-contain object-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
-                        textClassName="text-xl sm:text-2xl font-outfit font-bold text-white tracking-tight leading-tight"
-                      />
-                      {tvShow.tagline && (
-                        <p className="text-xs sm:text-sm italic text-zinc-400">
-                          {tvShow.tagline}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
-                    {tvShow.vote_average > 0 && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-semibold text-white">
-                        <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" aria-hidden="true" />
-                        {tvShow.vote_average.toFixed(1)}
-                      </span>
-                    )}
-                    {firstAirYear && (
-                      <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-medium">
-                        {firstAirYear}
-                      </span>
-                    )}
-                    <span className="rounded-full border border-accent-red/30 bg-accent-red/10 px-2.5 py-1 font-semibold text-white">
-                      S{effectiveSeason} · E{activeEpisode}
-                      {currentEpisode?.name ? ` — ${currentEpisode.name}` : ''}
-                    </span>
-                    {tvShow.genres?.map((genre) => (
-                      <span
-                        key={genre.id}
-                        className="rounded-full border border-white/10 bg-bg-tertiary px-2.5 py-1 text-zinc-300"
-                      >
-                        {genre.name}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="border-t border-white/10 pt-3.5">
-                    <h2 className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
-                      Synopsis
-                    </h2>
-                    <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-line">
-                      {tvShow.overview || 'No synopsis available.'}
-                    </p>
-                  </div>
-                </section>
-              </div>
+        <div className="max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 space-y-6 lg:space-y-8">
+          {/* Band 1: Cinema Stage (16:9 Player + Height-Locked Season & Episode Browser) */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-stretch">
+            <div className="xl:col-span-8">
+              <VideoPlayer
+                mediaType="tv"
+                tmdbId={tvShow.id}
+                season={effectiveSeason}
+                episode={activeEpisode}
+                title={tvShow.name}
+                posterPath={tvShow.poster_path}
+                backdropPath={backdropSource}
+                logoPath={logoPath}
+                nextEpisode={tvShow.next_episode_to_air}
+                selectedAdapter={selectedAdapter}
+                onSelectAdapter={handleSelectAdapter}
+                hideServerSelector
+                onStreamError={setStreamError}
+                onPlayStateChange={setIsPlaying}
+              />
             </div>
 
-            {/* Right Column: Season & Episode Selector */}
-            <div className="xl:col-span-4">
-              <div className="glass-acrylic rounded-2xl flex flex-col overflow-hidden">
-                <div className="p-4 border-b border-white/5 bg-bg-tertiary">
+            <aside
+              aria-label="Season and episode selector"
+              className="xl:col-span-4 xl:relative"
+            >
+              <div className="relative rounded-2xl flex flex-col overflow-hidden max-h-[420px] md:max-h-[460px] xl:max-h-none xl:absolute xl:inset-0">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-2xl glass-acrylic"
+                />
+                <div className="relative z-10 shrink-0 border-b border-white/10 bg-white/[0.02] px-4 pt-4 pb-3 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent-red" />
+                      <h2 className="text-sm font-outfit font-bold uppercase tracking-wider text-white">
+                        Episodes
+                      </h2>
+                    </div>
+                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-300">
+                      S{effectiveSeason}
+                      {typeof episodeCount === 'number' && episodeCount > 0
+                        ? ` · ${episodeCount} eps`
+                        : ''}
+                    </span>
+                  </div>
+
                   {tvShow.seasons && (
                     <SeasonSelector
                       seasons={tvShow.seasons}
@@ -229,10 +187,19 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
                   )}
                 </div>
 
-                <div className="p-4 max-h-175 overflow-y-auto custom-scrollbar">
-                  <h2 className="mb-4 text-lg font-outfit font-bold text-white">Episodes</h2>
+                <div
+                  ref={episodeContainerRef}
+                  {...episodeScrollProps}
+                  className={`relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-y-contain will-change-scroll [contain:layout_paint] [transform:translateZ(0)] custom-scrollbar p-3 sm:p-4 ${
+                    isEpisodeDragging
+                      ? 'cursor-grabbing select-none [&>*]:pointer-events-none'
+                      : 'md:cursor-grab'
+                  }`}
+                >
                   {isLoadingSeason ? (
-                    <div className="space-y-4">
+                    <div className="space-y-2">
+                      <SkeletonEpisode />
+                      <SkeletonEpisode />
                       <SkeletonEpisode />
                       <SkeletonEpisode />
                       <SkeletonEpisode />
@@ -242,22 +209,101 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
                       episodes={seasonData.episodes}
                       onPlayEpisode={handlePlayEpisode}
                       activeEpisode={activeEpisode}
+                      variant="list"
                     />
                   ) : (
-                    <div className="text-center text-zinc-500 py-8">No episodes found.</div>
+                    <div className="text-center text-sm text-zinc-500 py-8">
+                      No episodes found.
+                    </div>
                   )}
                 </div>
               </div>
-            </div>
+            </aside>
+          </div>
 
-            <div className="xl:col-span-8">
-              <CommentsSection
-                tmdbId={tvShow.id}
-                mediaType="tv"
-                season={effectiveSeason}
-                episode={activeEpisode}
+          {/* Band 2: Show Info & Synopsis + Stream Servers */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
+            <section className="md:col-span-7 xl:col-span-8 rounded-2xl glass-acrylic p-5 sm:p-6 space-y-4">
+              <div className="flex items-start gap-4">
+                {tvShow.poster_path && (
+                  <div className="w-16 sm:w-20 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
+                    <img
+                      src={getImageUrl(tvShow.poster_path, 'w342')}
+                      alt={tvShow.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <TitleLogo
+                    logoPath={logoPath}
+                    title={tvShow.name}
+                    as="h1"
+                    imgClassName="max-h-12 sm:max-h-14 w-auto max-w-[230px] object-contain object-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
+                    textClassName="text-xl sm:text-2xl font-outfit font-bold text-white tracking-tight leading-tight"
+                  />
+                  {tvShow.tagline && (
+                    <p className="text-xs sm:text-sm italic text-zinc-400">
+                      {tvShow.tagline}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+                {tvShow.vote_average > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-semibold text-white">
+                    <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" aria-hidden="true" />
+                    {tvShow.vote_average.toFixed(1)}
+                  </span>
+                )}
+                {firstAirYear && (
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-medium">
+                    {firstAirYear}
+                  </span>
+                )}
+                <span className="rounded-full border border-accent-red/30 bg-accent-red/10 px-2.5 py-1 font-semibold text-white">
+                  S{effectiveSeason} · E{activeEpisode}
+                  {currentEpisode?.name ? ` — ${currentEpisode.name}` : ''}
+                </span>
+                {tvShow.genres?.map((genre) => (
+                  <span
+                    key={genre.id}
+                    className="rounded-full border border-white/10 bg-bg-tertiary px-2.5 py-1 text-zinc-300"
+                  >
+                    {genre.name}
+                  </span>
+                ))}
+              </div>
+
+              <div className="border-t border-white/10 pt-3.5">
+                <h2 className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
+                  Synopsis
+                </h2>
+                <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-line">
+                  {tvShow.overview || 'No synopsis available.'}
+                </p>
+              </div>
+            </section>
+
+            <div className="md:col-span-5 xl:col-span-4">
+              <ServerSelector
+                selectedAdapter={selectedAdapter}
+                onSelectAdapter={handleSelectAdapter}
+                streamError={streamError}
+                isPlaying={isPlaying}
               />
             </div>
+          </div>
+
+          {/* Band 3: Discussion */}
+          <div className="pt-2">
+            <CommentsSection
+              tmdbId={tvShow.id}
+              mediaType="tv"
+              season={effectiveSeason}
+              episode={activeEpisode}
+            />
           </div>
 
           <div className="pt-4">

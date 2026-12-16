@@ -67,46 +67,142 @@ export const SkeletonDetail = () => (
 );
 
 export const SkeletonEpisode = () => (
-  <div className="aspect-video rounded-lg skeleton-shimmer" />
+  <div className="flex w-full items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-2">
+    <div className="w-28 sm:w-32 shrink-0 aspect-video rounded-lg skeleton-shimmer" />
+    <div className="min-w-0 flex-1 space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <div className="h-4 w-3/4 rounded skeleton-shimmer" />
+        <div className="h-3 w-8 shrink-0 rounded skeleton-shimmer" />
+      </div>
+      <div className="h-3 w-full rounded skeleton-shimmer" />
+    </div>
+  </div>
 );
 
 export const SkeletonWatchMovie = () => (
-  <div className="min-h-screen bg-black pb-12">
-    <div className="mx-auto max-w-7xl space-y-8 px-4 pt-24 md:px-8">
+  <div className="min-h-screen bg-bg-primary pb-12" aria-hidden="true">
+    <div className="pt-20 sm:pt-24 pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 max-w-[1680px] mx-auto w-full flex items-center">
       <div className="h-8 w-36 rounded-full skeleton-shimmer" />
-      <div className="aspect-video w-full rounded-2xl skeleton-shimmer" />
-      <div className="space-y-4">
-        <div className="h-10 w-2/3 max-w-xl rounded skeleton-shimmer" />
-        <div className="h-4 w-full max-w-3xl rounded skeleton-shimmer" />
-        <div className="h-4 w-5/6 max-w-2xl rounded skeleton-shimmer" />
+    </div>
+
+    <div className="max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 space-y-8">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
+        <div className="xl:col-span-8">
+          <div className="aspect-video w-full rounded-2xl skeleton-shimmer" />
+        </div>
+
+        <div className="xl:col-span-4 grid grid-cols-1 md:grid-cols-12 xl:grid-cols-1 gap-5 items-start">
+          <div className="md:col-span-5 xl:col-span-1 rounded-2xl glass-acrylic p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center justify-between">
+              <div className="h-3.5 w-20 rounded skeleton-shimmer" />
+              <div className="h-5 w-16 rounded-full skeleton-shimmer" />
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className="h-10 rounded-xl skeleton-shimmer" />
+              ))}
+            </div>
+          </div>
+
+          <div className="md:col-span-7 xl:col-span-1 rounded-2xl glass-acrylic p-5 sm:p-6 space-y-4">
+            <div className="flex items-start gap-4">
+              <div className="w-16 sm:w-20 shrink-0 rounded-lg aspect-2/3 skeleton-shimmer" />
+              <div className="flex-1 space-y-2.5 pt-1">
+                <div className="h-8 w-44 rounded-lg skeleton-shimmer" />
+                <div className="h-3.5 w-3/4 rounded skeleton-shimmer" />
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <div className="h-6 w-14 rounded-full skeleton-shimmer" />
+              <div className="h-6 w-14 rounded-full skeleton-shimmer" />
+              <div className="h-6 w-20 rounded-full skeleton-shimmer" />
+            </div>
+            <div className="border-t border-white/10 pt-3.5 space-y-2">
+              <div className="h-3 w-20 rounded skeleton-shimmer" />
+              <div className="h-3.5 w-full rounded skeleton-shimmer" />
+              <div className="h-3.5 w-5/6 rounded skeleton-shimmer" />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 );
 
 export const SkeletonWatchTV = () => (
-  <div className="min-h-screen bg-black pb-12">
-    <div className="mx-auto max-w-400 space-y-8 px-4 pt-24 md:px-8">
+  <div className="min-h-screen bg-bg-primary pb-12" aria-hidden="true">
+    <div className="pt-20 sm:pt-24 pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 max-w-[1680px] mx-auto w-full flex items-center">
       <div className="h-8 w-36 rounded-full skeleton-shimmer" />
-      <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-3">
-        <div className="space-y-8 xl:col-span-2">
+    </div>
+
+    <div className="max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 space-y-6 lg:space-y-8">
+      {/* Band 1: Player + Height-Locked Season & Episode Rail */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-stretch">
+        <div className="xl:col-span-8">
           <div className="aspect-video w-full rounded-2xl skeleton-shimmer" />
-          <div className="space-y-4">
-            <div className="h-10 w-2/3 max-w-xl rounded skeleton-shimmer" />
-            <div className="h-4 w-full max-w-3xl rounded skeleton-shimmer" />
-            <div className="h-4 w-5/6 max-w-2xl rounded skeleton-shimmer" />
+        </div>
+
+        <div className="xl:col-span-4 xl:relative">
+          <div className="glass-acrylic rounded-2xl flex flex-col overflow-hidden max-h-[420px] md:max-h-[460px] xl:max-h-none xl:absolute xl:inset-0">
+            <div className="shrink-0 border-b border-white/10 bg-white/[0.02] px-4 pt-4 pb-3 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="h-4 w-24 rounded skeleton-shimmer" />
+                <div className="h-5 w-16 rounded-full skeleton-shimmer" />
+              </div>
+              <div className="flex gap-2 overflow-hidden">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="h-8 w-20 shrink-0 rounded-full skeleton-shimmer" />
+                ))}
+              </div>
+            </div>
+            <div className="flex-1 min-h-0 overflow-hidden p-3 sm:p-4 space-y-2">
+              {Array.from({ length: 6 }, (_, i) => (
+                <SkeletonEpisode key={i} />
+              ))}
+            </div>
           </div>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-white/5 bg-bg-secondary p-4">
-          <div className="mb-5 flex gap-2">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-10 flex-1 rounded-full skeleton-shimmer" />
+      </div>
+
+      {/* Band 2: Show Info & Synopsis + Stream Servers */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
+        <div className="md:col-span-7 xl:col-span-8 rounded-2xl glass-acrylic p-5 sm:p-6 space-y-4">
+          <div className="flex items-start gap-4">
+            <div className="w-16 sm:w-20 shrink-0 rounded-lg aspect-2/3 skeleton-shimmer" />
+            <div className="flex-1 space-y-2.5 pt-1">
+              <div className="h-9 w-52 rounded-lg skeleton-shimmer" />
+              <div className="h-3.5 w-2/3 rounded skeleton-shimmer" />
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <div className="h-6 w-14 rounded-full skeleton-shimmer" />
+            <div className="h-6 w-14 rounded-full skeleton-shimmer" />
+            <div className="h-6 w-40 rounded-full skeleton-shimmer" />
+            <div className="h-6 w-20 rounded-full skeleton-shimmer" />
+          </div>
+          <div className="border-t border-white/10 pt-3.5 space-y-2">
+            <div className="h-3 w-20 rounded skeleton-shimmer" />
+            <div className="h-3.5 w-full rounded skeleton-shimmer" />
+            <div className="h-3.5 w-5/6 rounded skeleton-shimmer" />
+          </div>
+        </div>
+
+        <div className="md:col-span-5 xl:col-span-4 rounded-2xl glass-acrylic p-4 sm:p-5 space-y-3.5">
+          <div className="flex items-center justify-between">
+            <div className="h-3.5 w-20 rounded skeleton-shimmer" />
+            <div className="h-5 w-16 rounded-full skeleton-shimmer" />
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {Array.from({ length: 6 }, (_, i) => (
+              <div key={i} className="h-10 rounded-xl skeleton-shimmer" />
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-            {Array.from({ length: 10 }, (_, i) => <SkeletonEpisode key={i} />)}
-          </div>
         </div>
+      </div>
+
+      {/* Band 3: Discussion */}
+      <div className="pt-2">
+        <div className="h-44 w-full rounded-2xl glass-acrylic skeleton-shimmer" />
       </div>
     </div>
   </div>

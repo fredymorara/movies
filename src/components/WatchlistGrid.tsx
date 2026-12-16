@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useWatchlist } from '@/hooks/useWatchlist';
 import Link from 'next/link';
 import { MediaCard } from './MediaCard';
@@ -8,14 +9,18 @@ import { SkeletonGrid } from './SkeletonLoader';
 
 export const WatchlistGrid = () => {
   const { watchlist, loading, toggleWatchlist } = useWatchlist();
+  const [filter, setFilter] = useState<'all' | 'movie' | 'tv'>('all');
 
   if (loading) {
     return (
       <div className="animate-fade-in">
-        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
+        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
           <div>
-            <h2 className="text-2xl font-outfit font-bold text-white mb-1">My Watchlist</h2>
-            <div className="h-4 w-48 rounded skeleton-shimmer" />
+            <h2 className="inline-flex items-center gap-2.5 text-2xl font-outfit font-bold text-white mb-1">
+              <span className="h-5 w-1 rounded-full bg-accent-red shadow-[0_0_12px_rgba(225,29,72,0.65)]" aria-hidden="true" />
+              <span>My Watchlist</span>
+            </h2>
+            <div className="h-4 w-48 rounded skeleton-shimmer mt-1" />
           </div>
         </div>
         <SkeletonGrid />
@@ -33,9 +38,9 @@ export const WatchlistGrid = () => {
         <p className="text-zinc-400 max-w-md mx-auto mb-8">
           You haven&apos;t saved any movies or TV shows yet. Explore our catalog and add items you want to watch later!
         </p>
-        <Link 
+        <Link
           href="/"
-          className="bg-accent-red hover:bg-accent-red/80 text-white font-bold px-8 py-3 rounded-full transition-colors shadow-[0_0_20px_rgba(225,29,72,0.3)]"
+          className="bg-accent-red hover:bg-accent-red-light text-white font-bold px-8 py-3 rounded-full active:scale-95 transition-all shadow-[0_0_20px_rgba(225,29,72,0.3)]"
         >
           Explore Catalog
         </Link>
@@ -43,45 +48,91 @@ export const WatchlistGrid = () => {
     );
   }
 
+  const movieCount = watchlist.filter((item) => item.mediaType === 'movie').length;
+  const tvCount = watchlist.filter((item) => item.mediaType === 'tv').length;
+  const filteredWatchlist =
+    filter === 'all' ? watchlist : watchlist.filter((item) => item.mediaType === filter);
+
   return (
-    <div className="animate-fade-in">
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
+    <div className="animate-fade-in space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-white/10">
         <div>
-          <h2 className="text-2xl font-outfit font-bold text-white mb-1">My Watchlist</h2>
-          <p className="text-zinc-400 text-sm">You have {watchlist.length} items saved to watch later.</p>
+          <div className="flex items-center gap-3">
+            <h2 className="inline-flex items-center gap-2.5 text-2xl font-outfit font-bold text-white tracking-tight">
+              <span className="h-5 w-1 rounded-full bg-accent-red shadow-[0_0_12px_rgba(225,29,72,0.65)]" aria-hidden="true" />
+              <span>My Watchlist</span>
+            </h2>
+            <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-semibold text-zinc-300">
+              {watchlist.length}
+            </span>
+          </div>
+          <p className="text-zinc-400 text-sm mt-1">
+            Movies and series saved to watch later.
+          </p>
+        </div>
+
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] p-1 self-start sm:self-auto">
+          {(
+            [
+              { key: 'all', label: `All (${watchlist.length})` },
+              { key: 'movie', label: `Movies (${movieCount})` },
+              { key: 'tv', label: `TV (${tvCount})` },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setFilter(tab.key)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold active:scale-95 transition-all ${
+                filter === tab.key
+                  ? 'bg-accent-red text-white shadow-[0_0_14px_rgba(225,29,72,0.3)]'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
-        {watchlist.map((item) => (
-          <div key={item.id} className="relative group">
-            <MediaCard
-              id={item.tmdbId}
-              title={item.title}
-              posterPath={item.posterPath}
-              mediaType={item.mediaType}
-              voteAverage={0}
-            />
-            {/* Quick Remove Button Overlay */}
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                toggleWatchlist({
-                  tmdbId: item.tmdbId,
-                  mediaType: item.mediaType,
-                  title: item.title,
-                  posterPath: item.posterPath
-                });
-              }}
-              className="absolute -top-3 -right-3 w-8 h-8 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10 scale-90 group-hover:scale-100"
-              title="Remove from Watchlist"
-            >
-              <X size={16} strokeWidth={3} />
-            </button>
-          </div>
-        ))}
-      </div>
+      {filteredWatchlist.length === 0 ? (
+        <div className="py-16 text-center text-sm text-zinc-400">
+          No {filter === 'movie' ? 'movies' : 'TV shows'} in your watchlist yet.
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 md:gap-5">
+          {filteredWatchlist.map((item) => (
+            <div key={item.id} className="relative group">
+              <MediaCard
+                id={item.tmdbId}
+                title={item.title}
+                posterPath={item.posterPath}
+                mediaType={item.mediaType}
+                voteAverage={0}
+              />
+              {/* Quick Remove Button Overlay */}
+              <button
+                type="button"
+                aria-label={`Remove ${item.title} from watchlist`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  toggleWatchlist({
+                    tmdbId: item.tmdbId,
+                    mediaType: item.mediaType,
+                    title: item.title,
+                    posterPath: item.posterPath,
+                  });
+                }}
+                className="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-black/85 hover:bg-accent-red border border-white/15 text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 active:scale-90 transition-all shadow-lg z-10"
+                title="Remove from Watchlist"
+              >
+                <X size={15} strokeWidth={2.5} />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

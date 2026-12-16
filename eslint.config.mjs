@@ -15,6 +15,9 @@ const eslintConfig = defineConfig([
     "server/**",
     ".gemini/**",
     ".agents/**",
+    ".agent/**",
+    ".opencode/**",
+    ".impeccable/**",
   ]),
 ]);
 
