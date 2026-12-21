@@ -8,7 +8,7 @@ import { MediaCard } from '@/components/MediaCard';
 import { NotFoundState } from '@/components/NotFoundState';
 import type { MediaItem } from '@/lib/tmdb-types';
 
-export const revalidate = 21600;
+export const revalidate = 86400;
 
 export default async function TVPage(props: { params: Promise<{ id: string }> }) {
   const { id: idParam } = await props.params;

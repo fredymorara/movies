@@ -4,7 +4,7 @@ import { isMovieAvailableToStream } from '@/lib/tmdb-filter';
 import { MovieWatchView } from '@/components/MovieWatchView';
 import { NotFoundState } from '@/components/NotFoundState';
 
-export const revalidate = 21600;
+export const revalidate = 604800;
 
 export async function generateMetadata(props: {
   params: Promise<{ id: string }>;

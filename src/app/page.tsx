@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 const BROWSE_GENRES = [
   { id: 28, name: 'Action' },
@@ -161,10 +161,10 @@ export default async function Home() {
       .map((id) => genreMap.get(id))
       .filter((name): name is string => Boolean(name));
 
-  // Hero candidates: top 8 English trending titles with backdrop art
+  // Hero candidates: top 5 English trending titles with backdrop art
   const heroBase = (trendingAll.length > 0 ? trendingAll : top10Movies)
     .filter((item) => Boolean(item.backdrop_path))
-    .slice(0, 8);
+    .slice(0, 5);
   const heroIds = new Set(heroBase.map((item) => item.id));
 
   // Mid-page spotlights (distinct from hero lead where possible)

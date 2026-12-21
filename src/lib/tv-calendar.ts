@@ -42,7 +42,7 @@ export async function getTVCalendar(days = 14): Promise<TVCalendarEntry[]> {
     return [];
   }
 
-  const shows = onTheAir.results.slice(0, 16);
+  const shows = onTheAir.results.slice(0, 12);
   const entries = await Promise.all(
     shows.map(async (candidate) => {
       try {

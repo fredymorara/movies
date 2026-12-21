@@ -97,6 +97,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               href={watchHref}
+              prefetch={false}
               className="group/btn inline-flex items-center gap-2.5 rounded-full bg-accent-red hover:bg-accent-red-light px-6 py-3 text-sm font-bold text-white transition-all duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.38)]"
             >
               <Play fill="currentColor" size={16} aria-hidden="true" />
@@ -104,6 +105,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
             </Link>
             <Link
               href={detailsHref}
+              prefetch={false}
               className="inline-flex items-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-all duration-200 ease-spring active:scale-[0.97]"
             >
               <Info size={16} aria-hidden="true" />

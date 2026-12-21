@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Browse by Genre',
     description: 'Explore movies and TV shows by genre on Flic Movies.',
-    images: ['/twitter-image'],
+    images: ['/og-image.png'],
   },
 };
 

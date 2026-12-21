@@ -69,15 +69,18 @@ export async function GET(
   }
 
   try {
-    let revalidateSeconds = 3600;
-    let cacheControl = 'public, max-age=120, s-maxage=3600, stale-while-revalidate=86400';
+    let revalidateSeconds = 21600;
+    let cacheControl = 'public, max-age=600, s-maxage=21600, stale-while-revalidate=86400';
 
     if (tmdbPath.startsWith('/genre/')) {
+      revalidateSeconds = 604800;
+      cacheControl = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000';
+    } else if (tmdbPath.startsWith('/movie/')) {
+      revalidateSeconds = 604800;
+      cacheControl = 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000';
+    } else if (tmdbPath.startsWith('/tv/')) {
       revalidateSeconds = 86400;
-      cacheControl = 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800';
-    } else if (tmdbPath.startsWith('/movie/') || tmdbPath.startsWith('/tv/')) {
-      revalidateSeconds = 21600;
-      cacheControl = 'public, max-age=300, s-maxage=21600, stale-while-revalidate=86400';
+      cacheControl = 'public, max-age=1800, s-maxage=86400, stale-while-revalidate=604800';
     }
 
     const res = await fetch(url.toString(), {

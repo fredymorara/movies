@@ -104,6 +104,7 @@ const Navbar = () => {
                   <Link 
                     key={link.name} 
                     href={link.href}
+                    prefetch={isExternal || link.href !== '/' ? false : undefined}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     aria-current={isActive ? 'page' : undefined}
@@ -272,6 +273,7 @@ const Navbar = () => {
                   <Link
                     key={link.name}
                     href={link.href}
+                    prefetch={isExternal || link.href !== '/' ? false : undefined}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     aria-current={isActive ? 'page' : undefined}

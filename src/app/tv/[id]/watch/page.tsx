@@ -3,7 +3,7 @@ import { getTVDetails, getTitleLogo } from '@/lib/tmdb';
 import { TVWatchView } from '@/components/TVWatchView';
 import { NotFoundState } from '@/components/NotFoundState';
 
-export const revalidate = 21600;
+export const revalidate = 86400;
 
 export async function generateMetadata(props: {
   params: Promise<{ id: string }>;

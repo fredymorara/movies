@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'TV Calendar',
     description: 'Track current and upcoming TV episodes on Flic Movies.',
-    images: ['/twitter-image'],
+    images: ['/og-image.png'],
   },
 };
 
-export const revalidate = 21600;
+export const revalidate = 43200;
 
 export default async function CalendarPage() {
   const [entries, dateKeys] = await Promise.all([

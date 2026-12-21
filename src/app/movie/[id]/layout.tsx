@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { getMovieDetails, getImageUrl } from '@/lib/tmdb';
 import { APP_NAME } from '@/lib/seo';
 
-export const revalidate = 21600;
+export const revalidate = 604800;
 
 
 export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {

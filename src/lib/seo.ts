@@ -10,7 +10,7 @@ export const DEFAULT_DESCRIPTION =
   'Discover and stream movies and TV shows in HD on Flic Movies. Fast, lightweight, ad-free browsing across mobile, desktop, and TV.';
 
 export const DEFAULT_OG_IMAGE = {
-  url: '/opengraph-image',
+  url: '/og-image.png',
   width: 1200,
   height: 630,
   alt: `${APP_NAME} — Stream Movies & TV Shows`,

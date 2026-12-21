@@ -10,7 +10,7 @@ import type {
   Genre,
 } from '@/lib/tmdb-types';
 
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 30 * 60 * 1000;
 const responseCache = new Map<string, { data: unknown; expiresAt: number }>();
 
 async function fetchFromAPI<T>(
@@ -128,39 +128,26 @@ export function useDiscoverPaginated(
   return useCachedFetch<TMDBPaginatedResponse<Movie | TVShow>>(
     `discover:${mediaType}:${genreId}:${page}:${sortBy}`,
     async (signal) => {
-      const resultsPerGridPage = 40;
-      const tmdbPageSize = 20;
-      const firstTMDBPage = (page - 1) * (resultsPerGridPage / tmdbPageSize) + 1;
+      const safePage = Math.min(Math.max(page, 1), 500);
       const params: Record<string, string> = {
         sort_by: sortBy,
+        page: String(safePage),
       };
       if (genreId > 0) {
         params.with_genres = String(genreId);
       }
 
-      const pages = await Promise.all(
-        Array.from({ length: resultsPerGridPage / tmdbPageSize }, (_, index) =>
-          firstTMDBPage + index <= 500
-            ? fetchFromAPI<TMDBPaginatedResponse<Movie | TVShow>>(
-                `/discover/${mediaType}`,
-                { ...params, page: String(firstTMDBPage + index) },
-                signal
-              )
-            : Promise.resolve({
-                page: firstTMDBPage + index,
-                total_pages: 0,
-                total_results: 0,
-                results: [],
-              })
-        )
+      const res = await fetchFromAPI<TMDBPaginatedResponse<Movie | TVShow>>(
+        `/discover/${mediaType}`,
+        params,
+        signal
       );
 
-      const totalResults = pages[0]?.total_results ?? 0;
       return {
-        page,
-        total_pages: Math.ceil(totalResults / resultsPerGridPage),
-        total_results: totalResults,
-        results: pages.flatMap((result) => result.results).slice(0, resultsPerGridPage),
+        page: safePage,
+        total_pages: Math.min(res.total_pages, 500),
+        total_results: res.total_results,
+        results: res.results,
       };
     }
   );

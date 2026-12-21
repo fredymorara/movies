@@ -92,6 +92,7 @@ export function TVCalendarView({ entries, dateKeys }: TVCalendarViewProps) {
                       <Link
                         key={`${entry.id}-${entry.seasonNumber}-${entry.episodeNumber}`}
                         href={`/tv/${entry.id}/watch?season=${entry.seasonNumber}&episode=${entry.episodeNumber}`}
+                        prefetch={false}
                         aria-label={`Watch ${entry.name} season ${entry.seasonNumber} episode ${entry.episodeNumber}`}
                         className="group flex min-h-20 items-center gap-3 px-3 py-3 transition-colors hover:bg-white/[0.05] focus-visible:bg-white/[0.06] md:px-4"
                       >

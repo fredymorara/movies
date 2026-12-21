@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { getGenres, getTrending } from '@/lib/tmdb';
 import { SITE_URL } from '@/lib/seo';
 
+export const revalidate = 86400;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 

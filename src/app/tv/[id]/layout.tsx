@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { getTVDetails, getImageUrl } from '@/lib/tmdb';
 import { APP_NAME } from '@/lib/seo';
 
-export const revalidate = 21600;
+export const revalidate = 86400;
 
 
 

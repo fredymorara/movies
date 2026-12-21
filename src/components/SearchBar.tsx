@@ -26,15 +26,15 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedQuery(query);
-    }, 400);
+    }, 500);
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Fetch suggestions conditionally (only when at least 2 characters are typed)
+  // Fetch suggestions conditionally (only when at least 3 characters are typed)
   const { data: tmdbData, isLoading } = useSearchMulti(
     debouncedQuery,
     1,
-    debouncedQuery.trim().length >= 2
+    debouncedQuery.trim().length >= 3
   );
 
   const suggestions = tmdbData?.results?.slice(0, 5) || [];
@@ -103,6 +103,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
               <li key={item.id}>
                 <Link
                   href={`/${item.media_type}/${item.id}`}
+                  prefetch={false}
                   onClick={handleSuggestionClick}
                   className="flex items-center p-3 hover:bg-bg-hover transition-colors gap-3 border-b border-border last:border-0"
                 >

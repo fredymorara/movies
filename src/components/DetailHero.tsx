@@ -186,7 +186,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             {/* Island Actions */}
             <div className="mt-8 mb-12 flex flex-wrap items-center justify-center gap-4 animate-slide-up opacity-0 md:justify-start" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
               {playUrl ? (
-                <Link href={playUrl}>
+                <Link href={playUrl} prefetch={false}>
                   <div className="group flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-black transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:bg-zinc-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] active:scale-95">
                     <span className="text-sm uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Play Now</span>
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-accent-red group-hover:text-white group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
