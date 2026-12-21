@@ -11,7 +11,7 @@ const Footer = () => {
     { name: 'Calendar', href: '/calendar' },
     { name: 'Genres', href: '/genres' },
     { name: 'Anime', href: 'https://anime.flicmovies.me' },
-    { name: 'Sports', href: 'https://mpira.vercel.app' },
+    { name: 'Sports', href: 'https://sports.flicmovies.me' },
   ];
 
   return (
