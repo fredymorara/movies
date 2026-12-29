@@ -60,13 +60,13 @@ export default function GenreCategoryPage() {
           </div>
 
           {/* Sort Select */}
-          <div className="flex items-center gap-3 glass-acrylic px-4 py-2.5 rounded-full self-start md:self-auto">
+          <div className="flex items-center gap-3 glass-acrylic px-4 py-2.5 rounded-full self-start md:self-auto focus-within:border-accent-red/70 transition-colors">
             <span className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Sort by</span>
             <select 
               aria-label="Sort media"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-transparent text-white text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light rounded cursor-pointer"
+              className="bg-transparent text-white text-sm font-medium outline-none focus:outline-none focus-visible:outline-none cursor-pointer"
             >
               <option value="popularity.desc" className="bg-surface-1 text-white">Popularity (Desc)</option>
               <option value="popularity.asc" className="bg-surface-1 text-white">Popularity (Asc)</option>

@@ -49,9 +49,11 @@ body {
   color: #ffffff;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent-red-light);
-  outline-offset: 3px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent-red-light);
+    outline-offset: 3px;
+  }
 }
 
 /* Typography refinements */
