@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Play, Info, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { getBackdropUrl } from '@/lib/tmdb';
@@ -113,13 +113,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Full-Bleed Crisp Backdrop — alpha-masked at bottom so it melts into AmbientBackdrop with zero seam */}
         {currentItem.backdrop_path && (
           <div className="absolute inset-0 z-0 pointer-events-none hero-backdrop-mask">
-            <img
+            <Image
               src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
               alt={title || 'Featured'}
-              loading="eager"
-              decoding="async"
+              fill
+              priority
               fetchPriority="high"
-              className="absolute inset-0 w-full h-full object-cover object-center opacity-85 md:opacity-80 origin-center animate-ken-burns"
+              sizes="100vw"
+              quality={80}
+              className="object-cover object-center opacity-85 md:opacity-80 origin-center animate-ken-burns"
               draggable={false}
             />
             {/* Left-side Editorial Readability Scrim */}
@@ -148,6 +150,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 title={title}
                 as="h1"
                 priority
+                optimized
                 imgClassName="max-h-24 sm:max-h-28 md:max-h-36 w-auto max-w-[85%] object-contain object-left drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)]"
                 textClassName="font-outfit text-[clamp(2.25rem,5.5vw,4.75rem)] tracking-[-0.035em] font-black text-white leading-[0.96] drop-shadow-2xl"
               />
@@ -246,7 +249,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               prevSlide();
             }}
             aria-label="Previous slide"
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/[0.06] border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-all duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-all duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
           >
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
@@ -257,7 +260,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               nextSlide();
             }}
             aria-label="Next slide"
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/[0.06] border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-all duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-all duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
           >
             <ChevronRight size={18} aria-hidden="true" />
           </button>

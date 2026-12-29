@@ -138,9 +138,12 @@ export default async function Home() {
     ...FRANCHISE_COLLECTIONS.map((franchise) => getCollection(franchise.id)),
   ]);
 
-  const trendingAll = fulfilled(trendingAllRes, []).filter(isEnglish);
-  const top10Movies = fulfilled(trendingMoviesRes, []).filter(isEnglish).slice(0, 10);
-  const top10Shows = fulfilled(trendingTvRes, []).filter(isEnglish).slice(0, 10);
+  const trendingAllRaw = fulfilled(trendingAllRes, []);
+  const trendingMoviesRaw = fulfilled(trendingMoviesRes, []);
+  const trendingTvRaw = fulfilled(trendingTvRes, []);
+
+  const top10Movies = trendingMoviesRaw.filter(isEnglish).slice(0, 10);
+  const top10Shows = trendingTvRaw.filter(isEnglish).slice(0, 10);
   const fanFavorites = fulfilled(fanFavoritesRes, []).filter(isEnglish);
   const nowPlaying = fulfilled(nowPlayingRes, []).filter(isEnglish);
   const popularShows = fulfilled(popularShowsRes, []).filter(isEnglish);
@@ -162,10 +165,67 @@ export default async function Home() {
       .map((id) => genreMap.get(id))
       .filter((name): name is string => Boolean(name));
 
-  // Hero candidates: top 5 English trending titles with backdrop art
-  const heroBase = (trendingAll.length > 0 ? trendingAll : top10Movies)
-    .filter((item) => Boolean(item.backdrop_path))
-    .slice(0, 5);
+  // Hero candidates: mixed trending Movies, TV Shows, and Anime (up to 10 slides)
+  const withBackdrop = (item: MediaItem) => Boolean(item.backdrop_path);
+  const isAnimeCandidate = (item: MediaItem) =>
+    Boolean(item.genre_ids?.includes(16)) &&
+    (item.original_language === 'ja' || item.original_language === 'en');
+
+  const movieHeroPool = (trendingMoviesRaw.filter(isEnglish).length > 0
+    ? trendingMoviesRaw.filter(isEnglish)
+    : trendingMoviesRaw
+  )
+    .filter(withBackdrop)
+    .map((item) => ({ ...item, media_type: 'movie' as const }));
+
+  const tvHeroPool = (trendingTvRaw.filter((item) => isEnglish(item) || isAnimeCandidate(item)).length > 0
+    ? trendingTvRaw.filter((item) => isEnglish(item) || isAnimeCandidate(item))
+    : trendingTvRaw
+  )
+    .filter(withBackdrop)
+    .map((item) => ({ ...item, media_type: 'tv' as const }));
+
+  const animeHeroPool = [
+    ...trendingAllRaw.filter(isAnimeCandidate),
+    ...trendingTvRaw.filter(isAnimeCandidate).map((item) => ({ ...item, media_type: 'tv' as const })),
+    ...trendingMoviesRaw.filter(isAnimeCandidate).map((item) => ({ ...item, media_type: 'movie' as const })),
+    ...animation.map((item) => ({ ...item, media_type: 'movie' as const })),
+  ].filter(withBackdrop);
+
+  const HERO_LIMIT = 10;
+  const heroBase: MediaItem[] = [];
+  const heroSeen = new Set<string>();
+  const tryPushHero = (item: MediaItem | undefined) => {
+    if (!item || heroBase.length >= HERO_LIMIT) return false;
+    const type = item.media_type === 'tv' ? 'tv' : 'movie';
+    const key = `${type}-${item.id}`;
+    if (heroSeen.has(key)) return false;
+    heroSeen.add(key);
+    heroBase.push({ ...item, media_type: type });
+    return true;
+  };
+
+  const pickNextFrom = (pool: MediaItem[]) => {
+    const candidate = pool.find((item) => {
+      const type = item.media_type === 'tv' ? 'tv' : 'movie';
+      return !heroSeen.has(`${type}-${item.id}`);
+    });
+    return tryPushHero(candidate);
+  };
+
+  // Interleave: Movie -> TV -> Anime -> Movie -> TV ...
+  while (heroBase.length < HERO_LIMIT) {
+    const addedMovie = pickNextFrom(movieHeroPool);
+    const addedTv = pickNextFrom(tvHeroPool);
+    const addedAnime = pickNextFrom(animeHeroPool);
+    if (!addedMovie && !addedTv && !addedAnime) break;
+  }
+
+  for (const item of trendingAllRaw.filter(withBackdrop)) {
+    if (heroBase.length >= HERO_LIMIT) break;
+    tryPushHero(item);
+  }
+
   const heroIds = new Set(heroBase.map((item) => item.id));
 
   // Mid-page spotlights (distinct from hero lead where possible)
