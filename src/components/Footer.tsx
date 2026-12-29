@@ -8,7 +8,7 @@ const Footer = () => {
     { name: 'Home', href: '/' },
     { name: 'Movies', href: '/genre/movie/all' },
     { name: 'TV Shows', href: '/genre/tv/all' },
-    { name: 'Calendar', href: '/calendar' },
+    { name: 'Schedule', href: '/calendar' },
     { name: 'Genres', href: '/genres' },
     { name: 'Anime', href: 'https://anime.flicmovies.me' },
     { name: 'Sports', href: 'https://sports.flicmovies.me' },

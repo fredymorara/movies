@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
 import { usePathname } from 'next/navigation';
-import { Search as SearchIcon, Settings, Bookmark, LogOut } from 'lucide-react';
+import { Search as SearchIcon, Settings, Bookmark, LogOut, ArrowUpRight, Menu, X } from 'lucide-react';
 import { SearchBar } from './SearchBar';
 import { Logo } from './Logo';
 import { useAuth } from '@/contexts/AuthContext';
@@ -17,8 +17,17 @@ const Navbar = () => {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const previousOverflow = useRef<string | null>(null);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const wasMobileMenuOpen = useRef(false);
   const pathname = usePathname();
   const { user, logout } = useAuth();
+
+  const closeMenu = () => {
+    setMobileMenuOpen(false);
+  };
 
 
   useEffect(() => {
@@ -45,29 +54,73 @@ const Navbar = () => {
     setUserMenuOpen(false);
   }, [pathname]);
 
-  // Close menus on Escape key
+  // Manage focus when opening/closing the full-screen mobile menu
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      closeBtnRef.current?.focus();
+    } else if (wasMobileMenuOpen.current) {
+      toggleBtnRef.current?.focus();
+    }
+    wasMobileMenuOpen.current = mobileMenuOpen;
+  }, [mobileMenuOpen]);
+
+  // Close menus on Escape key and trap focus inside mobile menu dialog
   useEffect(() => {
     if (!mobileMenuOpen && !mobileSearchOpen && !userMenuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setMobileMenuOpen(false);
         setMobileSearchOpen(false);
         setUserMenuOpen(false);
+        return;
+      }
+
+      if (event.key === 'Tab' && mobileMenuOpen && dialogRef.current) {
+        const focusableElements = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (!dialogRef.current.contains(document.activeElement)) {
+          event.preventDefault();
+          (event.shiftKey ? lastElement : firstElement).focus();
+          return;
+        }
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen, mobileSearchOpen, userMenuOpen]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll when mobile menu is open (restoring previous value)
   useEffect(() => {
     if (mobileMenuOpen) {
+      previousOverflow.current ??= document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+    } else if (previousOverflow.current !== null) {
+      document.body.style.overflow = previousOverflow.current;
+      previousOverflow.current = null;
     }
+
     return () => {
-      document.body.style.overflow = '';
+      if (previousOverflow.current !== null) {
+        document.body.style.overflow = previousOverflow.current;
+        previousOverflow.current = null;
+      }
     };
   }, [mobileMenuOpen]);
 
@@ -75,7 +128,7 @@ const Navbar = () => {
     { name: 'Home', href: '/' },
     { name: 'Movies', href: '/genre/movie/all' },
     { name: 'TV Shows', href: '/genre/tv/all' },
-    { name: 'Calendar', href: '/calendar' },
+    { name: 'Schedule', href: '/calendar' },
     { name: 'Genres', href: '/genres' },
     { name: 'Anime', href: 'https://anime.flicmovies.me' },
     { name: 'Sports', href: 'https://sports.flicmovies.me' },
@@ -86,7 +139,9 @@ const Navbar = () => {
       <div className={`fixed top-0 w-full flex flex-col items-center transition-all duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-5 px-2 md:px-4' : 'pt-3 md:pt-5 px-4 bg-linear-to-b from-bg-primary/70 via-bg-primary/25 to-transparent'}`} style={{ zIndex: 9999 }}>
         <nav 
           className={`pointer-events-auto transition-all duration-300 w-full ${
-            isScrolled ? 'glass-acrylic py-2 md:py-2.5 px-4 md:px-5 xl:px-6 lg:w-max rounded-full' : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-[1680px] rounded-full'
+            isScrolled || mobileSearchOpen
+              ? 'glass-acrylic py-2 md:py-2.5 px-4 md:px-5 xl:px-6 lg:w-max rounded-full'
+              : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-[1680px] rounded-full'
           }`}
         >
           <div className="flex items-center justify-between gap-3 xl:gap-8">
@@ -222,49 +277,78 @@ const Navbar = () => {
                 <SearchIcon className="w-5 h-5" strokeWidth={1.5} />
               </button>
 
-              <button 
-                type="button"
-                aria-label="Toggle Mobile Menu"
-                aria-expanded={mobileMenuOpen}
-                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all z-50 relative"
-                onClick={() => {
-                  setMobileSearchOpen(false);
-                  setMobileMenuOpen((open) => !open);
-                }}
-              >
-                <div className="relative w-5 h-5">
-                  <span className={`absolute left-0 w-full h-[1.5px] bg-current transition-all duration-500 ease-spring ${mobileMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-1'}`} />
-                  <span className={`absolute left-0 w-full h-[1.5px] bg-current transition-all duration-500 ease-spring ${mobileMenuOpen ? 'top-1/2 -translate-y-1/2 -rotate-45' : 'bottom-1'}`} />
-                </div>
-              </button>
+              {!mobileMenuOpen && (
+                <button
+                  ref={toggleBtnRef}
+                  type="button"
+                  aria-label="Open mobile menu"
+                  aria-expanded={false}
+                  aria-controls="mobile-menu-dialog"
+                  className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+                  onClick={() => {
+                    setMobileSearchOpen(false);
+                    setMobileMenuOpen(true);
+                  }}
+                >
+                  <Menu size={22} aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         </nav>
 
         {/* Mobile Search Dropdown anchored directly below navbar */}
         {mobileSearchOpen && !mobileMenuOpen && (
-          <div className="pointer-events-auto w-full max-w-2xl mt-2 px-1 lg:hidden animate-fade-in">
+          <div className="pointer-events-auto w-full max-w-2xl mt-2 px-1 lg:hidden animate-fade-in relative z-[9995]">
             <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
           </div>
         )}
       </div>
 
-      {/* Mobile Menu Fullscreen Overlay */}
+      {/* Click-outside backdrop for mobile search */}
+      {mobileSearchOpen && !mobileMenuOpen && (
+        <button
+          type="button"
+          aria-label="Close search"
+          onClick={() => setMobileSearchOpen(false)}
+          className="fixed inset-0 z-[9980] bg-black/50 lg:hidden cursor-default border-none p-0 m-0"
+        />
+      )}
+
+      {/* Full-Screen Accessible Mobile Navigation Menu */}
       {mobileMenuOpen && (
         <div
+          id="mobile-menu-dialog"
           role="dialog"
           aria-modal="true"
-          aria-label="Navigation menu"
-          className="fixed inset-0 z-40 flex flex-col items-center overflow-y-auto bg-bg-primary px-5 pb-8 pt-24 animate-fade-in sm:px-8 sm:pt-28"
+          aria-label="Mobile Navigation Menu"
+          ref={dialogRef}
+          className="fixed inset-0 z-[10000] flex flex-col items-center overflow-y-auto bg-[#030305] animate-fade-in lg:hidden"
+          style={{ animationDuration: '200ms' }}
         >
-          <div className="mx-auto flex min-h-[calc(100svh-8rem)] w-full max-w-2xl flex-col items-center justify-center py-3 sm:min-h-[calc(100svh-9rem)]">
-            <div className="mb-6 w-full animate-slide-up sm:mb-8">
-              <SearchBar variant="page" onClose={() => setMobileMenuOpen(false)} />
-            </div>
+          <div className="flex w-full items-center justify-between px-6 py-4">
+            <Link
+              href="/"
+              onClick={closeMenu}
+              className="shrink-0 transition-transform hover:scale-105 duration-300 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light rounded-full"
+            >
+              <Logo showText={true} />
+            </Link>
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={closeMenu}
+              aria-label="Close mobile menu"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-white/70 transition-all hover:text-white hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+            >
+              <X size={22} aria-hidden="true" />
+            </button>
+          </div>
 
+          <div className="my-auto flex w-full max-w-sm flex-col items-center gap-8 px-6 py-8">
             <nav
               aria-label="Mobile navigation"
-              className="flex w-full flex-col items-center space-y-3 text-center sm:space-y-4"
+              className="flex flex-col items-center gap-4 text-center"
             >
               {navLinks.map((link) => {
                 const isExternal = link.href.startsWith('http');
@@ -274,52 +358,76 @@ const Navbar = () => {
                     key={link.name}
                     href={link.href}
                     prefetch={isExternal || link.href !== '/' ? false : undefined}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex min-h-11 items-center justify-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+                    onClick={closeMenu}
+                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-4 text-2xl font-outfit font-semibold tracking-tight transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light ${
+                      isActive ? 'text-white' : 'text-zinc-400 hover:text-white'
+                    }`}
                   >
-                    <span className={`text-3xl font-outfit font-bold tracking-tight transition-colors ${
-                      isActive ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
-                    }`}>
-                      {link.name}
-                    </span>
+                    <span>{link.name}</span>
+                    {isExternal && (
+                      <ArrowUpRight size={16} className="text-zinc-500 shrink-0" aria-hidden="true" />
+                    )}
                   </Link>
                 );
               })}
             </nav>
 
-            <div className="mt-7 w-full border-t border-white/10 pt-7 sm:mt-8 sm:pt-8">
-              {user ? (
-                <div className="flex flex-col items-center space-y-5 text-center">
-                  <div className="mb-2 flex max-w-full flex-col items-center gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-zinc-800">
-                      {user.avatarUrl ? (
-                        <img src={user.avatarUrl} alt={user.name} className="h-full w-full object-cover" />
-                      ) : (
-                        <span className="text-xl font-bold text-white">{user.name.charAt(0).toUpperCase()}</span>
-                      )}
-                    </div>
-                    <div className="min-w-0 max-w-full">
-                      <p className="truncate text-lg font-bold text-white">{user.name}</p>
-                      <p className="truncate text-sm text-zinc-500">{user.email}</p>
-                    </div>
+            <div className="h-px w-24 bg-linear-to-r from-transparent via-white/20 to-transparent" />
+
+            {user ? (
+              <div className="flex flex-col items-center gap-4 text-center w-full">
+                <div className="flex flex-col items-center gap-2.5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-bg-tertiary">
+                    {user.avatarUrl ? (
+                      <img src={user.avatarUrl} alt={user.name} className="h-full w-full object-cover" />
+                    ) : (
+                      <span className="text-base font-bold text-white">{user.name.charAt(0).toUpperCase()}</span>
+                    )}
                   </div>
-                  <Link href="/profile" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>Account Settings</Link>
-                  <Link href="/profile?tab=watchlist" className="text-2xl font-outfit font-bold text-zinc-400 hover:text-white transition-colors" onClick={() => setMobileMenuOpen(false)}>My Watchlist</Link>
-                  <button type="button" onClick={() => { logout(); setMobileMenuOpen(false); }} className="mt-4 text-2xl font-outfit font-bold text-accent-red active:scale-95 transition-transform">Sign Out</button>
+                  <div className="min-w-0 max-w-full">
+                    <p className="truncate text-base font-bold text-white">{user.name}</p>
+                    <p className="truncate text-xs text-zinc-400">{user.email}</p>
+                  </div>
                 </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => { setMobileMenuOpen(false); setIsAuthModalOpen(true); }}
-                  className="w-full rounded-2xl bg-accent-red py-4 text-xl font-bold text-white shadow-[0_0_20px_rgba(225,29,72,0.3)] transition-all hover:bg-accent-red/80 active:scale-[0.98]"
-                >
-                  Sign In / Sign Up
-                </button>
-              )}
-            </div>
+                <div className="flex flex-col items-center gap-2 w-full">
+                  <Link
+                    href="/profile"
+                    onClick={closeMenu}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] active:scale-95 transition-all"
+                  >
+                    <Settings size={16} className="text-zinc-400" aria-hidden="true" />
+                    <span>Account Settings</span>
+                  </Link>
+                  <Link
+                    href="/profile?tab=watchlist"
+                    onClick={closeMenu}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] active:scale-95 transition-all"
+                  >
+                    <Bookmark size={16} className="text-zinc-400" aria-hidden="true" />
+                    <span>My Watchlist</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => { logout(); closeMenu(); }}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-95 transition-all"
+                  >
+                    <LogOut size={16} aria-hidden="true" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => { closeMenu(); setIsAuthModalOpen(true); }}
+                className="min-h-11 rounded-full bg-accent-red hover:bg-accent-red-light px-8 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(225,29,72,0.35)] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+              >
+                Sign In
+              </button>
+            )}
           </div>
         </div>
       )}

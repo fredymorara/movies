@@ -79,6 +79,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     setTouchStart(null);
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (items.length <= 1) return;
+    if (e.key === 'ArrowRight') {
+      nextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      prevSlide();
+    }
+  };
+
   const mediaType = currentItem.media_type === 'tv' ? 'tv' : 'movie';
   const title = mediaType === 'movie' ? currentItem.title || '' : currentItem.name || '';
   const releaseDate =
@@ -89,11 +98,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <div
-      className="relative w-full h-[76svh] md:h-[84svh] lg:h-[94svh] min-h-[520px] max-h-[1040px] overflow-hidden group"
+      className="relative w-full h-[76svh] md:h-[84svh] lg:h-[94svh] min-h-[520px] max-h-[1040px] overflow-hidden group focus-visible:outline-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      onKeyDown={handleKeyDown}
     >
       {/* Active Slide */}
       <div
@@ -226,19 +236,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* Side Edge Chevrons (Desktop) */}
+      {/* Bottom-Right Prev/Next Slide Controls (Desktop only; mobile uses touch swipe) */}
       {items.length > 1 && (
-        <>
+        <div className="hidden md:inline-flex absolute bottom-[15svh] lg:bottom-[18svh] right-12 lg:right-16 2xl:right-20 z-30 items-center gap-1.5 rounded-full glass-acrylic p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               prevSlide();
             }}
-            aria-label="Previous Slide"
-            className="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full items-center justify-center glass-acrylic text-white/80 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-white hover:border-accent-red/50 transition-all duration-200 active:scale-95"
+            aria-label="Previous slide"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/[0.06] border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-all duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
           >
-            <ChevronLeft size={22} />
+            <ChevronLeft size={18} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -246,39 +256,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               e.stopPropagation();
               nextSlide();
             }}
-            aria-label="Next Slide"
-            className="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full items-center justify-center glass-acrylic text-white/80 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:text-white hover:border-accent-red/50 transition-all duration-200 active:scale-95"
+            aria-label="Next slide"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/[0.06] border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-all duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
           >
-            <ChevronRight size={22} />
+            <ChevronRight size={18} aria-hidden="true" />
           </button>
-        </>
-      )}
-
-      {/* Dot Indicators (Bottom-Right above overlap) */}
-      {items.length > 1 && (
-        <div
-          className="absolute bottom-[10svh] md:bottom-[12svh] lg:bottom-[15svh] right-5 sm:right-8 md:right-12 lg:right-16 z-30 flex items-center gap-1.5"
-          role="tablist"
-          aria-label="Featured slides"
-        >
-          {items.map((slide, index) => {
-            const active = index === currentIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-label={`Slide ${index + 1}`}
-                onClick={() => setCurrentIndex(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  active
-                    ? 'w-7 bg-accent-red shadow-[0_0_10px_rgba(225,29,72,0.8)]'
-                    : 'w-1.5 bg-white/35 hover:bg-white/65'
-                }`}
-              />
-            );
-          })}
         </div>
       )}
     </div>

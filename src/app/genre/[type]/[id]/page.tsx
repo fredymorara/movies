@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useDiscoverPaginated, useGenres } from '@/hooks/useTMDB';
+import { useGridColumns } from '@/hooks/useGridColumns';
 import { MediaCard } from '@/components/MediaCard';
 import { SkeletonCard } from '@/components/SkeletonLoader';
 import { Pagination } from '@/components/Pagination';
@@ -17,6 +18,7 @@ export default function GenreCategoryPage() {
   const genreId = isAll ? 0 : Number(idStr);
 
   const { data: genresData } = useGenres(type);
+  const { pageSize, isReady } = useGridColumns();
   const allLabel = type === 'movie' ? 'Movies' : 'TV Shows';
   const genreName = isAll 
     ? `All ${allLabel}`
@@ -34,9 +36,10 @@ export default function GenreCategoryPage() {
   const {
     data,
     isLoading,
-  } = useDiscoverPaginated(type, genreId, page, sortBy);
+  } = useDiscoverPaginated(type, genreId, page, sortBy, pageSize, isReady);
 
   const results = data?.results || [];
+  const showSkeletons = !isReady || isLoading;
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
@@ -86,9 +89,9 @@ export default function GenreCategoryPage() {
 
         {/* Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-3.5 md:gap-5 animate-fade-in">
-        {isLoading ? (
+        {showSkeletons ? (
           <>
-            {Array.from({ length: 24 }, (_, index) => index + 1).map((n) => (
+            {Array.from({ length: pageSize }, (_, index) => index + 1).map((n) => (
               <SkeletonCard key={n} />
             ))}
           </>
@@ -108,7 +111,7 @@ export default function GenreCategoryPage() {
       </div>
 
       {/* Pagination */}
-      {!isLoading && data && data.total_pages > 1 && (
+      {!showSkeletons && data && data.total_pages > 1 && (
         <Pagination
           currentPage={data.page}
           totalPages={data.total_pages}
@@ -120,7 +123,7 @@ export default function GenreCategoryPage() {
       )}
 
       {/* Empty State */}
-      {!isLoading && results.length === 0 && (
+      {!showSkeletons && results.length === 0 && (
         <div className="text-center py-20">
           <h3 className="text-2xl font-bold text-zinc-500 mb-2">No results found</h3>
           <p className="text-zinc-400">Try changing your sort criteria or check back later.</p>

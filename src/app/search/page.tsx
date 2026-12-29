@@ -3,6 +3,7 @@
 import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useSearchMulti } from '@/hooks/useTMDB';
+import { useGridColumns } from '@/hooks/useGridColumns';
 import { SearchBar } from '@/components/SearchBar';
 import { MediaCard } from '@/components/MediaCard';
 import { Pagination } from '@/components/Pagination';
@@ -15,31 +16,24 @@ function SearchContent() {
   
   const [page, setPage] = useState(1);
   const [filter, setFilter] = useState<'all' | 'movie' | 'tv'>('all');
+  const { columns, pageSize, isReady } = useGridColumns();
   
-  const { data, isLoading } = useSearchMulti(initialQuery, page);
+  const { data, isLoading } = useSearchMulti(initialQuery, page, isReady, filter, pageSize);
 
-  // If query changes in URL, reset page
+  // Reset page when query or filter changes
   React.useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPage(1);
-  }, [initialQuery]);
+  }, [initialQuery, filter]);
 
-  const results = data?.results || [];
-  
-  // Filter results client-side (TMDB search/multi doesn't support type filtering)
-  const filteredResults = results.filter((item: MediaItem) => {
-    // Only show movies and tv shows, not people
-    if (item.media_type !== 'movie' && item.media_type !== 'tv') return false;
-    
-    if (filter === 'all') return true;
-    return item.media_type === filter;
-  });
+  const filteredResults = data?.results || [];
+  const showSkeletons = !isReady || isLoading;
 
   const renderContent = () => {
-    if (isLoading) {
+    if (showSkeletons) {
       return (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-3.5 md:gap-5">
-          {Array.from({ length: 14 }, (_, idx) => idx + 1).map((n) => (
+          {Array.from({ length: columns * 3 }, (_, idx) => idx + 1).map((n) => (
             <SkeletonCard key={n} />
           ))}
         </div>
