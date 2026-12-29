@@ -16,7 +16,7 @@ const Footer = () => {
 
   return (
     <footer aria-label="Site Footer" className="w-full bg-surface-1 border-t border-white/8 mt-auto py-12">
-      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 flex flex-col md:flex-row justify-between items-center gap-8">
+      <div className="w-full max-w-420 mx-auto px-5 sm:px-8 md:px-12 lg:px-16 flex flex-col md:flex-row justify-between items-center gap-8">
         
         {/* Logo Section */}
         <div className="flex flex-col items-center md:items-start gap-4 mb-4 md:mb-0">
@@ -41,7 +41,7 @@ const Footer = () => {
                 className="text-sm font-medium text-zinc-400 hover:text-white transition-colors duration-300 relative group"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent-red transition-all duration-300 ease-out group-hover:w-full rounded-full opacity-0 group-hover:opacity-100" />
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent-red transition-all duration-300 ease-out group-hover:w-full rounded-full opacity-0 group-hover:opacity-100" />
               </Link>
             );
           })}

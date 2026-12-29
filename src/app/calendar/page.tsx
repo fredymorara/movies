@@ -38,7 +38,7 @@ export default async function CalendarPage() {
 
   return (
     <div className="min-h-screen bg-bg-primary px-4 pb-20 pt-24 sm:px-6 md:px-10 md:pt-28 lg:px-14">
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <header className="mb-8">
           <div className="flex items-center gap-3">
             <CalendarDays className="h-6 w-6 text-accent-red md:h-7 md:w-7" aria-hidden="true" />

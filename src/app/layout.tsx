@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { NavigationProgress } from "@/components/NavigationProgress";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import {
   APP_NAME,
@@ -130,6 +131,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(brandJsonLd) }}
         />
         <AuthProvider>
+          <NavigationProgress />
           <Navbar />
           <main className="flex-1 w-full pb-8">
             <ErrorBoundary>

@@ -116,7 +116,7 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
           <span>All</span>
           <span
             className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-              selectedDate === 'all' ? 'bg-white/20 text-white' : 'bg-white/[0.07] text-zinc-400'
+              selectedDate === 'all' ? 'bg-white/20 text-white' : 'bg-white/7 text-zinc-400'
             }`}
           >
             {entries.length}
@@ -135,7 +135,7 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
               className={`inline-flex shrink-0 snap-start touch-manipulation items-center gap-2 rounded-full border px-3.5 py-2 text-xs transition-[background-color,border-color,color,transform,box-shadow,opacity] duration-200 active:scale-95 ${
                 isActive
                   ? 'border-accent-red/60 bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.22)]'
-                  : 'border-white/[0.08] bg-surface-1 text-zinc-300 hover:border-white/20 hover:bg-surface-2 hover:text-white'
+                  : 'border-white/8 bg-surface-1 text-zinc-300 hover:border-white/20 hover:bg-surface-2 hover:text-white'
               } ${isEmpty && !isActive ? 'opacity-45 hover:opacity-80' : ''}`}
             >
               <span className="font-semibold">{formatFilterDayLabel(dateKey, dayDiff)}</span>
@@ -144,7 +144,7 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
               </span>
               <span
                 className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-white/[0.07] text-zinc-400'
+                  isActive ? 'bg-white/20 text-white' : 'bg-white/7 text-zinc-400'
                 }`}
               >
                 {dayEntries.length}
@@ -177,14 +177,14 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
                 ? 'border border-accent-red/25 bg-accent-red/15 text-accent-red-light'
                 : dayDiff === 1
                   ? 'border border-accent-red/20 bg-accent-red/10 text-rose-300'
-                  : 'border border-white/[0.08] bg-white/[0.06] text-zinc-200';
+                  : 'border border-white/8 bg-white/6 text-zinc-200';
             const showDateSuffix = dayDiff < 7;
 
             return (
               <section key={dateKey} id={dateKey} className="space-y-4">
-                <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5">
+                <div className="flex items-center justify-between gap-4 border-b border-white/6 pb-2.5">
                   <div className="flex items-center gap-2.5">
-                    <span className={`h-4 w-[3px] rounded-full ${barColor}`} aria-hidden="true" />
+                    <span className={`h-4 w-0.75 rounded-full ${barColor}`} aria-hidden="true" />
                     <h2 className={`text-xs font-bold uppercase tracking-[0.14em] ${headingColor}`}>
                       {formatSectionHeading(dateKey, dayDiff)}
                     </h2>
@@ -213,9 +213,9 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
                         href={`/tv/${entry.id}/watch?season=${entry.seasonNumber}&episode=${entry.episodeNumber}`}
                         prefetch={false}
                         aria-label={`Watch ${entry.name} season ${entry.seasonNumber} episode ${entry.episodeNumber}`}
-                        className="group relative flex items-stretch gap-3.5 rounded-xl border border-white/[0.06] bg-surface-1 p-2.5 transition-[background-color,border-color,transform] duration-200 hover:border-white/[0.15] hover:bg-surface-2 active:scale-[0.985]"
+                        className="group relative flex items-stretch gap-3.5 rounded-xl border border-white/6 bg-surface-1 p-2.5 transition-[background-color,border-color,transform] duration-200 hover:border-white/15 hover:bg-surface-2 active:scale-[0.985]"
                       >
-                        <div className="relative h-[96px] w-[66px] shrink-0 overflow-hidden rounded-lg bg-bg-tertiary">
+                        <div className="relative h-24 w-[66px] shrink-0 overflow-hidden rounded-lg bg-bg-tertiary">
                           {entry.posterPath ? (
                             <img
                               src={getImageUrl(entry.posterPath, 'w185')}

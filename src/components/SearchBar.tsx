@@ -6,6 +6,7 @@ import { Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSearchMulti } from '@/hooks/useTMDB';
+import { triggerNavigationStart } from '@/components/NavigationProgress';
 import { getImageUrl } from '@/lib/tmdb';
 import { MediaItem } from '@/lib/tmdb-types';
 
@@ -55,6 +56,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ variant = 'navbar', defaul
     if (query.trim()) {
       setIsOpen(false);
       if (onClose) onClose();
+      triggerNavigationStart();
       router.push(`/search?q=${encodeURIComponent(query.trim())}`);
     }
   };

@@ -17,6 +17,8 @@ const Navbar = () => {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const pendingTimerRef = useRef<number | null>(null);
   const previousOverflow = useRef<string | null>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -52,7 +54,24 @@ const Navbar = () => {
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
     setUserMenuOpen(false);
+    setPendingHref(null);
+    if (pendingTimerRef.current !== null) {
+      window.clearTimeout(pendingTimerRef.current);
+      pendingTimerRef.current = null;
+    }
   }, [pathname]);
+
+  const handleNavClick = (href: string, isExternal: boolean) => {
+    if (isExternal || href === pathname) return;
+    setPendingHref(href);
+    if (pendingTimerRef.current !== null) {
+      window.clearTimeout(pendingTimerRef.current);
+    }
+    pendingTimerRef.current = window.setTimeout(() => {
+      setPendingHref(null);
+      pendingTimerRef.current = null;
+    }, 6000);
+  };
 
   // Manage focus when opening/closing the full-screen mobile menu
   useEffect(() => {
@@ -141,7 +160,7 @@ const Navbar = () => {
           className={`pointer-events-auto transition-all duration-300 w-full ${
             isScrolled || mobileSearchOpen
               ? 'glass-acrylic py-2 md:py-2.5 px-4 md:px-5 xl:px-6 lg:w-max rounded-full'
-              : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-[1680px] rounded-full'
+              : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-420 rounded-full'
           }`}
         >
           <div className="flex items-center justify-between gap-3 xl:gap-8">
@@ -155,6 +174,7 @@ const Navbar = () => {
               {navLinks.map((link) => {
                 const isExternal = link.href.startsWith('http');
                 const isActive = !isExternal && pathname === link.href;
+                const isPending = !isExternal && pendingHref === link.href;
                 return (
                   <Link 
                     key={link.name} 
@@ -163,11 +183,18 @@ const Navbar = () => {
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`px-2.5 xl:px-4 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap rounded-full transition-all duration-300 ease-spring active:scale-95 ${
-                      isActive ? 'bg-white/10 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    onClick={() => handleNavClick(link.href, isExternal)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-4 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap rounded-full transition-all duration-300 ease-spring active:scale-95 ${
+                      isActive || isPending ? 'bg-white/10 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
-                    {link.name}
+                    <span>{link.name}</span>
+                    {isPending && (
+                      <span
+                        aria-hidden="true"
+                        className="h-3 w-3 rounded-full border-2 border-white/25 border-t-accent-red-light animate-spin"
+                      />
+                    )}
                   </Link>
                 );
               })}
@@ -231,7 +258,7 @@ const Navbar = () => {
                         <Link
                           href="/profile"
                           role="menuitem"
-                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.08] active:scale-[0.98] transition-all"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/8 active:scale-[0.98] transition-all"
                           onClick={() => setUserMenuOpen(false)}
                         >
                           <Settings size={16} className="text-zinc-400" />
@@ -240,7 +267,7 @@ const Navbar = () => {
                         <Link
                           href="/profile?tab=watchlist"
                           role="menuitem"
-                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.08] active:scale-[0.98] transition-all"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/8 active:scale-[0.98] transition-all"
                           onClick={() => setUserMenuOpen(false)}
                         >
                           <Bookmark size={16} className="text-zinc-400" />
@@ -299,7 +326,7 @@ const Navbar = () => {
 
         {/* Mobile Search Dropdown anchored directly below navbar */}
         {mobileSearchOpen && !mobileMenuOpen && (
-          <div className="pointer-events-auto w-full max-w-2xl mt-2 px-1 lg:hidden animate-fade-in relative z-[9995]">
+          <div className="pointer-events-auto w-full max-w-2xl mt-2 px-1 lg:hidden animate-fade-in relative z-9995">
             <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
           </div>
         )}
@@ -311,7 +338,7 @@ const Navbar = () => {
           type="button"
           aria-label="Close search"
           onClick={() => setMobileSearchOpen(false)}
-          className="fixed inset-0 z-[9980] bg-black/50 lg:hidden cursor-default border-none p-0 m-0"
+          className="fixed inset-0 z-9980 bg-black/50 lg:hidden cursor-default border-none p-0 m-0"
         />
       )}
 
@@ -323,7 +350,7 @@ const Navbar = () => {
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
           ref={dialogRef}
-          className="fixed inset-0 z-[10000] flex flex-col items-center overflow-y-auto bg-[#030305] animate-fade-in lg:hidden"
+          className="fixed inset-0 z-10000 flex flex-col items-center overflow-y-auto bg-bg-primary animate-fade-in lg:hidden"
           style={{ animationDuration: '200ms' }}
         >
           <div className="flex w-full items-center justify-between px-6 py-4">
@@ -353,6 +380,7 @@ const Navbar = () => {
               {navLinks.map((link) => {
                 const isExternal = link.href.startsWith('http');
                 const isActive = !isExternal && pathname === link.href;
+                const isPending = !isExternal && pendingHref === link.href;
                 return (
                   <Link
                     key={link.name}
@@ -361,12 +389,21 @@ const Navbar = () => {
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={closeMenu}
+                    onClick={() => {
+                      handleNavClick(link.href, isExternal);
+                      closeMenu();
+                    }}
                     className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-4 text-2xl font-outfit font-semibold tracking-tight transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light ${
-                      isActive ? 'text-white' : 'text-zinc-400 hover:text-white'
+                      isActive || isPending ? 'text-white' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     <span>{link.name}</span>
+                    {isPending && (
+                      <span
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 rounded-full border-2 border-white/25 border-t-accent-red-light animate-spin"
+                      />
+                    )}
                     {isExternal && (
                       <ArrowUpRight size={16} className="text-zinc-500 shrink-0" aria-hidden="true" />
                     )}
@@ -396,7 +433,7 @@ const Navbar = () => {
                   <Link
                     href="/profile"
                     onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] active:scale-95 transition-all"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/6 active:scale-95 transition-all"
                   >
                     <Settings size={16} className="text-zinc-400" aria-hidden="true" />
                     <span>Account Settings</span>
@@ -404,7 +441,7 @@ const Navbar = () => {
                   <Link
                     href="/profile?tab=watchlist"
                     onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] active:scale-95 transition-all"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/6 active:scale-95 transition-all"
                   >
                     <Bookmark size={16} className="text-zinc-400" aria-hidden="true" />
                     <span>My Watchlist</span>
