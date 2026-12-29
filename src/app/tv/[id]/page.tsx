@@ -8,7 +8,12 @@ import { MediaCard } from '@/components/MediaCard';
 import { NotFoundState } from '@/components/NotFoundState';
 import type { MediaItem } from '@/lib/tmdb-types';
 
+export const dynamic = 'force-static';
 export const revalidate = 86400;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 export default async function TVPage(props: { params: Promise<{ id: string }> }) {
   const { id: idParam } = await props.params;
@@ -101,7 +106,14 @@ export default async function TVPage(props: { params: Promise<{ id: string }> })
 
       <div className="relative z-10 max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">
         {tvShow.credits?.cast && tvShow.credits.cast.length > 0 && (
-          <CastCarousel cast={tvShow.credits.cast} />
+          <CastCarousel
+            cast={tvShow.credits.cast.slice(0, 20).map(({ id, name, character, profile_path }) => ({
+              id,
+              name,
+              character,
+              profile_path,
+            }))}
+          />
         )}
 
         {tvShow.recommendations?.results && tvShow.recommendations.results.length > 0 && (

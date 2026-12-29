@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import type {
   TMDBPaginatedResponse,
   Movie,
@@ -21,7 +22,7 @@ const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 export async function tmdbFetch<T>(
   endpoint: string,
   params?: Record<string, string>,
-  revalidateSeconds: number = 21600
+  revalidateSeconds: number | false = 21600
 ): Promise<T> {
   const url = new URL(`${BASE_URL}${endpoint}`);
   if (params) {
@@ -31,13 +32,17 @@ export async function tmdbFetch<T>(
   }
   url.searchParams.append('language', 'en-US');
 
-  const res = await fetch(url.toString(), {
+  const fetchOptions: RequestInit & { next?: { revalidate: number } } = {
     headers: {
       Authorization: `Bearer ${process.env.TMDB_API_KEY}`,
       'Content-Type': 'application/json',
     },
-    next: { revalidate: revalidateSeconds },
-  });
+    ...(revalidateSeconds === false || revalidateSeconds === 0
+      ? { cache: 'no-store' }
+      : { next: { revalidate: revalidateSeconds } }),
+  };
+
+  const res = await fetch(url.toString(), fetchOptions);
 
   if (!res.ok) {
     throw new Error(`TMDB API error: ${res.status} ${res.statusText}`);
@@ -111,7 +116,7 @@ export async function getTVSeasonDetails(
   return tmdbFetch<SeasonDetails>(
     `/tv/${id}/season/${seasonNumber}`,
     undefined,
-    86400
+    false
   );
 }
 
@@ -151,7 +156,8 @@ export async function discoverMedia(
   };
   const res = await tmdbFetch<TMDBPaginatedResponse<MediaItem>>(
     `/discover/${mediaType}`,
-    mergedParams
+    mergedParams,
+    false
   );
   return filterDiscoverable(res.results, mediaType);
 }
@@ -167,19 +173,20 @@ export async function getNowPlayingMovies(page: number = 1): Promise<MediaItem[]
 
 /** Get a TMDB franchise collection for backdrop artwork. */
 export async function getCollection(id: number): Promise<TMDBCollection> {
-  return tmdbFetch<TMDBCollection>(`/collection/${id}`, undefined, 604800);
+  return tmdbFetch<TMDBCollection>(`/collection/${id}`, undefined, false);
 }
 
 /** Get the best English title logo path for a movie or TV show. */
 export async function getTitleLogo(
   mediaType: 'movie' | 'tv',
-  id: number
+  id: number,
+  revalidateSeconds: number | false = false
 ): Promise<string | null> {
   try {
     const res = await tmdbFetch<TMDBImagesResponse>(
       `/${mediaType}/${id}/images`,
       { include_image_language: 'en,null' },
-      mediaType === 'movie' ? 604800 : 86400
+      revalidateSeconds
     );
     if (!res.logos || res.logos.length === 0) return null;
 
@@ -198,11 +205,11 @@ export async function getTitleLogo(
 }
 
 /** Get full movie details with credits, videos, recommendations, and release dates. */
-export async function getMovieDetails(id: number): Promise<MovieDetails> {
+export const getMovieDetails = cache(async (id: number): Promise<MovieDetails> => {
   const movie = await tmdbFetch<MovieDetails>(
     `/movie/${id}`,
     { append_to_response: 'credits,videos,recommendations,release_dates' },
-    604800
+    false
   );
   if (movie.recommendations?.results) {
     movie.recommendations.results = filterDiscoverable(
@@ -211,14 +218,14 @@ export async function getMovieDetails(id: number): Promise<MovieDetails> {
     );
   }
   return movie;
-}
+});
 
 /** Get full TV show details with credits, videos, and recommendations. */
-export async function getTVDetails(id: number): Promise<TVShowDetails> {
+export const getTVDetails = cache(async (id: number): Promise<TVShowDetails> => {
   const tvShow = await tmdbFetch<TVShowDetails>(
     `/tv/${id}`,
     { append_to_response: 'credits,videos,recommendations' },
-    86400
+    false
   );
   if (tvShow.recommendations?.results) {
     tvShow.recommendations.results = filterDiscoverable(
@@ -227,11 +234,11 @@ export async function getTVDetails(id: number): Promise<TVShowDetails> {
     );
   }
   return tvShow;
-}
+});
 
 /** Get basic TV show details without extra appended payloads. */
 export async function getTVShowBasic(id: number): Promise<TVShowDetails> {
-  return tmdbFetch<TVShowDetails>(`/tv/${id}`, undefined, 86400);
+  return tmdbFetch<TVShowDetails>(`/tv/${id}`, undefined, false);
 }
 
 /** Get the official TMDB genre list for movies or TV shows. */

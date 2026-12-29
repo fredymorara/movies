@@ -69,27 +69,26 @@ export async function GET(
   }
 
   try {
-    let revalidateSeconds = 21600;
+    const isGenrePath = tmdbPath.startsWith('/genre/');
     let cacheControl = 'public, max-age=600, s-maxage=21600, stale-while-revalidate=86400';
 
-    if (tmdbPath.startsWith('/genre/')) {
-      revalidateSeconds = 604800;
+    if (isGenrePath) {
       cacheControl = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000';
     } else if (tmdbPath.startsWith('/movie/')) {
-      revalidateSeconds = 604800;
       cacheControl = 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000';
     } else if (tmdbPath.startsWith('/tv/')) {
-      revalidateSeconds = 86400;
       cacheControl = 'public, max-age=1800, s-maxage=86400, stale-while-revalidate=604800';
     }
 
-    const res = await fetch(url.toString(), {
+    const fetchOptions: RequestInit & { next?: { revalidate: number } } = {
       headers: {
         Authorization: `Bearer ${process.env.TMDB_API_KEY}`,
         'Content-Type': 'application/json',
       },
-      next: { revalidate: revalidateSeconds },
-    });
+      ...(isGenrePath ? { next: { revalidate: 604800 } } : { cache: 'no-store' }),
+    };
+
+    const res = await fetch(url.toString(), fetchOptions);
 
     if (!res.ok) {
       return NextResponse.json(

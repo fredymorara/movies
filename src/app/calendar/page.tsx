@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = 'force-static';
 export const revalidate = 43200;
 
 export default async function CalendarPage() {

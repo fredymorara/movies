@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = 'force-static';
 export const revalidate = 21600;
 
 const BROWSE_GENRES = [
@@ -181,10 +182,10 @@ export default async function Home() {
   // Fetch English title logos in parallel for Hero + Spotlights
   const logoTasks = [
     ...heroBase.map((item) =>
-      getTitleLogo(item.media_type === 'tv' ? 'tv' : 'movie', item.id)
+      getTitleLogo(item.media_type === 'tv' ? 'tv' : 'movie', item.id, 21600)
     ),
-    spotlightShow ? getTitleLogo('tv', spotlightShow.id) : Promise.resolve(null),
-    spotlightMovie ? getTitleLogo('movie', spotlightMovie.id) : Promise.resolve(null),
+    spotlightShow ? getTitleLogo('tv', spotlightShow.id, 21600) : Promise.resolve(null),
+    spotlightMovie ? getTitleLogo('movie', spotlightMovie.id, 21600) : Promise.resolve(null),
   ];
   const logoResults = await Promise.all(logoTasks);
 
