@@ -159,6 +159,18 @@ export interface TMDBCollection {
   overview?: string;
   poster_path: string | null;
   backdrop_path: string | null;
+  parts?: Movie[];
+}
+
+export interface TMDBListResponse {
+  id: number | string;
+  name: string;
+  items?: MediaItem[];
+  results?: MediaItem[];
+  item_count?: number;
+  page?: number;
+  total_pages?: number;
+  total_results?: number;
 }
 
 export interface TMDBLogo {

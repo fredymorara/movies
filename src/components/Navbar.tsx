@@ -63,6 +63,7 @@ const Navbar = () => {
     { name: 'TV Shows', href: '/genre/tv/all' },
     { name: 'Schedule', href: '/calendar' },
     { name: 'Genres', href: '/genres' },
+    { name: 'Franchises', href: '/franchises' },
     { name: 'Anime', href: 'https://anime.flicmovies.me' },
     { name: 'Sports', href: 'https://sports.flicmovies.me' },
   ];
@@ -87,7 +88,11 @@ const Navbar = () => {
             <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-2">
               {navLinks.map((link) => {
                 const isExternal = link.href.startsWith('http');
-                const isActive = !isExternal && pathname === link.href;
+                const isActive =
+                  !isExternal &&
+                  (link.href === '/franchises'
+                    ? pathname.startsWith('/franchise')
+                    : pathname === link.href);
                 return (
                   <Link 
                     key={link.name} 

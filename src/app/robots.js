@@ -19,6 +19,7 @@ export default function robots() {
     rules: [
       {
         userAgent: AI_SCRAPERS,
+        allow: ['/franchises', '/franchise/'],
         disallow: '/',
       },
       {
@@ -28,7 +29,7 @@ export default function robots() {
       },
       {
         userAgent: '*',
-        allow: ['/', '/genres', '/calendar'],
+        allow: ['/', '/genres', '/calendar', '/franchises', '/franchise/'],
         disallow: ['/api/', '/profile', '/search', '/movie/', '/tv/', '/genre/'],
       },
     ],

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getGenres, getTrending } from '@/lib/tmdb';
 import { SITE_URL } from '@/lib/seo';
+import { FRANCHISES } from '@/lib/franchises';
 
 export const revalidate = 86400;
 
@@ -10,10 +11,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
     { url: `${SITE_URL}/genres`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/franchises`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/calendar`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${SITE_URL}/genre/movie/all`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
     { url: `${SITE_URL}/genre/tv/all`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
   ];
+
+  const franchiseRoutes: MetadataRoute.Sitemap = FRANCHISES.map((franchise) => ({
+    url: `${SITE_URL}/franchise/${franchise.slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
 
   const [movieGenres, tvGenres, trendingMovies, trendingTV] = await Promise.all([
     getGenres('movie').catch(() => ({ genres: [] })),
@@ -52,5 +61,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  return [...staticRoutes, ...genreRoutes, ...mediaRoutes];
+  return [...staticRoutes, ...franchiseRoutes, ...genreRoutes, ...mediaRoutes];
 }

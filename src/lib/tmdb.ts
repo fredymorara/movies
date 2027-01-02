@@ -9,6 +9,7 @@ import type {
   SeasonDetails,
   Genre,
   TMDBCollection,
+  TMDBListResponse,
   TMDBImagesResponse,
 } from './tmdb-types';
 import { filterDiscoverable, releasedDiscoverParams } from './content-filter';
@@ -173,7 +174,45 @@ export async function getNowPlayingMovies(page: number = 1): Promise<MediaItem[]
 
 /** Get a TMDB franchise collection for backdrop artwork. */
 export async function getCollection(id: number): Promise<TMDBCollection> {
-  return tmdbFetch<TMDBCollection>(`/collection/${id}`, undefined, false);
+  return tmdbFetch<TMDBCollection>(`/collection/${id}`, undefined, 86400);
+}
+
+/** Get all entries from a public TMDB list, including its movie and TV entries. */
+export async function getTMDBListItems(id: number): Promise<MediaItem[]> {
+  const firstPage = await tmdbFetch<TMDBListResponse>(
+    `/list/${id}`,
+    { page: '1' },
+    86400
+  );
+  const getItems = (response: TMDBListResponse) => {
+    const items = response.items ?? response.results;
+    if (!items) {
+      throw new Error(`TMDB list ${id} response did not contain an items array`);
+    }
+    return items;
+  };
+  const firstItems = getItems(firstPage);
+  const totalPages =
+    firstPage.total_pages ??
+    (firstPage.item_count && firstItems.length > 0
+      ? Math.ceil(firstPage.item_count / firstItems.length)
+      : 1);
+  if (!Number.isInteger(totalPages) || totalPages < 1) {
+    throw new Error(`TMDB list ${id} returned an invalid page count`);
+  }
+  const remainingPages = await Promise.all(
+    Array.from({ length: totalPages - 1 }, (_, index) =>
+      tmdbFetch<TMDBListResponse>(
+        `/list/${id}`,
+        { page: String(index + 2) },
+        86400
+      )
+    )
+  );
+  return [
+    ...firstItems,
+    ...remainingPages.flatMap(getItems),
+  ];
 }
 
 /** Get the best English title logo path for a movie or TV show. */
@@ -238,7 +277,7 @@ export const getTVDetails = cache(async (id: number): Promise<TVShowDetails> => 
 
 /** Get basic TV show details without extra appended payloads. */
 export async function getTVShowBasic(id: number): Promise<TVShowDetails> {
-  return tmdbFetch<TVShowDetails>(`/tv/${id}`, undefined, false);
+  return tmdbFetch<TVShowDetails>(`/tv/${id}`, undefined, 86400);
 }
 
 /** Get the official TMDB genre list for movies or TV shows. */

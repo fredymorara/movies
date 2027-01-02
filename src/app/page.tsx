@@ -17,6 +17,7 @@ import { CategoryTile } from '@/components/CategoryTile';
 import { ExpandableCollections } from '@/components/ExpandableCollections';
 import { SpotlightBanner } from '@/components/SpotlightBanner';
 import type { MediaItem } from '@/lib/tmdb-types';
+import { FRANCHISES } from '@/lib/franchises';
 
 export const metadata: Metadata = {
   alternates: {
@@ -36,14 +37,6 @@ const BROWSE_GENRES = [
   { id: 27, name: 'Horror' },
   { id: 878, name: 'Sci-Fi' },
   { id: 53, name: 'Thriller' },
-];
-
-const FRANCHISE_COLLECTIONS = [
-  { id: 10, name: 'Star Wars' },
-  { id: 1241, name: 'Harry Potter' },
-  { id: 119, name: 'The Lord of the Rings' },
-  { id: 263, name: 'The Dark Knight' },
-  { id: 86311, name: 'The Avengers' },
 ];
 
 function fulfilled<T>(result: PromiseSettledResult<T>, fallback: T): T {
@@ -135,7 +128,7 @@ export default async function Home() {
     }),
     getGenres('movie'),
     getGenres('tv'),
-    ...FRANCHISE_COLLECTIONS.map((franchise) => getCollection(franchise.id)),
+    ...FRANCHISES.map((franchise) => getCollection(franchise.collectionIds[0])),
   ]);
 
   const trendingAllRaw = fulfilled(trendingAllRes, []);
@@ -285,15 +278,15 @@ export default async function Home() {
   });
 
   // Franchise tiles from TMDB collections
-  const franchiseTiles = FRANCHISE_COLLECTIONS.map((franchise, idx) => {
+  const franchiseTiles = FRANCHISES.map((franchise, idx) => {
     const colResult = collectionResults[idx];
     const collection =
       colResult && colResult.status === 'fulfilled' ? colResult.value : null;
     return {
-      id: franchise.id,
+      id: franchise.slug,
       name: franchise.name,
       backdropPath: collection?.backdrop_path ?? collection?.poster_path ?? null,
-      href: `/search?q=${encodeURIComponent(franchise.name)}`,
+      href: `/franchise/${franchise.slug}`,
     };
   });
 

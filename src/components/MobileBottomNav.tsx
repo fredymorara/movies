@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Film, Tv, LayoutGrid, Compass, CalendarDays, ArrowUpRight } from 'lucide-react';
+import { Home, Film, Tv, LayoutGrid, Compass, CalendarDays, ArrowUpRight, Sparkles } from 'lucide-react';
 
 const TABS = [
   { name: 'Home', href: '/', icon: Home, match: (p: string) => p === '/' },
@@ -65,7 +65,22 @@ export default function MobileBottomNav() {
             className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] inset-x-0 z-49 lg:hidden bg-[#07070c]/98 border-t border-white/10 animate-fade-in"
             style={{ animationDuration: '140ms' }}
           >
-            <div className="grid grid-cols-3 divide-x divide-white/8">
+            <div className="grid grid-cols-2 divide-x divide-white/8 sm:grid-cols-4">
+              <Link
+                href="/franchises"
+                role="menuitem"
+                prefetch={false}
+                onClick={() => setMoreOpen(false)}
+                className={`flex flex-col items-center justify-center gap-1.5 py-4 px-2 touch-manipulation active:scale-95 transition-[color,background-color,transform] duration-150 ${
+                  pathname.startsWith('/franchise')
+                    ? 'text-accent-red-light bg-accent-red/8'
+                    : 'text-zinc-200 hover:bg-white/5'
+                }`}
+              >
+                <Sparkles size={19} aria-hidden="true" />
+                <span className="text-xs font-semibold">Franchises</span>
+              </Link>
+
               <Link
                 href="/calendar"
                 role="menuitem"
