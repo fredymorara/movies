@@ -226,7 +226,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({
 
   const memoizedChildren = React.useMemo(() => {
     return React.Children.map(children, (child) => (
-      <div className={itemWidthClass}>
+      <div className={`${itemWidthClass} snap-start md:snap-align-none`}>
         {child}
       </div>
     ));
@@ -247,12 +247,12 @@ export const ContentRow: React.FC<ContentRowProps> = ({
   );
 
   return (
-    <section className="py-1.5 group/row relative [content-visibility:auto] [contain-intrinsic-size:auto_280px]">
+    <section className="py-1 md:py-1.5 group/row relative [content-visibility:auto] [contain-intrinsic-size:auto_280px]">
       <div className="flex items-center justify-between mb-2.5 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20">
         {href ? (
           <Link
             href={href}
-            className="group/title inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light rounded-md"
+            className="group/title inline-flex items-center rounded-md"
           >
             {titleContent}
           </Link>
@@ -288,7 +288,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onClickCapture={handleClickCapture}
-          className={`flex overflow-x-auto overscroll-x-contain gap-3 sm:gap-3.5 md:gap-4 2xl:gap-5 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20 pb-4 pt-2 no-scrollbar ${
+          className={`flex overflow-x-auto overscroll-x-contain snap-x snap-proximity md:snap-none gap-2.5 sm:gap-3.5 md:gap-4 2xl:gap-5 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20 pb-3 pt-1.5 md:pb-4 md:pt-2 no-scrollbar ${
             isDragging ? 'cursor-grabbing select-none [&>*]:pointer-events-none' : 'md:cursor-grab'
           }`}
         >

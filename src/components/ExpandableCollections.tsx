@@ -27,7 +27,7 @@ export const ExpandableCollections: React.FC<ExpandableCollectionsProps> = ({
           aria-expanded={isExpanded}
           aria-controls="more-collections"
           onClick={() => setIsExpanded((expanded) => !expanded)}
-          className="flex w-full items-center justify-between gap-4 rounded-2xl glass-acrylic px-5 py-4 text-left transition-all duration-200 ease-spring hover:border-white/20 hover:bg-white/[0.06] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+          className="flex w-full items-center justify-between gap-4 rounded-2xl glass-acrylic px-5 py-4 text-left transition-[background-color,border-color,transform] duration-200 ease-spring hover:border-white/20 hover:bg-white/[0.06] active:scale-[0.99]"
         >
           <span className="flex flex-col gap-1 min-w-0">
             <span className="font-outfit text-sm font-semibold text-white md:text-base">

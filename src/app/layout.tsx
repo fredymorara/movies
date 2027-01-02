@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import { NavigationProgress } from "@/components/NavigationProgress";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import {
@@ -139,6 +140,7 @@ export default function RootLayout({
             </ErrorBoundary>
           </main>
           <Footer />
+          <MobileBottomNav />
         </AuthProvider>
       </body>
     </html>

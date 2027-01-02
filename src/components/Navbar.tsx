@@ -17,8 +17,6 @@ const Navbar = () => {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [pendingHref, setPendingHref] = useState<string | null>(null);
-  const pendingTimerRef = useRef<number | null>(null);
   const previousOverflow = useRef<string | null>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -54,31 +52,17 @@ const Navbar = () => {
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
     setUserMenuOpen(false);
-    setPendingHref(null);
-    if (pendingTimerRef.current !== null) {
-      window.clearTimeout(pendingTimerRef.current);
-      pendingTimerRef.current = null;
-    }
   }, [pathname]);
 
-  const handleNavClick = (href: string, isExternal: boolean) => {
-    if (isExternal || href === pathname) return;
-    setPendingHref(href);
-    if (pendingTimerRef.current !== null) {
-      window.clearTimeout(pendingTimerRef.current);
-    }
-    pendingTimerRef.current = window.setTimeout(() => {
-      setPendingHref(null);
-      pendingTimerRef.current = null;
-    }, 6000);
-  };
-
-  // Manage focus when opening/closing the full-screen mobile menu
+  // Manage focus when opening/closing the mobile menu (fine pointer / keyboard only)
   useEffect(() => {
-    if (mobileMenuOpen) {
-      closeBtnRef.current?.focus();
-    } else if (wasMobileMenuOpen.current) {
-      toggleBtnRef.current?.focus();
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    if (isFinePointer) {
+      if (mobileMenuOpen) {
+        closeBtnRef.current?.focus();
+      } else if (wasMobileMenuOpen.current) {
+        toggleBtnRef.current?.focus();
+      }
     }
     wasMobileMenuOpen.current = mobileMenuOpen;
   }, [mobileMenuOpen]);
@@ -155,12 +139,12 @@ const Navbar = () => {
 
   return (
     <>
-      <div className={`fixed top-0 w-full flex flex-col items-center transition-[background-color,border-color,box-shadow] duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-5 px-2 md:px-4' : 'pt-3 md:pt-5 px-4 bg-linear-to-b from-bg-primary/70 via-bg-primary/25 to-transparent'}`} style={{ zIndex: 9999 }}>
+      <div className={`fixed top-0 w-full flex flex-col items-center transition-[background-color,border-color,box-shadow] duration-300 pointer-events-none px-0 pt-0 lg:px-4 ${isScrolled ? 'lg:pt-5' : 'lg:pt-5 lg:bg-linear-to-b lg:from-bg-primary/70 lg:via-bg-primary/25 lg:to-transparent'}`} style={{ zIndex: 9999 }}>
         <nav 
-          className={`pointer-events-auto transition-[background-color,border-color,box-shadow] duration-300 w-full ${
+          className={`pointer-events-auto transition-[background-color,border-color,box-shadow] duration-300 w-full rounded-none lg:rounded-full ${
             isScrolled || mobileSearchOpen
-              ? 'glass-acrylic py-2 md:py-2.5 px-4 md:px-5 xl:px-6 lg:w-max rounded-full'
-              : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-420 rounded-full'
+              ? 'bg-bg-primary/95 border-b border-white/8 lg:border-0 lg:bg-transparent lg:glass-acrylic py-2.5 px-4 lg:py-2.5 lg:px-5 xl:px-6 lg:w-max'
+              : 'bg-linear-to-b from-bg-primary/80 via-bg-primary/35 to-transparent lg:bg-none lg:bg-transparent border-b border-transparent lg:border lg:border-transparent py-2.5 px-4 md:py-3 md:px-6 max-w-420'
           }`}
         >
           <div className="flex items-center justify-between gap-3 xl:gap-8">
@@ -174,7 +158,6 @@ const Navbar = () => {
               {navLinks.map((link) => {
                 const isExternal = link.href.startsWith('http');
                 const isActive = !isExternal && pathname === link.href;
-                const isPending = !isExternal && pendingHref === link.href;
                 return (
                   <Link 
                     key={link.name} 
@@ -183,18 +166,11 @@ const Navbar = () => {
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => handleNavClick(link.href, isExternal)}
                     className={`inline-flex items-center gap-1.5 px-2.5 xl:px-4 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap rounded-full transition-[background-color,color,transform] duration-300 ease-spring active:scale-95 ${
-                      isActive || isPending ? 'bg-white/10 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      isActive ? 'bg-white/10 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     <span>{link.name}</span>
-                    {isPending && (
-                      <span
-                        aria-hidden="true"
-                        className="h-3 w-3 rounded-full border-2 border-white/25 border-t-accent-red-light animate-spin"
-                      />
-                    )}
                   </Link>
                 );
               })}
@@ -311,7 +287,7 @@ const Navbar = () => {
                   aria-label="Open mobile menu"
                   aria-expanded={false}
                   aria-controls="mobile-menu-dialog"
-                  className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-[background-color,color,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+                  className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-[background-color,color,transform]"
                   onClick={() => {
                     setMobileSearchOpen(false);
                     setMobileMenuOpen(true);
@@ -326,7 +302,7 @@ const Navbar = () => {
 
         {/* Mobile Search Dropdown anchored directly below navbar */}
         {mobileSearchOpen && !mobileMenuOpen && (
-          <div className="pointer-events-auto w-full max-w-2xl mt-2 px-1 lg:hidden animate-fade-in relative z-9995">
+          <div className="pointer-events-auto w-full px-3 pt-2 pb-1 bg-bg-primary/95 border-b border-white/8 lg:hidden animate-fade-in relative z-9995">
             <SearchBar variant="page" onClose={() => setMobileSearchOpen(false)} />
           </div>
         )}
@@ -342,7 +318,7 @@ const Navbar = () => {
         />
       )}
 
-      {/* Full-Screen Accessible Mobile Navigation Menu */}
+      {/* Full-Screen Mobile Navigation Sheet */}
       {mobileMenuOpen && (
         <div
           id="mobile-menu-dialog"
@@ -350,14 +326,14 @@ const Navbar = () => {
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
           ref={dialogRef}
-          className="fixed inset-0 z-10000 flex flex-col items-center overflow-y-auto bg-bg-primary animate-fade-in lg:hidden"
-          style={{ animationDuration: '200ms' }}
+          className="fixed inset-0 z-10000 flex flex-col overflow-y-auto bg-bg-primary animate-fade-in lg:hidden"
+          style={{ animationDuration: '180ms' }}
         >
-          <div className="flex w-full items-center justify-between px-6 py-4">
+          <div className="flex w-full items-center justify-between px-4 py-3 border-b border-white/8 shrink-0">
             <Link
               href="/"
               onClick={closeMenu}
-              className="shrink-0 transition-transform hover:scale-105 duration-300 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light rounded-full"
+              className="shrink-0 active:scale-95 transition-transform duration-150"
             >
               <Logo showText={true} />
             </Link>
@@ -366,21 +342,69 @@ const Navbar = () => {
               type="button"
               onClick={closeMenu}
               aria-label="Close mobile menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full text-white/70 transition-[background-color,color,transform] hover:text-white hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-[background-color,color,transform] hover:text-white hover:bg-white/10 active:scale-95"
             >
               <X size={22} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="my-auto flex w-full max-w-sm flex-col items-center gap-8 px-6 py-8">
-            <nav
-              aria-label="Mobile navigation"
-              className="flex flex-col items-center gap-4 text-center"
-            >
+          <div className="flex flex-col gap-6 px-4 py-5 pb-10 flex-1">
+            {/* Compact Account Card */}
+            {user ? (
+              <div className="rounded-2xl bg-surface-1 border border-white/8 p-4 space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-bg-tertiary">
+                    {user.avatarUrl ? (
+                      <img src={user.avatarUrl} alt={user.name} className="h-full w-full object-cover" />
+                    ) : (
+                      <span className="text-sm font-bold text-white">{user.name.charAt(0).toUpperCase()}</span>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-bold text-white">{user.name}</p>
+                    <p className="truncate text-xs text-zinc-400">{user.email}</p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-1 border-t border-white/8">
+                  <Link
+                    href="/profile"
+                    onClick={closeMenu}
+                    className="flex items-center justify-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 active:scale-[0.98] transition-[background-color,color,transform]"
+                  >
+                    <Settings size={15} className="text-zinc-400" aria-hidden="true" />
+                    <span>Settings</span>
+                  </Link>
+                  <Link
+                    href="/profile?tab=watchlist"
+                    onClick={closeMenu}
+                    className="flex items-center justify-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 active:scale-[0.98] transition-[background-color,color,transform]"
+                  >
+                    <Bookmark size={15} className="text-zinc-400" aria-hidden="true" />
+                    <span>Watchlist</span>
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-2xl bg-surface-1 border border-white/8 p-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-bold text-white">Your Account</p>
+                  <p className="text-xs text-zinc-400">Save your watchlist &amp; comments</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { closeMenu(); setIsAuthModalOpen(true); }}
+                  className="shrink-0 rounded-full bg-accent-red hover:bg-accent-red-light px-5 py-2.5 text-xs font-bold text-white active:scale-95 transition-[background-color,color,transform]"
+                >
+                  Sign In
+                </button>
+              </div>
+            )}
+
+            {/* Left-Aligned Navigation Rows */}
+            <nav aria-label="Mobile navigation" className="rounded-2xl bg-surface-1 border border-white/8 divide-y divide-white/6 overflow-hidden">
               {navLinks.map((link) => {
                 const isExternal = link.href.startsWith('http');
                 const isActive = !isExternal && pathname === link.href;
-                const isPending = !isExternal && pendingHref === link.href;
                 return (
                   <Link
                     key={link.name}
@@ -389,80 +413,32 @@ const Navbar = () => {
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => {
-                      handleNavClick(link.href, isExternal);
-                      closeMenu();
-                    }}
-                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-4 text-2xl font-outfit font-semibold tracking-tight transition-[background-color,color,transform] duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light ${
-                      isActive || isPending ? 'text-white' : 'text-zinc-400 hover:text-white'
+                    onClick={closeMenu}
+                    className={`flex items-center justify-between px-4 py-3.5 text-[15px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] ${
+                      isActive
+                        ? 'text-accent-red-light bg-accent-red/8'
+                        : 'text-zinc-200 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     <span>{link.name}</span>
-                    {isPending && (
-                      <span
-                        aria-hidden="true"
-                        className="h-3.5 w-3.5 rounded-full border-2 border-white/25 border-t-accent-red-light animate-spin"
-                      />
-                    )}
-                    {isExternal && (
+                    {isExternal ? (
                       <ArrowUpRight size={16} className="text-zinc-500 shrink-0" aria-hidden="true" />
-                    )}
+                    ) : isActive ? (
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent-red" aria-hidden="true" />
+                    ) : null}
                   </Link>
                 );
               })}
             </nav>
 
-            <div className="h-px w-24 bg-linear-to-r from-transparent via-white/20 to-transparent" />
-
-            {user ? (
-              <div className="flex flex-col items-center gap-4 text-center w-full">
-                <div className="flex flex-col items-center gap-2.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-bg-tertiary">
-                    {user.avatarUrl ? (
-                      <img src={user.avatarUrl} alt={user.name} className="h-full w-full object-cover" />
-                    ) : (
-                      <span className="text-base font-bold text-white">{user.name.charAt(0).toUpperCase()}</span>
-                    )}
-                  </div>
-                  <div className="min-w-0 max-w-full">
-                    <p className="truncate text-base font-bold text-white">{user.name}</p>
-                    <p className="truncate text-xs text-zinc-400">{user.email}</p>
-                  </div>
-                </div>
-                <div className="flex flex-col items-center gap-2 w-full">
-                  <Link
-                    href="/profile"
-                    onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/6 active:scale-95 transition-[background-color,color,transform]"
-                  >
-                    <Settings size={16} className="text-zinc-400" aria-hidden="true" />
-                    <span>Account Settings</span>
-                  </Link>
-                  <Link
-                    href="/profile?tab=watchlist"
-                    onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/6 active:scale-95 transition-[background-color,color,transform]"
-                  >
-                    <Bookmark size={16} className="text-zinc-400" aria-hidden="true" />
-                    <span>My Watchlist</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => { logout(); closeMenu(); }}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-95 transition-[background-color,color,transform]"
-                  >
-                    <LogOut size={16} aria-hidden="true" />
-                    <span>Sign Out</span>
-                  </button>
-                </div>
-              </div>
-            ) : (
+            {user && (
               <button
                 type="button"
-                onClick={() => { closeMenu(); setIsAuthModalOpen(true); }}
-                className="min-h-11 rounded-full bg-accent-red hover:bg-accent-red-light px-8 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(225,29,72,0.35)] active:scale-95 transition-[background-color,color,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+                onClick={() => { logout(); closeMenu(); }}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent-red/25 bg-accent-red/10 px-4 py-3 text-sm font-semibold text-accent-red-light hover:bg-accent-red/20 active:scale-[0.98] transition-[background-color,color,transform]"
               >
-                Sign In
+                <LogOut size={16} aria-hidden="true" />
+                <span>Sign Out</span>
               </button>
             )}
           </div>

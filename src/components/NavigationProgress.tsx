@@ -149,7 +149,7 @@ function NavigationProgressInner() {
       }`}
     >
       <div
-        className="h-full w-full origin-left bg-linear-to-r from-accent-red via-accent-red-light to-rose-300 shadow-[0_0_12px_rgba(225,29,72,0.85)] transition-transform duration-200 ease-out"
+        className="h-full w-full origin-left will-change-transform bg-linear-to-r from-accent-red via-accent-red-light to-rose-300 shadow-[0_0_12px_rgba(225,29,72,0.85)] transition-transform duration-200 ease-out"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

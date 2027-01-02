@@ -28,7 +28,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
   return (
     <section
       aria-label={`Featured: ${title}`}
-      className="relative w-full min-h-[460px] h-[62svh] max-h-[700px] flex items-end pt-16 pb-12 md:pb-16 overflow-hidden my-5 md:my-9 [content-visibility:auto] [contain-intrinsic-size:auto_560px] [contain:layout_style_paint]"
+      className="relative w-full min-h-[360px] sm:min-h-[420px] md:min-h-[460px] h-[52svh] md:h-[62svh] max-h-[700px] flex items-end pt-10 pb-8 md:pt-16 md:pb-16 overflow-hidden my-4 md:my-9 [content-visibility:auto] [contain-intrinsic-size:auto_560px] [contain:layout_style_paint]"
     >
       {/* Crisp Backdrop Artwork — pure-CSS top & bottom fade to #030305 */}
       {item.backdrop_path && (
@@ -79,17 +79,17 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
 
           {/* Overview */}
           {item.overview && (
-            <p className="text-zinc-300 text-sm md:text-base line-clamp-3 max-w-[60ch] leading-relaxed">
+            <p className="text-zinc-300 text-sm md:text-base line-clamp-2 md:line-clamp-3 max-w-[60ch] leading-relaxed">
               {item.overview}
             </p>
           )}
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 pt-1">
             <Link
               href={watchHref}
               prefetch={false}
-              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-accent-red hover:bg-accent-red-light px-6 py-3 text-sm font-bold text-white transition-[transform,background-color] duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.38)]"
+              className="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-accent-red hover:bg-accent-red-light px-5 sm:px-6 py-3 text-sm font-bold text-white transition-[transform,background-color] duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.38)]"
             >
               <Play fill="currentColor" size={16} aria-hidden="true" />
               <span>Watch</span>
@@ -97,7 +97,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
             <Link
               href={detailsHref}
               prefetch={false}
-              className="inline-flex items-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-[transform,background-color] duration-200 ease-spring active:scale-[0.97]"
+              className="inline-flex items-center justify-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-[transform,background-color] duration-200 ease-spring active:scale-[0.97]"
             >
               <Info size={16} aria-hidden="true" />
               <span>Details</span>

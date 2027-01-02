@@ -76,7 +76,7 @@ function ProfileDashboard() {
   };
 
   return (
-    <div className="relative min-h-screen bg-bg-primary pt-24 pb-16 overflow-x-clip animate-fade-in">
+    <div className="relative min-h-screen bg-bg-primary pt-20 md:pt-24 pb-16 overflow-x-clip animate-fade-in">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[45svh] bg-[radial-gradient(ellipse_at_top,rgba(225,29,72,0.12)_0%,transparent_65%)]"
@@ -112,7 +112,7 @@ function ProfileDashboard() {
             <button
               type="button"
               onClick={() => { logout(); router.push('/'); }}
-              className="shrink-0 inline-flex items-center gap-2 rounded-xl border border-accent-red/25 bg-accent-red/10 px-3.5 py-2 text-xs font-semibold text-accent-red-light hover:bg-accent-red/20 hover:text-white active:scale-95 transition-all"
+              className="shrink-0 inline-flex items-center gap-2 rounded-xl border border-accent-red/25 bg-accent-red/10 px-3.5 py-2 text-xs font-semibold text-accent-red-light hover:bg-accent-red/20 hover:text-white active:scale-95 transition-[background-color,border-color,color,transform]"
             >
               <LogOut size={15} />
               <span>Sign Out</span>
@@ -123,7 +123,7 @@ function ProfileDashboard() {
             <button
               type="button"
               onClick={() => handleTabChange('settings')}
-              className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold active:scale-[0.98] transition-all ${
+              className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold active:scale-[0.98] transition-[background-color,border-color,color,transform] ${
                 activeTab === 'settings'
                   ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.25)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
@@ -135,7 +135,7 @@ function ProfileDashboard() {
             <button
               type="button"
               onClick={() => handleTabChange('watchlist')}
-              className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold active:scale-[0.98] transition-all ${
+              className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold active:scale-[0.98] transition-[background-color,border-color,color,transform] ${
                 activeTab === 'watchlist'
                   ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.25)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
@@ -167,7 +167,7 @@ function ProfileDashboard() {
               <button
                 type="button"
                 onClick={() => handleTabChange('settings')}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold active:scale-[0.98] transition-all w-full ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold active:scale-[0.98] transition-[background-color,border-color,color,transform] w-full ${
                   activeTab === 'settings'
                     ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.25)]'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
@@ -179,7 +179,7 @@ function ProfileDashboard() {
               <button
                 type="button"
                 onClick={() => handleTabChange('watchlist')}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold active:scale-[0.98] transition-all w-full ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold active:scale-[0.98] transition-[background-color,border-color,color,transform] w-full ${
                   activeTab === 'watchlist'
                     ? 'bg-accent-red text-white shadow-[0_0_20px_rgba(225,29,72,0.25)]'
                     : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
@@ -194,7 +194,7 @@ function ProfileDashboard() {
               <button
                 type="button"
                 onClick={() => { logout(); router.push('/'); }}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-[0.98] transition-all w-full"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-[0.98] transition-[background-color,border-color,color,transform] w-full"
               >
                 <LogOut size={18} />
                 <span>Sign Out</span>
@@ -204,7 +204,7 @@ function ProfileDashboard() {
 
           {/* Main Content Workspace */}
           <main className="flex-1 min-w-0 w-full">
-            <div className="glass-acrylic rounded-2xl p-5 sm:p-8 lg:p-10 min-h-[540px]">
+            <div className="glass-acrylic rounded-2xl p-4 sm:p-8 lg:p-10 min-h-0 lg:min-h-[540px]">
               {activeTab === 'settings' && <ProfileSettings />}
               {activeTab === 'watchlist' && <WatchlistGrid />}
             </div>

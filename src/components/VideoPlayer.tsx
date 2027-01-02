@@ -24,7 +24,7 @@ export const ServerSelector: React.FC<ServerSelectorProps> = ({
   streamError,
   isPlaying,
 }) => (
-  <section className="rounded-2xl glass-acrylic p-4 sm:p-5">
+  <section className="border-t border-white/8 pt-4 md:border-t-0 md:rounded-2xl md:glass-acrylic md:p-5">
     <div className="flex items-center justify-between gap-2 mb-3.5">
       <div className="flex items-center gap-2">
         <span className="w-1.5 h-1.5 rounded-full bg-accent-red" />
@@ -47,7 +47,7 @@ export const ServerSelector: React.FC<ServerSelectorProps> = ({
             type="button"
             aria-pressed={isActive}
             onClick={() => onSelectAdapter(adapter)}
-            className={`group w-full flex items-center justify-center gap-2 rounded-xl border px-2.5 py-2.5 text-xs sm:text-sm font-bold font-outfit transition-[transform,background-color,border-color,color] duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
+            className={`group w-full flex items-center justify-center gap-2 rounded-xl border px-2.5 py-2.5 text-xs sm:text-sm font-bold font-outfit transition-[transform,background-color,border-color,color] duration-200 active:scale-[0.97] ${
               isActive
                 ? "bg-accent-red/15 border-accent-red text-white shadow-[0_0_16px_rgba(225,29,72,0.22)]"
                 : "bg-white/[0.04] border-white/10 text-zinc-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
@@ -178,7 +178,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     return (
       <div className="w-full">
         <div
-          className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.65)] transition-all duration-500 ease-spring group hover:border-white/20 flex flex-col items-center justify-center ${
+          className={`relative w-full aspect-video rounded-none sm:rounded-2xl overflow-hidden bg-bg-primary border-y sm:border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.65)] transition-[border-color] duration-300 group hover:border-white/20 flex flex-col items-center justify-center ${
             hideServerSelector ? "" : "mb-6"
           }`}
         >
@@ -261,7 +261,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div className="w-full animate-fade-in">
       <div
-        className={`relative w-full aspect-video rounded-2xl overflow-hidden bg-bg-primary border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.65)] transition-all duration-500 ease-spring hover:border-white/20 ${
+        className={`relative w-full aspect-video rounded-none sm:rounded-2xl overflow-hidden bg-bg-primary border-y sm:border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.65)] transition-[border-color] duration-300 hover:border-white/20 ${
           hideServerSelector ? "" : "mb-6"
         }`}
       >

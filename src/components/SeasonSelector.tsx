@@ -74,7 +74,7 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
             type="button"
             aria-pressed={selectedSeason === season.season_number}
             onClick={() => onSelectSeason(season.season_number)}
-            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-[transform,color,background-color,border-color] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-[transform,color,background-color,border-color] duration-150 active:scale-95
               ${selectedSeason === season.season_number
                 ? 'bg-accent-red text-white border-accent-red glow-red'
                 : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10 hover:border-white/25 hover:text-white'

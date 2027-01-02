@@ -125,7 +125,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[76svh] md:h-[84svh] lg:h-[94svh] min-h-[520px] max-h-[1040px] overflow-hidden group focus-visible:outline-none"
+      className="relative w-full h-[68svh] sm:h-[74svh] md:h-[84svh] lg:h-[94svh] min-h-[440px] sm:min-h-[520px] max-h-[1040px] overflow-hidden group focus-visible:outline-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
@@ -135,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
       {/* Active Slide */}
       <div
         key={currentItem.id}
-        className="relative w-full h-full flex flex-col justify-end pt-24 pb-[13svh] md:pb-[15svh] lg:pb-[18svh] animate-fade-in"
+        className="relative w-full h-full flex flex-col justify-end pt-20 pb-10 sm:pb-14 md:pt-24 md:pb-[15svh] lg:pb-[18svh] animate-fade-in"
       >
         {/* Full-Bleed Crisp Backdrop — pure-CSS clear → translucent → #030305 fade */}
         {currentItem.backdrop_path && (
@@ -162,8 +162,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
         )}
 
         {/* Bottom-Left Editorial Content Stack */}
-        <div className="relative z-20 w-full px-5 sm:px-8 md:px-12 lg:px-16 2xl:px-20 pointer-events-none">
-          <div className="max-w-2xl lg:max-w-3xl pointer-events-auto space-y-4">
+        <div className="relative z-20 w-full px-4 sm:px-8 md:px-12 lg:px-16 2xl:px-20 pointer-events-none">
+          <div className="max-w-2xl lg:max-w-3xl pointer-events-auto space-y-3 sm:space-y-4">
             {/* Title Logo or Bold Typography */}
             <div
               className={animateIntro ? 'animate-slide-up' : ''}
@@ -179,8 +179,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
                 as="h1"
                 priority
                 optimized
-                imgClassName="max-h-24 sm:max-h-28 md:max-h-36 w-auto max-w-[85%] object-contain object-left drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)]"
-                textClassName="font-outfit text-[clamp(2.25rem,5.5vw,4.75rem)] tracking-[-0.035em] font-black text-white leading-[0.96] drop-shadow-2xl"
+                imgClassName="max-h-16 sm:max-h-24 md:max-h-36 w-auto max-w-[85%] object-contain object-left drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)]"
+                textClassName="font-outfit text-[clamp(1.85rem,5.5vw,4.75rem)] tracking-[-0.035em] font-black text-white leading-[0.98] drop-shadow-2xl"
               />
             </div>
 
@@ -237,7 +237,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
 
             {/* Action Pills: Flic Crimson Watch + Glass Details */}
             <div
-              className={`flex flex-wrap items-center gap-3 pt-1 ${
+              className={`grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 pt-1 ${
                 animateIntro ? 'animate-slide-up' : ''
               }`}
               style={
@@ -249,7 +249,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
               <Link
                 href={watchHref}
                 prefetch={false}
-                className="group/btn inline-flex items-center gap-2.5 rounded-full bg-accent-red hover:bg-accent-red-light px-6 py-3 text-sm font-bold text-white transition-[transform,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.4)] hover:shadow-[0_10px_30px_rgba(225,29,72,0.55)]"
+                className="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-accent-red hover:bg-accent-red-light px-5 sm:px-6 py-3 text-sm font-bold text-white transition-[transform,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.4)] hover:shadow-[0_10px_30px_rgba(225,29,72,0.55)]"
               >
                 <Play fill="currentColor" size={16} aria-hidden="true" />
                 <span>Watch</span>
@@ -257,12 +257,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
               <Link
                 href={detailsHref}
                 prefetch={false}
-                className="inline-flex items-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-[transform,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97]"
+                className="inline-flex items-center justify-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-[transform,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97]"
               >
                 <Info size={16} aria-hidden="true" />
                 <span>Details</span>
               </Link>
             </div>
+
+            {/* Subtle Mobile Slide Indicator Dots */}
+            {items.length > 1 && (
+              <div className="flex md:hidden items-center gap-1.5 pt-1.5" aria-label="Slide indicators">
+                {items.map((slide, idx) => (
+                  <button
+                    key={`${slide.media_type ?? 'm'}-${slide.id}`}
+                    type="button"
+                    aria-label={`Go to slide ${idx + 1}`}
+                    aria-current={idx === currentIndex ? 'true' : undefined}
+                    onClick={() => setCurrentIndex(idx)}
+                    className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+                      idx === currentIndex ? 'w-5 bg-accent-red' : 'w-1.5 bg-white/30'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -277,7 +295,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
               prevSlide();
             }}
             aria-label="Previous slide"
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-[transform,background-color,border-color,color] duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-[transform,background-color,border-color,color] duration-200 ease-spring"
           >
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
@@ -288,7 +306,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
               nextSlide();
             }}
             aria-label="Next slide"
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-[transform,background-color,border-color,color] duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-[transform,background-color,border-color,color] duration-200 ease-spring"
           >
             <ChevronRight size={18} aria-hidden="true" />
           </button>

@@ -32,7 +32,7 @@ function SearchContent() {
   const renderContent = () => {
     if (showSkeletons) {
       return (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-3.5 md:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-2.5 sm:gap-3.5 md:gap-5">
           {Array.from({ length: columns * 3 }, (_, idx) => idx + 1).map((n) => (
             <SkeletonCard key={n} />
           ))}
@@ -43,7 +43,7 @@ function SearchContent() {
     if (filteredResults.length > 0) {
       return (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-3.5 md:gap-5 animate-fade-in">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-2.5 sm:gap-3.5 md:gap-5 animate-fade-in">
             {filteredResults.map((item: MediaItem) => (
               <MediaCard
                 key={`${item.media_type}-${item.id}`}
@@ -85,10 +85,10 @@ function SearchContent() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(225,29,72,0.14),transparent_68%)] z-0"
       />
-      <div className="relative z-10 pt-24 pb-12 max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="relative z-10 pt-20 md:pt-24 pb-12 max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Search Header */}
-        <div className="mb-10 max-w-3xl mx-auto">
-          <h1 className="text-3xl md:text-5xl font-outfit font-bold text-center mb-6 tracking-tight">
+        <div className="mb-6 md:mb-10 max-w-3xl mx-auto">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-outfit font-bold text-left md:text-center mb-4 md:mb-6 tracking-tight">
             Search
           </h1>
           <SearchBar variant="page" defaultValue={initialQuery} />
@@ -97,13 +97,13 @@ function SearchContent() {
         {initialQuery && (
           <>
             {/* Tabs */}
-            <div className="flex items-center justify-center gap-3 mb-8">
+            <div className="grid grid-cols-3 sm:flex sm:items-center sm:justify-center gap-2 sm:gap-3 mb-6 md:mb-8">
               {(['all', 'movie', 'tv'] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setFilter(t)}
-                  className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 active:scale-[0.97] capitalize border ${
+                  className={`px-4 sm:px-5 py-2 rounded-full text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] capitalize border ${
                     filter === t
                       ? 'bg-accent-red border-accent-red text-white shadow-[0_6px_20px_rgba(225,29,72,0.35)]'
                       : 'glass-acrylic text-zinc-300 hover:text-white hover:border-white/25'

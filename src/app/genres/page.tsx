@@ -88,7 +88,7 @@ function GenreGrid({
   const { leadBackdrop, tiles } = buildGenreTiles(genres, pool);
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-5 gap-3.5 md:gap-5 animate-fade-in">
+    <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3.5 md:gap-5 animate-fade-in">
       <CategoryTile
         title={`All ${type === 'movie' ? 'Movies' : 'TV Shows'}`}
         href={`/genre/${type}/all`}
@@ -157,12 +157,12 @@ export default async function GenresPage() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(225,29,72,0.14),transparent_68%)] z-0"
       />
-      <div className="relative z-10 pt-24 pb-16 max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-        <h1 className="text-3xl md:text-5xl font-outfit font-bold text-center mb-12 tracking-tight">
+      <div className="relative z-10 pt-20 md:pt-24 pb-12 md:pb-16 max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-outfit font-bold text-left md:text-center mb-6 md:mb-12 tracking-tight">
           Browse by Genre
         </h1>
 
-        <section className="mb-14">
+        <section className="mb-10 md:mb-14">
           <h2 className="inline-flex items-center gap-2.5 text-xl md:text-2xl font-outfit font-bold text-white mb-6 tracking-tight">
             <span className="h-5 w-1 rounded-full bg-accent-red shadow-[0_0_12px_rgba(225,29,72,0.65)]" aria-hidden="true" />
             Movie Genres

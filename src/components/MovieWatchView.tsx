@@ -65,7 +65,7 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
 
       <div className="relative z-10">
         {/* Theater Mode Top Bar */}
-        <div className="pt-20 sm:pt-24 pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 max-w-[1680px] mx-auto w-full flex items-center">
+        <div className="pt-16 sm:pt-24 pb-2.5 sm:pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 max-w-[1680px] mx-auto w-full flex items-center">
           <Link
             href={`/movie/${movie.id}`}
             className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -78,30 +78,9 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
         </div>
 
         <div className="max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 space-y-8">
-        {/* Warning Banner */}
-        {!isAvailable && (
-          <div className="w-full mb-2">
-            <div className="glass-panel border-white/5 bg-white/2 text-zinc-300 rounded-2xl p-5 flex items-center gap-4 shadow-lg">
-              <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EAB308" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                  <line x1="12" y1="9" x2="12" y2="13"></line>
-                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-              </div>
-              <div className="flex-1">
-                <p className="text-sm md:text-base font-medium tracking-wide leading-relaxed">
-                  <strong className="text-yellow-500 font-semibold mr-1">Digital release unconfirmed.</strong>
-                  <span className="text-zinc-400">The stream may be unavailable or not yet in HD quality.</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Cinema Stage: Player + Side-by-Side / Rail Sources & Synopsis */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
-          <div className="xl:col-span-8">
+        {/* Cinema Stage: Mobile puts Title & Synopsis first, then edge-to-edge Player, then Servers */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
+          <div className="order-2 md:order-1 xl:order-none md:col-span-12 xl:col-span-8 xl:row-span-2 -mx-3 sm:mx-0">
             <VideoPlayer
               mediaType="movie"
               tmdbId={movie.id}
@@ -115,19 +94,31 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
               onStreamError={setStreamError}
               onPlayStateChange={setIsPlaying}
             />
+            {!isAvailable && (
+              <div className="mt-2.5 mx-3 sm:mx-0 flex items-center gap-2 rounded-lg border border-amber-500/25 bg-amber-500/8 px-3 py-2 text-xs text-zinc-300">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <p className="leading-snug">
+                  <strong className="font-semibold text-amber-400">Digital release unconfirmed.</strong>{' '}
+                  <span className="text-zinc-400">Stream may be unavailable or not yet in HD.</span>
+                </p>
+              </div>
+            )}
           </div>
 
-          <div className="xl:col-span-4 grid grid-cols-1 md:grid-cols-12 xl:grid-cols-1 gap-5 items-start">
-            <div className="md:col-span-5 xl:col-span-1">
-              <ServerSelector
-                selectedAdapter={selectedAdapter}
-                onSelectAdapter={handleSelectAdapter}
-                streamError={streamError}
-                isPlaying={isPlaying}
-              />
-            </div>
+          <div className="order-3 md:order-2 xl:order-none md:col-span-5 xl:col-span-4 xl:row-start-1">
+            <ServerSelector
+              selectedAdapter={selectedAdapter}
+              onSelectAdapter={handleSelectAdapter}
+              streamError={streamError}
+              isPlaying={isPlaying}
+            />
+          </div>
 
-            <section className="md:col-span-7 xl:col-span-1 rounded-2xl glass-acrylic p-5 sm:p-6 space-y-4">
+          <section className="order-1 md:order-3 xl:order-none md:col-span-7 xl:col-span-4 xl:row-start-2 pt-1 md:rounded-2xl md:glass-acrylic md:p-6 space-y-4">
               <div className="flex items-start gap-4">
                 {movie.poster_path && (
                   <div className="w-16 sm:w-20 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
@@ -190,7 +181,6 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
                 </p>
               </div>
             </section>
-          </div>
         </div>
 
         <div className="pt-2">

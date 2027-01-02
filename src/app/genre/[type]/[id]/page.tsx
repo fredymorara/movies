@@ -47,9 +47,9 @@ export default function GenreCategoryPage() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(225,29,72,0.14),transparent_68%)] z-0"
       />
-      <div className="relative z-10 max-w-[1680px] mx-auto pt-24 pb-12 px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="relative z-10 max-w-[1680px] mx-auto pt-20 md:pt-24 pb-12 px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-6 md:mb-10 border-b border-white/10 pb-4 md:pb-6">
           <div>
             <h1 className="text-3xl md:text-5xl font-outfit font-bold text-white mb-2 capitalize tracking-tight">
               {genreName}
@@ -60,7 +60,7 @@ export default function GenreCategoryPage() {
           </div>
 
           {/* Sort Select */}
-          <div className="flex items-center gap-3 glass-acrylic px-4 py-2.5 rounded-full self-start md:self-auto focus-within:border-accent-red/70 transition-colors">
+          <div className="flex items-center justify-between sm:justify-start gap-3 glass-acrylic px-4 py-2.5 rounded-full w-full sm:w-auto self-start md:self-auto focus-within:border-accent-red/70 transition-colors">
             <span className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Sort by</span>
             <select 
               aria-label="Sort media"
@@ -88,7 +88,7 @@ export default function GenreCategoryPage() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-3.5 md:gap-5 animate-fade-in">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-2.5 sm:gap-3.5 md:gap-5 animate-fade-in">
         {showSkeletons ? (
           <>
             {Array.from({ length: pageSize }, (_, index) => index + 1).map((n) => (

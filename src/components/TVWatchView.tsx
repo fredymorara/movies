@@ -109,7 +109,7 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
 
       <div className="relative z-10">
         {/* Theater Mode Top Bar */}
-        <div className="pt-20 sm:pt-24 pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 max-w-[1680px] mx-auto w-full flex items-center">
+        <div className="pt-16 sm:pt-24 pb-2.5 sm:pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 max-w-[1680px] mx-auto w-full flex items-center">
           <Link
             href={`/tv/${tvShow.id}`}
             className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -122,9 +122,9 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
         </div>
 
         <div className="max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 space-y-6 lg:space-y-8">
-          {/* Band 1: Cinema Stage (16:9 Player + Height-Locked Season & Episode Browser) */}
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-stretch">
-            <div className="xl:col-span-8">
+          {/* Responsive Cinema Grid: mobile puts Title & Synopsis first, then edge-to-edge player, episodes, servers */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
+            <div className="order-2 xl:order-none xl:col-span-8 xl:row-start-1 -mx-3 sm:mx-0">
               <VideoPlayer
                 mediaType="tv"
                 tmdbId={tvShow.id}
@@ -145,14 +145,14 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
 
             <aside
               aria-label="Season and episode selector"
-              className="xl:col-span-4 xl:relative"
+              className="order-3 xl:order-none xl:col-span-4 xl:row-start-1 xl:self-stretch xl:relative border-t border-white/8 pt-4 md:border-t-0 md:pt-0"
             >
-              <div className="relative rounded-2xl flex flex-col overflow-hidden max-h-[420px] md:max-h-[460px] xl:max-h-none xl:absolute xl:inset-0">
+              <div className="relative md:rounded-2xl flex flex-col overflow-hidden max-h-[50svh] xl:max-h-none xl:absolute xl:inset-0">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-2xl glass-acrylic"
+                  className="hidden md:block pointer-events-none absolute inset-0 rounded-2xl glass-acrylic"
                 />
-                <div className="relative z-10 shrink-0 border-b border-white/10 bg-white/[0.02] px-4 pt-4 pb-3 space-y-3">
+                <div className="relative z-10 shrink-0 border-b border-white/10 md:bg-white/[0.02] px-0 pt-0 pb-3 md:px-4 md:pt-4 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-accent-red" />
@@ -184,7 +184,7 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
                 <div
                   ref={episodeContainerRef}
                   {...episodeScrollProps}
-                  className={`relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-y-contain [contain:layout_paint] custom-scrollbar p-3 sm:p-4 ${
+                  className={`relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-y-contain [contain:layout_paint] custom-scrollbar px-0 py-2 md:p-4 ${
                     isEpisodeDragging
                       ? 'cursor-grabbing select-none [&>*]:pointer-events-none'
                       : 'md:cursor-grab'
@@ -213,11 +213,8 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
                 </div>
               </div>
             </aside>
-          </div>
 
-          {/* Band 2: Show Info & Synopsis + Stream Servers */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
-            <section className="md:col-span-7 xl:col-span-8 rounded-2xl glass-acrylic p-5 sm:p-6 space-y-4">
+            <section className="order-1 xl:order-none xl:col-span-8 xl:row-start-2 pt-1 md:rounded-2xl md:glass-acrylic md:p-6 space-y-4">
               <div className="flex items-start gap-4">
                 {tvShow.poster_path && (
                   <div className="w-16 sm:w-20 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
@@ -280,7 +277,7 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
               </div>
             </section>
 
-            <div className="md:col-span-5 xl:col-span-4">
+            <div className="order-4 xl:order-none xl:col-span-4 xl:row-start-2">
               <ServerSelector
                 selectedAdapter={selectedAdapter}
                 onSelectAdapter={handleSelectAdapter}

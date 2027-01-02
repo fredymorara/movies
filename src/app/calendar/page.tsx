@@ -37,7 +37,7 @@ export default async function CalendarPage() {
   ]);
 
   return (
-    <div className="min-h-screen bg-bg-primary px-4 pb-20 pt-24 sm:px-6 md:px-10 md:pt-28 lg:px-14">
+    <div className="min-h-screen bg-bg-primary px-4 pb-16 pt-20 sm:px-6 md:px-10 md:pb-20 md:pt-28 lg:px-14">
       <div className="mx-auto max-w-360">
         <header className="mb-8">
           <div className="flex items-center gap-3">

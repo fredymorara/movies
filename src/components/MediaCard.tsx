@@ -28,7 +28,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
     <Link 
       href={href}
       prefetch={false}
-      className="group relative block w-full rounded-xl overflow-hidden bg-surface-1 transition-[transform,border-color] duration-200 ease-spring cursor-pointer border border-white/8 hover:border-accent-red/50 md:hover:-translate-y-1 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light focus-visible:border-accent-red [contain:layout_style_paint]"
+      className="group relative block w-full rounded-xl overflow-hidden bg-surface-1 transition-[transform,border-color] duration-200 ease-spring cursor-pointer border border-white/8 hover:border-accent-red/50 md:hover:-translate-y-1 active:scale-[0.97] [contain:layout_style_paint]"
       style={{ aspectRatio: '2/3' }}
     >
       {/* Poster Image */}
@@ -51,15 +51,15 @@ export const MediaCard: React.FC<MediaCardProps> = ({
 
       {/* Rating Badge */}
       {voteAverage > 0 && (
-        <div className="absolute top-2 right-2 bg-bg-primary/85 px-2 py-0.5 rounded-full border border-white/10 flex items-center gap-1 z-10 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-200">
-          <Star className="w-3 h-3 text-accent-red fill-accent-red" />
-          <span className="text-[11px] font-bold text-white">{voteAverage.toFixed(1)}</span>
+        <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-bg-primary/85 px-1.5 sm:px-2 py-0.5 rounded-full border border-white/10 flex items-center gap-1 z-10 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-200">
+          <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-accent-red fill-accent-red" />
+          <span className="text-[10px] sm:text-[11px] font-bold text-white">{voteAverage.toFixed(1)}</span>
         </div>
       )}
 
       {/* Content */}
-      <div className="absolute bottom-0 w-full p-3.5 z-10 flex flex-col justify-end">
-        <h3 className="text-sm md:text-base font-bold font-outfit text-white mb-0.5 truncate drop-shadow-md">
+      <div className="absolute bottom-0 w-full p-2.5 sm:p-3.5 z-10 flex flex-col justify-end">
+        <h3 className="text-[13px] sm:text-sm md:text-base font-bold font-outfit text-white mb-0.5 truncate drop-shadow-md">
           {title}
         </h3>
         <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-400 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-200">

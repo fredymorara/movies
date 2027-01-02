@@ -27,10 +27,6 @@ export const CategoryTile: React.FC<CategoryTileProps> = ({
 
   const hoverBorderClass =
     accent === 'green' ? 'hover:border-accent-green/50' : 'hover:border-accent-red/50';
-  const focusRingClass =
-    accent === 'green'
-      ? 'focus-visible:ring-accent-green-light'
-      : 'focus-visible:ring-accent-red-light';
   const titleHoverClass =
     accent === 'green'
       ? 'group-hover:text-accent-green-light'
@@ -40,7 +36,7 @@ export const CategoryTile: React.FC<CategoryTileProps> = ({
     <Link
       href={href}
       prefetch={false}
-      className={`group relative block w-full aspect-video rounded-xl overflow-hidden bg-surface-1 border border-white/10 ${hoverBorderClass} md:hover:-translate-y-1 transition-[transform,border-color] duration-200 ease-spring active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 ${focusRingClass} [contain:layout_style_paint]`}
+      className={`group relative block w-full aspect-video rounded-xl overflow-hidden bg-surface-1 border border-white/10 ${hoverBorderClass} md:hover:-translate-y-1 transition-[transform,border-color] duration-200 ease-spring active:scale-[0.97] [contain:layout_style_paint]`}
     >
       {backdropPath ? (
         <img

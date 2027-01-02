@@ -97,7 +97,7 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
   const selectedDayHasEntries = visibleDays.some(({ entries: dayEntries }) => dayEntries.length > 0);
 
   return (
-    <div className="space-y-9">
+    <div className="space-y-6 md:space-y-9">
       {/* Interactive Day Filter Strip */}
       <div
         className="flex snap-x snap-mandatory items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
@@ -156,7 +156,7 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
 
       {/* Stacked Chronological Day Sections */}
       {selectedDayHasEntries ? (
-        <div className="space-y-9">
+        <div className="space-y-6 md:space-y-9">
           {visibleDays.map(({ dateKey, dayDiff, entries: dayEntries }) => {
             if (dayEntries.length === 0) return null;
 
@@ -181,7 +181,7 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
             const showDateSuffix = dayDiff < 7;
 
             return (
-              <section key={dateKey} id={dateKey} className="space-y-4">
+              <section key={dateKey} id={dateKey} className="space-y-4 [content-visibility:auto] [contain-intrinsic-size:auto_220px]">
                 <div className="flex items-center justify-between gap-4 border-b border-white/6 pb-2.5">
                   <div className="flex items-center gap-2.5">
                     <span className={`h-4 w-0.75 rounded-full ${barColor}`} aria-hidden="true" />
@@ -221,7 +221,7 @@ export function TVCalendarView({ entries, dateKeys, todayKey }: TVCalendarViewPr
                               src={getImageUrl(entry.posterPath, 'w185')}
                               alt=""
                               loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              className="h-full w-full object-cover transform-gpu transition-transform duration-300 group-hover:scale-105"
                             />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center">

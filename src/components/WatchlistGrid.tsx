@@ -40,7 +40,7 @@ export const WatchlistGrid = () => {
         </p>
         <Link
           href="/"
-          className="bg-accent-red hover:bg-accent-red-light text-white font-bold px-8 py-3 rounded-full active:scale-95 transition-all shadow-[0_0_20px_rgba(225,29,72,0.3)]"
+          className="bg-accent-red hover:bg-accent-red-light text-white font-bold px-8 py-3 rounded-full active:scale-95 transition-[background-color,color,transform] shadow-[0_0_20px_rgba(225,29,72,0.3)]"
         >
           Explore Catalog
         </Link>
@@ -83,7 +83,7 @@ export const WatchlistGrid = () => {
               key={tab.key}
               type="button"
               onClick={() => setFilter(tab.key)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold active:scale-95 transition-all ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold active:scale-95 transition-[background-color,color,transform] ${
                 filter === tab.key
                   ? 'bg-accent-red text-white shadow-[0_0_14px_rgba(225,29,72,0.3)]'
                   : 'text-zinc-400 hover:text-white'
@@ -124,7 +124,7 @@ export const WatchlistGrid = () => {
                     posterPath: item.posterPath,
                   });
                 }}
-                className="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-black/85 hover:bg-accent-red border border-white/15 text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 active:scale-90 transition-all shadow-lg z-10"
+                className="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-black/85 hover:bg-accent-red border border-white/15 text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 active:scale-90 transition-[opacity,background-color,transform] shadow-lg z-10"
                 title="Remove from Watchlist"
               >
                 <X size={15} strokeWidth={2.5} />

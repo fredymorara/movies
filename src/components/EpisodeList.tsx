@@ -52,7 +52,7 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
               aria-current={isActive ? 'true' : undefined}
               onClick={() => onPlayEpisode?.(episode.episode_number)}
               aria-label={`Play episode ${episode.episode_number}${episode.name ? `: ${episode.name}` : ''}`}
-              className={`group relative aspect-video overflow-hidden rounded-lg border bg-bg-primary text-left transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
+              className={`group relative aspect-video overflow-hidden rounded-lg border bg-bg-primary text-left transition-[border-color,transform] duration-150 active:scale-[0.98] ${
                 isActive
                   ? 'border-accent-red shadow-[0_0_16px_rgba(225,29,72,0.25)]'
                   : 'border-white/10 hover:border-accent-red/60'
@@ -104,7 +104,7 @@ export const EpisodeList: React.FC<EpisodeListProps> = ({
             aria-current={isActive ? 'true' : undefined}
             onClick={() => onPlayEpisode?.(episode.episode_number)}
             aria-label={`Play episode ${episode.episode_number}${episode.name ? `: ${episode.name}` : ''}`}
-            className={`group [contain:layout_style] flex w-full items-center gap-3 rounded-xl border p-2 text-left transition-[background-color,border-color,transform] duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
+            className={`group [contain:layout_style] flex w-full items-center gap-3 rounded-xl border p-2 text-left transition-[background-color,border-color,transform] duration-150 active:scale-[0.99] ${
               isActive
                 ? 'border-accent-red/60 bg-accent-red/12 shadow-[0_0_20px_rgba(225,29,72,0.16)]'
                 : 'border-white/8 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.06]'
