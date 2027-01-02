@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Play, Info, ChevronLeft, ChevronRight, Star } from 'lucide-react';
@@ -15,18 +15,18 @@ export type HeroMediaItem = MediaItem & {
 
 interface HeroSectionProps {
   items: HeroMediaItem[];
-  onActiveChange?: (backdropPath: string | null) => void;
 }
 
 const INTRO_STORAGE_KEY = 'flic:hero-intro-seen';
 
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  items,
-  onActiveChange,
-}) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ items }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [isInView, setIsInView] = useState(true);
+  const [isTabVisible, setIsTabVisible] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
   const [animateIntro] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return !window.sessionStorage.getItem(INTRO_STORAGE_KEY);
@@ -41,20 +41,36 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, []);
 
   useEffect(() => {
-    if (!items || items.length <= 1 || isHovered) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      setIsTabVisible(document.visibilityState === 'visible');
+    };
+    handleVisibility();
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, []);
+
+  const isActive = isInView && isTabVisible;
+
+  useEffect(() => {
+    if (!items || items.length <= 1 || isHovered || !isActive) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % items.length);
     }, 7000);
     return () => clearInterval(interval);
-  }, [items, isHovered]);
+  }, [items, isHovered, isActive]);
 
   const currentItem = items?.[currentIndex] ?? items?.[0];
-
-  useEffect(() => {
-    if (currentItem) {
-      onActiveChange?.(currentItem.backdrop_path ?? null);
-    }
-  }, [currentItem, onActiveChange]);
 
   if (!items || items.length === 0 || !currentItem) return null;
 
@@ -63,20 +79,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.targetTouches[0].clientX);
+    const touch = e.targetTouches[0];
+    if (!touch) return;
+    touchStartXRef.current = touch.clientX;
+    touchStartYRef.current = touch.clientY;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStart === null) return;
-    const touchEnd = e.changedTouches[0].clientX;
-    const distance = touchStart - touchEnd;
+    const startX = touchStartXRef.current;
+    const startY = touchStartYRef.current;
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+    if (startX === null || startY === null) return;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const dx = startX - touch.clientX;
+    const dy = startY - touch.clientY;
 
-    if (distance > 50) {
-      nextSlide();
-    } else if (distance < -50) {
-      prevSlide();
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx > 0) {
+        nextSlide();
+      } else {
+        prevSlide();
+      }
     }
-    setTouchStart(null);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -98,6 +124,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <div
+      ref={containerRef}
       className="relative w-full h-[76svh] md:h-[84svh] lg:h-[94svh] min-h-[520px] max-h-[1040px] overflow-hidden group focus-visible:outline-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -110,9 +137,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         key={currentItem.id}
         className="relative w-full h-full flex flex-col justify-end pt-24 pb-[13svh] md:pb-[15svh] lg:pb-[18svh] animate-fade-in"
       >
-        {/* Full-Bleed Crisp Backdrop — alpha-masked at bottom so it melts into AmbientBackdrop with zero seam */}
+        {/* Full-Bleed Crisp Backdrop — pure-CSS clear → translucent → #030305 fade */}
         {currentItem.backdrop_path && (
-          <div className="absolute inset-0 z-0 pointer-events-none hero-backdrop-mask">
+          <div className="absolute inset-0 z-0 pointer-events-none">
             <Image
               src={getBackdropUrl(currentItem.backdrop_path, 'w1280')}
               alt={title || 'Featured'}
@@ -120,16 +147,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               priority
               fetchPriority="high"
               sizes="100vw"
-              quality={80}
-              className="object-cover object-center opacity-85 md:opacity-80 origin-center animate-ken-burns"
+              className={`object-cover object-center opacity-85 md:opacity-80 origin-center transform-gpu animate-ken-burns ${
+                !isActive ? '[animation-play-state:paused]' : ''
+              }`}
               draggable={false}
             />
+            {/* Multi-stop vertical fade to #030305 */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(3,3,5,0.55)_0%,rgba(3,3,5,0.1)_20%,transparent_48%,rgba(3,3,5,0.5)_72%,rgba(3,3,5,0.88)_88%,#030305_100%)]" />
             {/* Left-side Editorial Readability Scrim */}
             <div className="absolute inset-0 bg-linear-to-r from-bg-primary/85 via-bg-primary/35 to-transparent" />
             {/* Mobile Readability Vignette */}
             <div className="md:hidden absolute inset-0 bg-linear-to-t from-bg-primary/70 via-bg-primary/25 to-transparent" />
-            {/* Top Navbar Scrim */}
-            <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/65 via-black/25 to-transparent" />
           </div>
         )}
 
@@ -221,7 +249,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Link
                 href={watchHref}
                 prefetch={false}
-                className="group/btn inline-flex items-center gap-2.5 rounded-full bg-accent-red hover:bg-accent-red-light px-6 py-3 text-sm font-bold text-white transition-all duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.4)] hover:shadow-[0_10px_30px_rgba(225,29,72,0.55)]"
+                className="group/btn inline-flex items-center gap-2.5 rounded-full bg-accent-red hover:bg-accent-red-light px-6 py-3 text-sm font-bold text-white transition-[transform,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.4)] hover:shadow-[0_10px_30px_rgba(225,29,72,0.55)]"
               >
                 <Play fill="currentColor" size={16} aria-hidden="true" />
                 <span>Watch</span>
@@ -229,7 +257,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Link
                 href={detailsHref}
                 prefetch={false}
-                className="inline-flex items-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-all duration-200 ease-spring active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-[transform,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97]"
               >
                 <Info size={16} aria-hidden="true" />
                 <span>Details</span>
@@ -249,7 +277,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               prevSlide();
             }}
             aria-label="Previous slide"
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-all duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-[transform,background-color,border-color,color] duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
           >
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
@@ -260,7 +288,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               nextSlide();
             }}
             aria-label="Next slide"
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-all duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/6 border border-white/10 text-white/85 hover:text-white hover:bg-white/15 hover:border-white/20 active:scale-90 transition-[transform,background-color,border-color,color] duration-200 ease-spring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
           >
             <ChevronRight size={18} aria-hidden="true" />
           </button>

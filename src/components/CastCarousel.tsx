@@ -1,7 +1,7 @@
 'use client';
 
 /* eslint-disable @next/next/no-img-element */
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { User, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getImageUrl } from '@/lib/tmdb';
 
@@ -16,22 +16,32 @@ interface CastCarouselProps {
 
 export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
   const [showLeft, setShowLeft] = useState(false);
   const [showRight, setShowRight] = useState(true);
 
-  const handleScroll = () => {
-    if (scrollRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
-      setShowLeft(scrollLeft > 20);
-      setShowRight(scrollLeft < scrollWidth - clientWidth - 20);
-    }
-  };
+  const handleScroll = useCallback(() => {
+    if (rafRef.current !== null) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      if (scrollRef.current) {
+        const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+        setShowLeft(scrollLeft > 20);
+        setShowRight(scrollLeft < scrollWidth - clientWidth - 20);
+      }
+    });
+  }, []);
 
   useEffect(() => {
     handleScroll();
-    window.addEventListener('resize', handleScroll);
-    return () => window.removeEventListener('resize', handleScroll);
-  }, []);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('resize', handleScroll);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, [handleScroll]);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -46,7 +56,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
   const topCast = cast.slice(0, 20);
 
   return (
-    <div className="py-8 relative group/carousel">
+    <div className="py-8 relative group/carousel [content-visibility:auto] [contain-intrinsic-size:auto_220px]">
       <div className="flex items-center justify-between mb-4 pl-4 md:pl-8 lg:pl-12 pr-4 md:pr-8 lg:pr-12">
         <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">
           Top Cast
@@ -56,7 +66,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
           <button 
             onClick={() => scroll('left')}
             disabled={!showLeft}
-            className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white transition-all duration-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed hover:scale-105 active:scale-95"
+            className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white transition-[transform,border-color,background-color,opacity] duration-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed hover:scale-105 active:scale-95"
             aria-label="Scroll left"
           >
             <ChevronLeft size={20} />
@@ -64,7 +74,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
           <button 
             onClick={() => scroll('right')}
             disabled={!showRight}
-            className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white transition-all duration-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed hover:scale-105 active:scale-95"
+            className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white transition-[transform,border-color,background-color,opacity] duration-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed hover:scale-105 active:scale-95"
             aria-label="Scroll right"
           >
             <ChevronRight size={20} />
@@ -79,12 +89,12 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
       >
         {topCast.map((person) => (
           <div key={person.id} className="shrink-0 w-25 md:w-30 flex flex-col items-center group snap-start">
-            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden bg-bg-secondary mb-4 border border-white/5 group-hover:border-white/20 group-active:scale-95 transition-all duration-500 ease-spring relative shadow-lg">
+            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden bg-bg-secondary mb-4 border border-white/5 group-hover:border-white/20 group-active:scale-95 transition-[transform,border-color,background-color,opacity] duration-500 ease-spring relative shadow-lg">
               {person.profile_path ? (
                 <img
                   src={getImageUrl(person.profile_path, 'w185')}
                   alt={person.name}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-110"
+                  className="absolute inset-0 w-full h-full object-cover transform-gpu transition-transform duration-700 ease-spring group-hover:scale-110"
                   loading="lazy"
                 />
               ) : (

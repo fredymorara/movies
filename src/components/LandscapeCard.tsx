@@ -39,7 +39,7 @@ export const LandscapeCard: React.FC<LandscapeCardProps> = ({
     <Link
       href={href}
       prefetch={false}
-      className="group relative block w-full aspect-video rounded-xl overflow-hidden bg-surface-1 border border-white/8 hover:border-accent-red/50 md:hover:-translate-y-1 transition-all duration-200 ease-spring active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light [contain:layout_style_paint]"
+      className="group relative block w-full aspect-video rounded-xl overflow-hidden bg-surface-1 border border-white/8 hover:border-accent-red/50 md:hover:-translate-y-1 transition-[transform,border-color] duration-200 ease-spring active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light [contain:layout_style_paint]"
     >
       {imageSrc ? (
         <img
@@ -47,7 +47,7 @@ export const LandscapeCard: React.FC<LandscapeCardProps> = ({
           alt={title}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-spring group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-cover transform-gpu transition-transform duration-500 ease-spring group-hover:scale-105"
         />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center bg-surface-2">

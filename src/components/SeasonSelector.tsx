@@ -64,7 +64,7 @@ export const SeasonSelector: React.FC<SeasonSelectorProps> = ({
       <div
         ref={containerRef}
         {...scrollProps}
-        className={`flex overflow-x-auto overscroll-x-contain will-change-scroll no-scrollbar gap-2 relative ${
+        className={`flex overflow-x-auto overscroll-x-contain no-scrollbar gap-2 relative ${
           isDragging ? 'cursor-grabbing select-none [&>*]:pointer-events-none' : 'md:cursor-grab'
         }`}
       >

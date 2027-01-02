@@ -44,7 +44,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({ rating, size = 'sm', s
   const strokeDashoffset = circumference - (numRating / 10) * circumference;
 
   return (
-    <div className={`relative flex items-center justify-center rounded-full bg-bg-primary/80 backdrop-blur ${sizeClasses[size]}`}>
+    <div className={`relative flex items-center justify-center rounded-full bg-bg-primary/92 ${sizeClasses[size]}`}>
       <svg className="absolute inset-0 w-full h-full transform -rotate-90">
         <circle
           cx="50%"
@@ -64,7 +64,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({ rating, size = 'sm', s
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
           strokeLinecap="round"
-          className="transition-all duration-1000 ease-out"
+          className="transition-[stroke-dashoffset] duration-1000 ease-out"
         />
       </svg>
       <span className={`font-bold ${colorClass}`}>

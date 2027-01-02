@@ -3,7 +3,6 @@ import React from 'react';
 import Link from 'next/link';
 import { Play, Info, Star } from 'lucide-react';
 import { getBackdropUrl } from '@/lib/tmdb';
-import { AmbientBackdrop } from '@/components/AmbientBackdrop';
 import { TitleLogo } from '@/components/TitleLogo';
 import type { MediaItem } from '@/lib/tmdb-types';
 
@@ -29,20 +28,11 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
   return (
     <section
       aria-label={`Featured: ${title}`}
-      className="relative w-full min-h-[460px] h-[62svh] max-h-[700px] flex items-end pt-16 pb-12 md:pb-16 overflow-hidden my-5 md:my-9"
+      className="relative w-full min-h-[460px] h-[62svh] max-h-[700px] flex items-end pt-16 pb-12 md:pb-16 overflow-hidden my-5 md:my-9 [content-visibility:auto] [contain-intrinsic-size:auto_560px] [contain:layout_style_paint]"
     >
-      {/* Ambient Acrylic Bleed Behind Banner */}
-      <div className="pointer-events-none absolute inset-0 z-0 spotlight-backdrop-mask">
-        <AmbientBackdrop
-          backdropPath={item.backdrop_path}
-          heightClassName="h-full"
-          intensity="section"
-        />
-      </div>
-
-      {/* Crisp Backdrop Artwork — feathered top & bottom so edges melt into the canvas */}
+      {/* Crisp Backdrop Artwork — pure-CSS top & bottom fade to #030305 */}
       {item.backdrop_path && (
-        <div className="absolute inset-0 z-0 pointer-events-none spotlight-backdrop-mask">
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={getBackdropUrl(item.backdrop_path, 'w1280')}
             alt={title}
@@ -50,6 +40,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
             decoding="async"
             className="w-full h-full object-cover object-center opacity-75"
           />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#030305_0%,rgba(3,3,5,0.35)_14%,transparent_30%,transparent_68%,rgba(3,3,5,0.55)_85%,#030305_100%)]" />
           <div className="absolute inset-0 bg-linear-to-r from-bg-primary/90 via-bg-primary/45 to-transparent" />
         </div>
       )}
@@ -98,7 +89,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
             <Link
               href={watchHref}
               prefetch={false}
-              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-accent-red hover:bg-accent-red-light px-6 py-3 text-sm font-bold text-white transition-all duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.38)]"
+              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-accent-red hover:bg-accent-red-light px-6 py-3 text-sm font-bold text-white transition-[transform,background-color] duration-200 ease-spring active:scale-[0.97] shadow-[0_8px_24px_rgba(225,29,72,0.38)]"
             >
               <Play fill="currentColor" size={16} aria-hidden="true" />
               <span>Watch</span>
@@ -106,7 +97,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({
             <Link
               href={detailsHref}
               prefetch={false}
-              className="inline-flex items-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-all duration-200 ease-spring active:scale-[0.97]"
+              className="inline-flex items-center gap-2 rounded-full glass-acrylic px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-[transform,background-color] duration-200 ease-spring active:scale-[0.97]"
             >
               <Info size={16} aria-hidden="true" />
               <span>Details</span>

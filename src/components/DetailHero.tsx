@@ -88,18 +88,18 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
 
   return (
     <div className="relative z-10 w-full min-h-svh flex items-center pt-32 pb-16 overflow-x-clip">
-      {/* Crisp Background Image — alpha-masked at bottom so it melts into page AmbientBackdrop with zero seam */}
+      {/* Crisp Background Image — pure-CSS clear → translucent → #030305 fade */}
       {backdropPath && (
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none hero-backdrop-mask">
+        <div className="absolute inset-x-0 top-0 -bottom-24 sm:-bottom-32 md:-bottom-40 z-0 overflow-hidden pointer-events-none">
           <img
             src={getBackdropUrl(backdropPath, 'w1280')}
             alt={title}
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-50 animate-ken-burns origin-center"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-50 transform-gpu animate-ken-burns origin-center"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-accent-red/12 via-bg-primary/65 to-bg-primary/85" />
-          <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/60 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(3,3,5,0.5)_0%,rgba(3,3,5,0.18)_22%,rgba(3,3,5,0.35)_52%,rgba(3,3,5,0.78)_78%,#030305_100%)]" />
+          <div className="absolute inset-0 bg-linear-to-r from-bg-primary/80 via-bg-primary/45 to-transparent" />
         </div>
       )}
 
@@ -187,29 +187,29 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             <div className="mt-8 mb-12 flex flex-wrap items-center justify-center gap-4 animate-slide-up opacity-0 md:justify-start" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
               {playUrl ? (
                 <Link href={playUrl} prefetch={false}>
-                  <div className="group flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-black transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:bg-zinc-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] active:scale-95">
+                  <div className="group flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-black transition-[transform,background-color,border-color,color] duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:bg-zinc-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] active:scale-95">
                     <span className="text-sm uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Play Now</span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-accent-red group-hover:text-white group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 transition-[transform,background-color,border-color,color] duration-300 group-hover:translate-x-1 group-hover:bg-accent-red group-hover:text-white group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]">
                       <Play fill="currentColor" size={18} className="ml-0.5" aria-hidden="true" />
                     </div>
                   </div>
                 </Link>
               ) : (
-                <button onClick={onPlay} className="group flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-black transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:bg-zinc-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] active:scale-95">
+                <button onClick={onPlay} className="group flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 font-bold text-black transition-[transform,background-color,border-color,color] duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:bg-zinc-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] active:scale-95">
                   <span className="text-sm uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Play Now</span>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-accent-red group-hover:text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 transition-[transform,background-color,border-color,color] duration-300 group-hover:translate-x-1 group-hover:bg-accent-red group-hover:text-white">
                     <Play fill="currentColor" size={18} className="ml-0.5" aria-hidden="true" />
                   </div>
                 </button>
               )}
-              <button onClick={handleListToggle} className={`group flex items-center gap-4 rounded-full py-2 pl-6 pr-2 font-bold transition-all duration-300 border active:scale-95 ${isSaved ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' : 'glass-acrylic text-white hover:bg-white/10 hover:border-white/20'}`} title={isSaved ? "Remove from List" : "Add to List"}>
+              <button onClick={handleListToggle} className={`group flex items-center gap-4 rounded-full py-2 pl-6 pr-2 font-bold transition-[transform,background-color,border-color,color] duration-300 border active:scale-95 ${isSaved ? 'bg-accent-green/10 border-accent-green/30 text-accent-green hover:bg-accent-green/20 hover:border-accent-green/50' : 'glass-acrylic text-white hover:bg-white/10 hover:border-white/20'}`} title={isSaved ? "Remove from List" : "Add to List"}>
                 <span className="text-sm uppercase tracking-wide transition-colors duration-300 group-hover:text-white">{isSaved ? 'Saved' : 'My List'}</span>
-                <div className={`flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/40' : 'bg-white/5 group-hover:bg-white/20'}`}>
+                <div className={`flex h-10 w-10 items-center justify-center rounded-full transition-[transform,background-color] duration-300 ${isSaved ? 'bg-accent-green/20 group-hover:bg-accent-green/40' : 'bg-white/5 group-hover:bg-white/20'}`}>
                   {isSaved ? <Check size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
                 </div>
               </button>
               {trailerKey && (
-                <button type="button" onClick={() => setIsTrailerOpen(true)} className="group flex items-center gap-4 rounded-full glass-acrylic py-2 pl-5 pr-2 text-white transition-all duration-300 hover:border-accent-red/60 hover:bg-white/10 active:scale-95">
+                <button type="button" onClick={() => setIsTrailerOpen(true)} className="group flex items-center gap-4 rounded-full glass-acrylic py-2 pl-5 pr-2 text-white transition-[transform,background-color,border-color,color] duration-300 hover:border-accent-red/60 hover:bg-white/10 active:scale-95">
                   <span className="text-sm font-bold uppercase tracking-wide transition-colors duration-300 group-hover:text-accent-red">Trailer</span>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 group-hover:bg-accent-red">
                     <Clapperboard size={17} aria-hidden="true" />
@@ -219,7 +219,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             </div>
 
             {availabilityNotice && (
-              <div className="mt-5 flex max-w-3xl items-start gap-3 border border-accent-red/40 bg-black/25 px-4 py-3 text-left text-sm text-zinc-300 backdrop-blur-sm">
+              <div className="mt-5 flex max-w-3xl items-start gap-3 border border-accent-red/40 bg-[#0a0a0f]/92 px-4 py-3 text-left text-sm text-zinc-300">
                 <span className="mt-0.5 shrink-0 text-accent-red" aria-hidden="true">!</span>
                 <p>
                   <strong className="font-semibold text-white">Digital release unconfirmed.</strong>{' '}
@@ -236,7 +236,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
 
       {trailerKey && isTrailerOpen && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-[10000] flex h-[100dvh] w-screen items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[10000] flex h-[100dvh] w-screen items-center justify-center bg-black/90 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={`${title} trailer`}

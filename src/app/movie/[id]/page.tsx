@@ -1,7 +1,6 @@
 import { getMovieDetails, getImageUrl, getTitleLogo } from '@/lib/tmdb';
 import { SITE_URL, serializeJsonLd } from '@/lib/seo';
 import { isMovieAvailableToStream } from '@/lib/tmdb-filter';
-import { AmbientBackdrop } from '@/components/AmbientBackdrop';
 import { DetailHero } from '@/components/DetailHero';
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
@@ -81,11 +80,6 @@ export default async function MoviePage(props: { params: Promise<{ id: string }>
 
   return (
     <div className="relative min-h-screen pb-12 overflow-x-clip bg-bg-primary animate-fade-in">
-      <AmbientBackdrop
-        backdropPath={movie.backdrop_path || movie.poster_path}
-        heightClassName="h-[155svh]"
-        intensity="hero"
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(movieJsonLd) }}

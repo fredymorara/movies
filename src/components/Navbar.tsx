@@ -155,9 +155,9 @@ const Navbar = () => {
 
   return (
     <>
-      <div className={`fixed top-0 w-full flex flex-col items-center transition-all duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-5 px-2 md:px-4' : 'pt-3 md:pt-5 px-4 bg-linear-to-b from-bg-primary/70 via-bg-primary/25 to-transparent'}`} style={{ zIndex: 9999 }}>
+      <div className={`fixed top-0 w-full flex flex-col items-center transition-[background-color,border-color,box-shadow] duration-300 pointer-events-none ${isScrolled ? 'pt-2 md:pt-5 px-2 md:px-4' : 'pt-3 md:pt-5 px-4 bg-linear-to-b from-bg-primary/70 via-bg-primary/25 to-transparent'}`} style={{ zIndex: 9999 }}>
         <nav 
-          className={`pointer-events-auto transition-all duration-300 w-full ${
+          className={`pointer-events-auto transition-[background-color,border-color,box-shadow] duration-300 w-full ${
             isScrolled || mobileSearchOpen
               ? 'glass-acrylic py-2 md:py-2.5 px-4 md:px-5 xl:px-6 lg:w-max rounded-full'
               : 'bg-transparent border border-transparent py-2.5 md:py-3 px-4 md:px-6 max-w-420 rounded-full'
@@ -184,7 +184,7 @@ const Navbar = () => {
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => handleNavClick(link.href, isExternal)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-4 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap rounded-full transition-all duration-300 ease-spring active:scale-95 ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-4 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap rounded-full transition-[background-color,color,transform] duration-300 ease-spring active:scale-95 ${
                       isActive || isPending ? 'bg-white/10 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -214,7 +214,7 @@ const Navbar = () => {
                     aria-haspopup="menu"
                     aria-label="User menu"
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="w-10 h-10 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center overflow-hidden hover:border-white/30 hover:scale-105 active:scale-95 transition-all shadow-inner"
+                    className="w-10 h-10 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center overflow-hidden hover:border-white/30 hover:scale-105 active:scale-95 transition-[background-color,color,transform] shadow-inner"
                   >
                     {user.avatarUrl ? (
                       <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
@@ -225,7 +225,7 @@ const Navbar = () => {
                 ) : (
                   <button
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="px-5 py-2 bg-accent-red hover:bg-accent-red/80 text-white text-sm font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(225,29,72,0.3)] whitespace-nowrap"
+                    className="px-5 py-2 bg-accent-red hover:bg-accent-red/80 text-white text-sm font-bold rounded-full hover:scale-105 active:scale-95 transition-[background-color,color,transform] shadow-[0_0_15px_rgba(225,29,72,0.3)] whitespace-nowrap"
                   >
                     Sign In
                   </button>
@@ -238,7 +238,7 @@ const Navbar = () => {
                     <div
                       role="menu"
                       aria-label="User account menu"
-                      className="absolute right-0 mt-3 w-64 rounded-2xl bg-[#0a0a10]/94 backdrop-blur-2xl backdrop-saturate-150 border border-white/12 shadow-[0_24px_64px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] p-2 z-50 animate-fade-in origin-top-right"
+                      className="absolute right-0 mt-3 w-64 rounded-2xl bg-[#0a0a10]/96 border border-white/12 shadow-[0_24px_64px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] p-2 z-50 animate-fade-in origin-top-right"
                     >
                       <div className="flex items-center gap-3 px-2.5 pt-2 pb-3 mb-1.5 border-b border-white/10">
                         <div className="w-10 h-10 rounded-full bg-bg-tertiary border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
@@ -258,7 +258,7 @@ const Navbar = () => {
                         <Link
                           href="/profile"
                           role="menuitem"
-                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/8 active:scale-[0.98] transition-all"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/8 active:scale-[0.98] transition-[background-color,color,transform]"
                           onClick={() => setUserMenuOpen(false)}
                         >
                           <Settings size={16} className="text-zinc-400" />
@@ -267,7 +267,7 @@ const Navbar = () => {
                         <Link
                           href="/profile?tab=watchlist"
                           role="menuitem"
-                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/8 active:scale-[0.98] transition-all"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/8 active:scale-[0.98] transition-[background-color,color,transform]"
                           onClick={() => setUserMenuOpen(false)}
                         >
                           <Bookmark size={16} className="text-zinc-400" />
@@ -280,7 +280,7 @@ const Navbar = () => {
                           type="button"
                           role="menuitem"
                           onClick={() => { logout(); setUserMenuOpen(false); }}
-                          className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-[0.98] transition-all"
+                          className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-[0.98] transition-[background-color,color,transform]"
                         >
                           <LogOut size={16} />
                           <span>Sign Out</span>
@@ -295,7 +295,7 @@ const Navbar = () => {
                 type="button"
                 aria-label="Toggle Search"
                 aria-expanded={mobileSearchOpen}
-                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all"
+                className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-[background-color,color,transform]"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setMobileSearchOpen((open) => !open);
@@ -311,7 +311,7 @@ const Navbar = () => {
                   aria-label="Open mobile menu"
                   aria-expanded={false}
                   aria-controls="mobile-menu-dialog"
-                  className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+                  className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 active:scale-95 transition-[background-color,color,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
                   onClick={() => {
                     setMobileSearchOpen(false);
                     setMobileMenuOpen(true);
@@ -366,7 +366,7 @@ const Navbar = () => {
               type="button"
               onClick={closeMenu}
               aria-label="Close mobile menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full text-white/70 transition-all hover:text-white hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-white/70 transition-[background-color,color,transform] hover:text-white hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
             >
               <X size={22} aria-hidden="true" />
             </button>
@@ -393,7 +393,7 @@ const Navbar = () => {
                       handleNavClick(link.href, isExternal);
                       closeMenu();
                     }}
-                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-4 text-2xl font-outfit font-semibold tracking-tight transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light ${
+                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-4 text-2xl font-outfit font-semibold tracking-tight transition-[background-color,color,transform] duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light ${
                       isActive || isPending ? 'text-white' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -433,7 +433,7 @@ const Navbar = () => {
                   <Link
                     href="/profile"
                     onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/6 active:scale-95 transition-all"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/6 active:scale-95 transition-[background-color,color,transform]"
                   >
                     <Settings size={16} className="text-zinc-400" aria-hidden="true" />
                     <span>Account Settings</span>
@@ -441,7 +441,7 @@ const Navbar = () => {
                   <Link
                     href="/profile?tab=watchlist"
                     onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/6 active:scale-95 transition-all"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/6 active:scale-95 transition-[background-color,color,transform]"
                   >
                     <Bookmark size={16} className="text-zinc-400" aria-hidden="true" />
                     <span>My Watchlist</span>
@@ -449,7 +449,7 @@ const Navbar = () => {
                   <button
                     type="button"
                     onClick={() => { logout(); closeMenu(); }}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-95 transition-all"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-accent-red-light hover:text-white hover:bg-accent-red/15 active:scale-95 transition-[background-color,color,transform]"
                   >
                     <LogOut size={16} aria-hidden="true" />
                     <span>Sign Out</span>
@@ -460,7 +460,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => { closeMenu(); setIsAuthModalOpen(true); }}
-                className="min-h-11 rounded-full bg-accent-red hover:bg-accent-red-light px-8 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(225,29,72,0.35)] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
+                className="min-h-11 rounded-full bg-accent-red hover:bg-accent-red-light px-8 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(225,29,72,0.35)] active:scale-95 transition-[background-color,color,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red-light"
               >
                 Sign In
               </button>

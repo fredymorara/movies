@@ -9,7 +9,6 @@ import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
 import { ServerSelector } from '@/components/VideoPlayer';
-import { AmbientBackdrop } from '@/components/AmbientBackdrop';
 import { TitleLogo } from '@/components/TitleLogo';
 import { availableAdapters, type PlayerAdapter } from '@/lib/player-adapters';
 import { getBackdropUrl, getImageUrl } from '@/lib/tmdb';
@@ -49,23 +48,18 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
 
   return (
     <div className="relative min-h-screen pb-12 bg-bg-primary overflow-x-clip animate-fade-in">
-      <AmbientBackdrop
-        backdropPath={backdropSource}
-        heightClassName="h-[145svh]"
-        intensity="section"
-      />
       {backdropSource && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[88svh] overflow-hidden hero-backdrop-mask z-0"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[70svh] overflow-hidden z-0"
         >
           <img
             src={getBackdropUrl(backdropSource, 'w1280')}
             alt=""
             decoding="async"
-            className="w-full h-full object-cover object-center opacity-25 md:opacity-30 scale-105"
+            className="w-full h-full object-cover object-center opacity-25 md:opacity-30 scale-105 transform-gpu"
           />
-          <div className="absolute inset-0 bg-linear-to-b from-bg-primary/55 via-bg-primary/40 to-transparent" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(3,3,5,0.55)_0%,rgba(3,3,5,0.45)_38%,rgba(3,3,5,0.82)_72%,#030305_100%)]" />
         </div>
       )}
 

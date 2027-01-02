@@ -40,7 +40,7 @@ export const CategoryTile: React.FC<CategoryTileProps> = ({
     <Link
       href={href}
       prefetch={false}
-      className={`group relative block w-full aspect-video rounded-xl overflow-hidden bg-surface-1 border border-white/10 ${hoverBorderClass} md:hover:-translate-y-1 transition-all duration-200 ease-spring active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 ${focusRingClass} [contain:layout_style_paint]`}
+      className={`group relative block w-full aspect-video rounded-xl overflow-hidden bg-surface-1 border border-white/10 ${hoverBorderClass} md:hover:-translate-y-1 transition-[transform,border-color] duration-200 ease-spring active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 ${focusRingClass} [contain:layout_style_paint]`}
     >
       {backdropPath ? (
         <img
@@ -48,7 +48,7 @@ export const CategoryTile: React.FC<CategoryTileProps> = ({
           alt={title}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500 ease-spring"
+          className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:opacity-90 group-hover:scale-105 transform-gpu transition-[transform,opacity] duration-500 ease-spring"
         />
       ) : (
         <div

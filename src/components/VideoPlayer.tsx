@@ -47,7 +47,7 @@ export const ServerSelector: React.FC<ServerSelectorProps> = ({
             type="button"
             aria-pressed={isActive}
             onClick={() => onSelectAdapter(adapter)}
-            className={`group w-full flex items-center justify-center gap-2 rounded-xl border px-2.5 py-2.5 text-xs sm:text-sm font-bold font-outfit transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
+            className={`group w-full flex items-center justify-center gap-2 rounded-xl border px-2.5 py-2.5 text-xs sm:text-sm font-bold font-outfit transition-[transform,background-color,border-color,color] duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-red ${
               isActive
                 ? "bg-accent-red/15 border-accent-red text-white shadow-[0_0_16px_rgba(225,29,72,0.22)]"
                 : "bg-white/[0.04] border-white/10 text-zinc-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
@@ -204,7 +204,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               aria-label={`Play ${title || (mediaType === "movie" ? "Movie" : "Episode")}`}
               className="w-20 h-20 rounded-full flex items-center justify-center mb-5 group/btn relative focus:outline-none active:scale-95 transition-transform duration-200"
             >
-              <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-bg-secondary/85 backdrop-blur-md border border-white/20 text-white transition-all duration-300 group-hover/btn:bg-accent-red group-hover/btn:border-accent-red group-hover/btn:scale-110 shadow-[0_8px_28px_rgba(225,29,72,0.35)]">
+              <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-bg-secondary/95 border border-white/20 text-white transition-[transform,background-color,border-color,color] duration-300 group-hover/btn:bg-accent-red group-hover/btn:border-accent-red group-hover/btn:scale-110 shadow-[0_8px_28px_rgba(225,29,72,0.35)]">
                 <Play className="w-8 h-8 ml-1 fill-current" />
               </div>
             </button>

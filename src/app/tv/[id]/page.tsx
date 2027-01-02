@@ -1,6 +1,5 @@
 import { getTVDetails, getImageUrl, getTitleLogo } from '@/lib/tmdb';
 import { SITE_URL, serializeJsonLd } from '@/lib/seo';
-import { AmbientBackdrop } from '@/components/AmbientBackdrop';
 import { DetailHero } from '@/components/DetailHero';
 import { CastCarousel } from '@/components/CastCarousel';
 import { ContentRow } from '@/components/ContentRow';
@@ -78,11 +77,6 @@ export default async function TVPage(props: { params: Promise<{ id: string }> })
 
   return (
     <div className="relative min-h-screen pb-12 overflow-x-clip bg-bg-primary animate-fade-in">
-      <AmbientBackdrop
-        backdropPath={tvShow.backdrop_path || tvShow.poster_path}
-        heightClassName="h-[155svh]"
-        intensity="hero"
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(tvJsonLd) }}

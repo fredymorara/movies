@@ -268,7 +268,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({
           onClick={() => scroll('left')}
           disabled={!showLeftArrow}
           aria-label={`Scroll ${title} left`}
-          className={`hidden md:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center glass-acrylic text-white transition-all duration-200 ease-spring active:scale-95 ${
+          className={`hidden md:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center glass-acrylic text-white transition-[opacity,transform,border-color,color] duration-200 ease-spring active:scale-95 ${
             showLeftArrow
               ? 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 hover:border-accent-red/50 hover:text-accent-red-light cursor-pointer'
               : 'opacity-0 pointer-events-none'
@@ -288,7 +288,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onClickCapture={handleClickCapture}
-          className={`flex overflow-x-auto overscroll-x-contain will-change-scroll gap-3 sm:gap-3.5 md:gap-4 2xl:gap-5 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20 pb-4 pt-2 no-scrollbar ${
+          className={`flex overflow-x-auto overscroll-x-contain gap-3 sm:gap-3.5 md:gap-4 2xl:gap-5 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20 pb-4 pt-2 no-scrollbar ${
             isDragging ? 'cursor-grabbing select-none [&>*]:pointer-events-none' : 'md:cursor-grab'
           }`}
         >
@@ -300,7 +300,7 @@ export const ContentRow: React.FC<ContentRowProps> = ({
           onClick={() => scroll('right')}
           disabled={!showRightArrow}
           aria-label={`Scroll ${title} right`}
-          className={`hidden md:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center glass-acrylic text-white transition-all duration-200 ease-spring active:scale-95 ${
+          className={`hidden md:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center glass-acrylic text-white transition-[opacity,transform,border-color,color] duration-200 ease-spring active:scale-95 ${
             showRightArrow
               ? 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 hover:border-accent-red/50 hover:text-accent-red-light cursor-pointer'
               : 'opacity-0 pointer-events-none'

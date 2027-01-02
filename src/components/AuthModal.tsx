@@ -109,7 +109,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-100 flex items-center justify-center bg-black/80 backdrop-blur-sm animate-fade-in p-4"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-black/85 animate-fade-in p-4"
       onClick={onClose}
     >
       <div
