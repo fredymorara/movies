@@ -10,6 +10,7 @@ import { ContentRow } from '@/components/ContentRow';
 import { MediaCard } from '@/components/MediaCard';
 import { ServerSelector } from '@/components/VideoPlayer';
 import { TitleLogo } from '@/components/TitleLogo';
+import { useStreamQuality } from '@/hooks/useStreamQuality';
 import { availableAdapters, type PlayerAdapter } from '@/lib/player-adapters';
 import { getBackdropUrl, getImageUrl } from '@/lib/tmdb';
 import type { MediaItem, MovieDetails } from '@/lib/tmdb-types';
@@ -34,6 +35,12 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
   );
   const [isPlaying, setIsPlaying] = useState(false);
   const [streamError, setStreamError] = useState<string | null>(null);
+  const {
+    preference: qualityPreference,
+    setPreference: setQualityPreference,
+    effectiveQuality,
+    profile: streamProfile,
+  } = useStreamQuality();
 
   const handleSelectAdapter = (adapter: PlayerAdapter) => {
     setSelectedAdapter(adapter);
@@ -93,6 +100,7 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
               hideServerSelector
               onStreamError={setStreamError}
               onPlayStateChange={setIsPlaying}
+              quality={effectiveQuality}
             />
             {!isAvailable && (
               <div className="mt-2.5 mx-3 sm:mx-0 flex items-center gap-2 rounded-lg border border-amber-500/25 bg-amber-500/8 px-3 py-2 text-xs text-zinc-300">
@@ -179,6 +187,10 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
               onSelectAdapter={handleSelectAdapter}
               streamError={streamError}
               isPlaying={isPlaying}
+              qualityPreference={qualityPreference}
+              onQualityPreferenceChange={setQualityPreference}
+              effectiveQuality={effectiveQuality}
+              streamProfile={streamProfile}
             />
           </div>
         </div>

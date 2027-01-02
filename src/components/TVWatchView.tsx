@@ -16,6 +16,7 @@ import { MediaCard } from '@/components/MediaCard';
 import { SkeletonEpisode, SkeletonWatchTV } from '@/components/SkeletonLoader';
 import { ServerSelector } from '@/components/VideoPlayer';
 import { TitleLogo } from '@/components/TitleLogo';
+import { useStreamQuality } from '@/hooks/useStreamQuality';
 import { availableAdapters, type PlayerAdapter } from '@/lib/player-adapters';
 import { getBackdropUrl, getImageUrl } from '@/lib/tmdb';
 import type { MediaItem, TVShowDetails } from '@/lib/tmdb-types';
@@ -49,6 +50,12 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
   );
   const [isPlaying, setIsPlaying] = useState(false);
   const [streamError, setStreamError] = useState<string | null>(null);
+  const {
+    preference: qualityPreference,
+    setPreference: setQualityPreference,
+    effectiveQuality,
+    profile: streamProfile,
+  } = useStreamQuality();
 
   const firstAvailableSeason =
     tvShow.seasons?.find((season) => season.season_number > 0) || tvShow.seasons?.[0];
@@ -140,6 +147,7 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
                 hideServerSelector
                 onStreamError={setStreamError}
                 onPlayStateChange={setIsPlaying}
+                quality={effectiveQuality}
               />
             </div>
 
@@ -279,6 +287,10 @@ function TVWatchContent({ tvShow, logoPath }: TVWatchViewProps) {
                 onSelectAdapter={handleSelectAdapter}
                 streamError={streamError}
                 isPlaying={isPlaying}
+                qualityPreference={qualityPreference}
+                onQualityPreferenceChange={setQualityPreference}
+                effectiveQuality={effectiveQuality}
+                streamProfile={streamProfile}
               />
             </div>
           </div>

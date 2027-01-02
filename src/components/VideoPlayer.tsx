@@ -7,7 +7,22 @@ import { availableAdapters, type PlayerAdapter } from "@/lib/player-adapters";
 import { getBackdropUrl } from "@/lib/tmdb";
 import { NextEpisodeNotice } from "@/components/NextEpisodeNotice";
 import { TitleLogo } from "@/components/TitleLogo";
+import {
+  QUALITY_OPTIONS,
+  formatQualityLabel,
+  type DeviceStreamProfile,
+  type QualityPreference,
+  type StreamQuality,
+} from "@/lib/stream-optimizer";
 import type { NextEpisode } from "@/lib/tmdb-types";
+
+const CAP_REASON_LABELS: Record<DeviceStreamProfile["capReason"], string> = {
+  "data-saver": "Data Saver",
+  network: "network",
+  device: "device",
+  display: "screen",
+  optimal: "optimal",
+};
 
 interface ServerSelectorProps {
   adapters?: PlayerAdapter[];
@@ -15,6 +30,10 @@ interface ServerSelectorProps {
   onSelectAdapter: (adapter: PlayerAdapter) => void;
   streamError?: string | null;
   isPlaying?: boolean;
+  qualityPreference?: QualityPreference;
+  onQualityPreferenceChange?: (pref: QualityPreference) => void;
+  effectiveQuality?: StreamQuality;
+  streamProfile?: DeviceStreamProfile | null;
 }
 
 export const ServerSelector: React.FC<ServerSelectorProps> = ({
@@ -23,53 +42,113 @@ export const ServerSelector: React.FC<ServerSelectorProps> = ({
   onSelectAdapter,
   streamError,
   isPlaying,
-}) => (
-  <section className="border-t border-white/8 pt-4 space-y-3">
-    <div className="flex items-center justify-between gap-2">
-      <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-accent-red" aria-hidden="true" />
-        <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
-          Servers
+  qualityPreference = "auto",
+  onQualityPreferenceChange,
+  effectiveQuality = "1080",
+  streamProfile,
+}) => {
+  const showQualityControls =
+    selectedAdapter.name === "cinesrc" && Boolean(onQualityPreferenceChange);
+  const fallbackAdapter = adapters[1];
+  const qualityStatus =
+    qualityPreference === "auto"
+      ? `Auto · ${formatQualityLabel(effectiveQuality)}${
+          streamProfile && streamProfile.capReason !== "optimal"
+            ? ` (${CAP_REASON_LABELS[streamProfile.capReason]})`
+            : ""
+        }`
+      : `Manual · ${formatQualityLabel(effectiveQuality)}`;
+
+  return (
+    <section className="border-t border-white/8 pt-4 space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent-red" aria-hidden="true" />
+          <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+            Servers
+          </span>
+        </div>
+        <span className="text-[11px] text-zinc-500">
+          {isPlaying ? "Switch if stream fails" : `${adapters.length} sources`}
         </span>
       </div>
-      <span className="text-[11px] text-zinc-500">
-        {isPlaying ? 'Switch if stream fails' : `${adapters.length} sources`}
-      </span>
-    </div>
 
-    <div className="flex flex-wrap gap-1.5">
-      {adapters.map((adapter, index) => {
-        const isActive = selectedAdapter.name === adapter.name;
-        const display = adapter.displayName || `Server ${index + 1}`;
-        return (
-          <button
-            key={adapter.name}
-            type="button"
-            aria-pressed={isActive}
-            onClick={() => onSelectAdapter(adapter)}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold font-outfit transition-[transform,background-color,border-color,color] duration-150 active:scale-95 ${
-              isActive
-                ? "bg-accent-red border-accent-red text-white shadow-[0_0_16px_rgba(225,29,72,0.28)]"
-                : "bg-white/[0.04] border-white/10 text-zinc-300 hover:bg-white/[0.09] hover:border-white/20 hover:text-white"
-            }`}
-          >
-            {isActive && (
-              <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" aria-hidden="true" />
-            )}
-            <span>{display}</span>
-          </button>
-        );
-      })}
-    </div>
-
-    {streamError && (
-      <div className="flex items-center gap-2 rounded-lg border border-accent-red/30 bg-accent-red/10 px-3 py-2 text-xs text-zinc-200 animate-fade-in">
-        <AlertCircle className="w-4 h-4 text-accent-red shrink-0" />
-        <span>{streamError}</span>
+      <div className="flex flex-wrap gap-1.5">
+        {adapters.map((adapter, index) => {
+          const isActive = selectedAdapter.name === adapter.name;
+          const display = adapter.displayName || `Server ${index + 1}`;
+          return (
+            <button
+              key={adapter.name}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => onSelectAdapter(adapter)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold font-outfit transition-[transform,background-color,border-color,color] duration-150 active:scale-95 ${
+                isActive
+                  ? "bg-accent-red border-accent-red text-white shadow-[0_0_16px_rgba(225,29,72,0.28)]"
+                  : "bg-white/[0.04] border-white/10 text-zinc-300 hover:bg-white/[0.09] hover:border-white/20 hover:text-white"
+              }`}
+            >
+              {isActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" aria-hidden="true" />
+              )}
+              <span>{display}</span>
+            </button>
+          );
+        })}
       </div>
-    )}
-  </section>
-);
+
+      {showQualityControls && onQualityPreferenceChange && (
+        <div className="border-t border-white/6 pt-3 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+              Quality
+            </span>
+            <span className="text-[11px] text-zinc-500">{qualityStatus}</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {QUALITY_OPTIONS.map((option) => {
+              const isSelected = qualityPreference === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => onQualityPreferenceChange(option.value)}
+                  className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold font-outfit transition-[transform,background-color,border-color,color] duration-150 active:scale-95 ${
+                    isSelected
+                      ? "bg-white/14 border-white/30 text-white"
+                      : "bg-white/[0.03] border-white/8 text-zinc-400 hover:bg-white/[0.08] hover:border-white/15 hover:text-zinc-200"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {streamError && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-accent-red/30 bg-accent-red/10 px-3 py-2 text-xs text-zinc-200 animate-fade-in">
+          <div className="flex items-center gap-2 min-w-0">
+            <AlertCircle className="w-4 h-4 text-accent-red shrink-0" />
+            <span>{streamError}</span>
+          </div>
+          {selectedAdapter.name === "cinesrc" && fallbackAdapter && (
+            <button
+              type="button"
+              onClick={() => onSelectAdapter(fallbackAdapter)}
+              className="shrink-0 rounded-full border border-accent-red/40 bg-accent-red/20 px-2.5 py-1 text-[11px] font-semibold text-white transition-[transform,background-color] duration-150 hover:bg-accent-red active:scale-95"
+            >
+              Try {fallbackAdapter.displayName}
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  );
+};
 
 interface VideoPlayerProps {
   mediaType: "movie" | "tv";
@@ -86,6 +165,7 @@ interface VideoPlayerProps {
   hideServerSelector?: boolean;
   onStreamError?: (message: string | null) => void;
   onPlayStateChange?: (isPlaying: boolean) => void;
+  quality?: StreamQuality;
 }
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
@@ -103,6 +183,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   hideServerSelector = false,
   onStreamError,
   onPlayStateChange,
+  quality,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [internalAdapter, setInternalAdapter] = useState<PlayerAdapter>(
@@ -123,8 +204,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       episode,
       autoPlay: true,
       autoSkip: true,
+      quality,
+      prioritizeServer: true,
     });
-  }, [activeAdapter, mediaType, tmdbId, season, episode]);
+  }, [activeAdapter, mediaType, tmdbId, season, episode, quality]);
 
   const streamError =
     streamErrorState?.url === embedUrl ? streamErrorState.message : null;

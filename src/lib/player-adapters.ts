@@ -1,3 +1,5 @@
+import type { StreamQuality } from './stream-optimizer';
+
 type EmbedParams = {
   mediaType: 'movie' | 'tv';
   tmdbId: number;
@@ -5,6 +7,8 @@ type EmbedParams = {
   episode?: number;
   autoPlay?: boolean;
   autoSkip?: boolean;
+  quality?: StreamQuality;
+  prioritizeServer?: boolean;
 };
 
 export interface PlayerAdapter {
@@ -33,11 +37,28 @@ const getMediaPath = ({
 const cinesrcAdapter: PlayerAdapter = {
   name: 'cinesrc',
   displayName: 'Nebula',
-  getEmbedUrl: ({ mediaType, tmdbId, season, episode, autoPlay, autoSkip }) => {
+  getEmbedUrl: ({
+    mediaType,
+    tmdbId,
+    season,
+    episode,
+    autoPlay,
+    autoSkip,
+    quality,
+    prioritizeServer,
+  }) => {
     const params = new URLSearchParams({
       color: '#E11D48',
       autoplay: autoPlay === false ? 'false' : 'true',
     });
+
+    if (quality) {
+      params.set('quality', quality);
+    }
+
+    if (prioritizeServer !== false) {
+      params.set('prioritize', 'true');
+    }
 
     if (mediaType === 'tv') {
       params.set('s', String(season ?? 1));
