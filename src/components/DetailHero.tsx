@@ -87,7 +87,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
   };
 
   return (
-    <div className="relative z-10 w-full min-h-0 md:min-h-svh flex items-start md:items-center pt-20 pb-8 md:pt-32 md:pb-16 overflow-x-clip">
+    <div className="relative z-10 w-full min-h-0 md:min-h-[76svh] xl:min-h-[82svh] 2xl:max-h-[1080px] flex items-start md:items-center pt-20 pb-8 md:pt-32 md:pb-16 2xl:pt-40 2xl:pb-24 overflow-x-clip">
       {/* Crisp Background Image — pure-CSS clear → translucent → #030305 fade */}
       {backdropPath && (
         <div className="absolute inset-x-0 top-0 -bottom-24 sm:-bottom-32 md:-bottom-40 z-0 overflow-hidden pointer-events-none">
@@ -104,11 +104,11 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
       )}
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-        <div className="flex flex-col md:flex-row gap-6 md:gap-10 lg:gap-16 items-stretch md:items-start">
+      <div className="relative z-10 w-full max-w-[1680px] 2xl:max-w-[1960px] min-[2200px]:max-w-[2240px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20">
+        <div className="flex flex-col md:flex-row gap-6 md:gap-10 lg:gap-14 2xl:gap-20 items-stretch md:items-start">
           
           {/* Desktop Poster Image */}
-          <div className="shrink-0 w-50 md:w-70 perspective-1000 hidden md:block animate-slide-up opacity-0" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
+          <div className="shrink-0 w-50 md:w-64 lg:w-72 xl:w-80 2xl:w-96 perspective-1000 hidden md:block animate-slide-up opacity-0" style={{ animationDelay: '100ms', animationFillMode: 'both' }}>
             <div className="relative w-full rounded-lg overflow-hidden bg-bg-secondary border border-white/10 hover:border-accent-red shadow-2xl hover-3d-lift group" style={{ aspectRatio: '2/3' }}>
               {posterPath ? (
                 <img
@@ -129,7 +129,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
           </div>
 
           {/* Details */}
-          <div className="flex flex-col flex-1 max-w-3xl text-left pt-2 md:pt-6">
+          <div className="flex flex-col flex-1 max-w-3xl 2xl:max-w-4xl min-[2200px]:max-w-5xl text-left pt-2 md:pt-6">
             {/* Mobile Compact Poster + Single h1 Title/Meta Row */}
             <div className="order-1 flex items-end md:block gap-4 mb-4 md:mb-0">
               <div className="md:hidden shrink-0 w-24 aspect-2/3 rounded-lg overflow-hidden bg-bg-secondary border border-white/10 shadow-xl relative">
@@ -154,8 +154,8 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                     title={title}
                     as="h1"
                     priority
-                    imgClassName="max-h-14 sm:max-h-20 md:max-h-28 lg:max-h-32 w-auto max-w-full md:max-w-[85%] object-contain object-left drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)]"
-                    textClassName="font-outfit text-2xl sm:text-4xl md:text-6xl lg:text-[4rem] font-black text-white tracking-[-0.03em] leading-[1.06] drop-shadow-2xl"
+                    imgClassName="max-h-14 sm:max-h-20 md:max-h-28 lg:max-h-32 2xl:max-h-40 w-auto max-w-full md:max-w-[85%] object-contain object-left drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)]"
+                    textClassName="font-outfit text-2xl sm:text-4xl md:text-6xl lg:text-[4rem] 2xl:text-[4.5rem] font-black text-white tracking-[-0.03em] leading-[1.06] drop-shadow-2xl"
                   />
                 </div>
 
@@ -171,7 +171,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
                     </div>
                   )}
 
-                  <div className="flex flex-col md:flex-row gap-1.5 md:gap-5 text-xs md:text-sm font-medium">
+                  <div className="flex flex-col md:flex-row gap-1.5 md:gap-5 text-xs md:text-sm 2xl:text-base font-medium">
                     <div className="flex flex-wrap items-center gap-2 md:gap-3 text-zinc-300">
                       <span className="px-2 py-0.5 bg-bg-primary/80 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium text-white/80 border border-white/10">
                         {mediaType}
@@ -200,7 +200,7 @@ export const DetailHero: React.FC<DetailHeroProps> = ({
             {/* Overview (below actions on mobile, above actions on desktop) */}
             <div className="order-3 md:order-2 mb-4 animate-slide-up opacity-0" style={{ animationDelay: '280ms', animationFillMode: 'both' }}>
               <h3 className="text-base md:text-lg font-bold text-white mb-2 md:mb-3 tracking-wide">Overview</h3>
-              <p className="text-zinc-300 md:text-zinc-400 leading-relaxed md:leading-normal text-sm md:text-base font-normal md:font-medium max-w-3xl">
+              <p className="text-zinc-300 md:text-zinc-400 leading-relaxed md:leading-normal text-sm md:text-base 2xl:text-lg 2xl:leading-relaxed font-normal md:font-medium max-w-3xl 2xl:max-w-4xl">
                 {overview || "No overview available."}
               </p>
             </div>

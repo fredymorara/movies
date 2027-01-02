@@ -102,7 +102,7 @@ export default async function MoviePage(props: { params: Promise<{ id: string }>
         availabilityNotice={!isAvailable}
       />
 
-      <div className="relative z-10 max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">
+      <div className="relative z-10 max-w-[1680px] 2xl:max-w-[1960px] min-[2200px]:max-w-[2240px] mx-auto mt-6 md:mt-10 flex flex-col gap-10 2xl:gap-14">
         {movie.credits?.cast && movie.credits.cast.length > 0 && (
           <CastCarousel
             cast={movie.credits.cast.slice(0, 20).map(({ id, name, character, profile_path }) => ({

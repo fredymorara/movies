@@ -1,10 +1,10 @@
 export default function Loading() {
   return (
     <div
-      className="min-h-screen bg-bg-primary px-4 pb-20 pt-24 sm:px-6 md:px-10 md:pt-28 lg:px-14"
+      className="min-h-screen bg-bg-primary px-4 pb-16 pt-20 sm:px-6 md:px-10 md:pb-20 md:pt-28 lg:px-14"
       aria-hidden="true"
     >
-      <div className="mx-auto max-w-360 space-y-9">
+      <div className="mx-auto max-w-360 space-y-6 md:space-y-9">
         <div className="space-y-2">
           <div className="h-8 w-56 rounded-lg skeleton-shimmer md:h-9 md:w-64" />
           <div className="h-4 w-72 rounded skeleton-shimmer" />

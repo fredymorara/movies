@@ -24,20 +24,20 @@ export const ServerSelector: React.FC<ServerSelectorProps> = ({
   streamError,
   isPlaying,
 }) => (
-  <section className="border-t border-white/8 pt-4 md:border-t-0 md:rounded-2xl md:glass-acrylic md:p-5">
-    <div className="flex items-center justify-between gap-2 mb-3.5">
+  <section className="border-t border-white/8 pt-4 space-y-3">
+    <div className="flex items-center justify-between gap-2">
       <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-accent-red" />
+        <span className="w-1.5 h-1.5 rounded-full bg-accent-red" aria-hidden="true" />
         <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
           Servers
         </span>
       </div>
-      <span className="rounded-full border border-accent-red/30 bg-accent-red/10 px-2.5 py-0.5 text-[11px] font-bold text-accent-red-light">
-        {selectedAdapter.displayName}
+      <span className="text-[11px] text-zinc-500">
+        {isPlaying ? 'Switch if stream fails' : `${adapters.length} sources`}
       </span>
     </div>
 
-    <div className="grid grid-cols-3 gap-2">
+    <div className="flex flex-wrap gap-1.5">
       {adapters.map((adapter, index) => {
         const isActive = selectedAdapter.name === adapter.name;
         const display = adapter.displayName || `Server ${index + 1}`;
@@ -47,37 +47,26 @@ export const ServerSelector: React.FC<ServerSelectorProps> = ({
             type="button"
             aria-pressed={isActive}
             onClick={() => onSelectAdapter(adapter)}
-            className={`group w-full flex items-center justify-center gap-2 rounded-xl border px-2.5 py-2.5 text-xs sm:text-sm font-bold font-outfit transition-[transform,background-color,border-color,color] duration-200 active:scale-[0.97] ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold font-outfit transition-[transform,background-color,border-color,color] duration-150 active:scale-95 ${
               isActive
-                ? "bg-accent-red/15 border-accent-red text-white shadow-[0_0_16px_rgba(225,29,72,0.22)]"
-                : "bg-white/[0.04] border-white/10 text-zinc-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                ? "bg-accent-red border-accent-red text-white shadow-[0_0_16px_rgba(225,29,72,0.28)]"
+                : "bg-white/[0.04] border-white/10 text-zinc-300 hover:bg-white/[0.09] hover:border-white/20 hover:text-white"
             }`}
           >
-            <span className="truncate">{display}</span>
-            <span
-              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                isActive
-                  ? "bg-accent-red shadow-[0_0_8px_rgba(225,29,72,0.9)]"
-                  : "bg-zinc-600 group-hover:bg-zinc-400 transition-colors"
-              }`}
-            />
+            {isActive && (
+              <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" aria-hidden="true" />
+            )}
+            <span>{display}</span>
           </button>
         );
       })}
     </div>
 
     {streamError && (
-      <div className="mt-3 flex items-center gap-2 rounded-xl border border-accent-red/30 bg-accent-red/10 px-3.5 py-2 text-xs text-zinc-200 animate-fade-in">
+      <div className="flex items-center gap-2 rounded-lg border border-accent-red/30 bg-accent-red/10 px-3 py-2 text-xs text-zinc-200 animate-fade-in">
         <AlertCircle className="w-4 h-4 text-accent-red shrink-0" />
         <span>{streamError}</span>
       </div>
-    )}
-
-    {isPlaying && (
-      <p className="mt-3 text-[11px] text-zinc-500 flex items-center gap-1.5">
-        <span className="inline-block w-1 h-1 rounded-full bg-zinc-600" />
-        Stream not loading? Switch servers above.
-      </p>
     )}
   </section>
 );

@@ -10,15 +10,33 @@ import { WatchlistGrid } from '@/components/WatchlistGrid';
 
 function ProfileSkeleton() {
   return (
-    <div className="relative min-h-screen bg-bg-primary pt-24 pb-16 overflow-x-clip" aria-hidden="true">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-8">
+    <div className="relative min-h-screen bg-bg-primary pt-20 md:pt-24 pb-16 overflow-x-clip" aria-hidden="true">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 space-y-6 lg:space-y-8">
         <div className="space-y-2.5">
-          <div className="h-10 w-56 rounded-xl skeleton-shimmer" />
+          <div className="h-9 sm:h-10 w-56 rounded-xl skeleton-shimmer" />
           <div className="h-4 w-80 max-w-full rounded skeleton-shimmer" />
         </div>
 
+        {/* Mobile / Tablet Compact Identity + Segmented Switcher Skeleton */}
+        <div className="lg:hidden space-y-4">
+          <div className="glass-acrylic rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-12 h-12 rounded-full skeleton-shimmer shrink-0" />
+              <div className="space-y-1.5">
+                <div className="h-4 w-28 rounded skeleton-shimmer" />
+                <div className="h-3 w-40 rounded skeleton-shimmer" />
+              </div>
+            </div>
+            <div className="h-9 w-24 rounded-xl skeleton-shimmer shrink-0" />
+          </div>
+          <div className="glass-acrylic rounded-2xl p-1.5 grid grid-cols-2 gap-1.5">
+            <div className="h-10 rounded-xl skeleton-shimmer" />
+            <div className="h-10 rounded-xl skeleton-shimmer" />
+          </div>
+        </div>
+
         <div className="flex flex-col lg:flex-row gap-6 xl:gap-8 items-start">
-          <div className="w-full lg:w-72 xl:w-80 shrink-0 space-y-4">
+          <div className="hidden lg:block w-72 xl:w-80 shrink-0 space-y-4">
             <div className="glass-acrylic rounded-2xl p-6 flex flex-col items-center gap-3">
               <div className="w-24 h-24 rounded-full skeleton-shimmer" />
               <div className="h-5 w-32 rounded skeleton-shimmer" />
@@ -31,7 +49,7 @@ function ProfileSkeleton() {
           </div>
 
           <div className="flex-1 min-w-0 w-full">
-            <div className="glass-acrylic rounded-2xl p-5 sm:p-8 lg:p-10 min-h-[540px] space-y-6">
+            <div className="glass-acrylic rounded-2xl p-4 sm:p-8 lg:p-10 min-h-0 lg:min-h-[540px] space-y-6">
               <div className="h-7 w-48 rounded-lg skeleton-shimmer" />
               <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
                 <div className="xl:col-span-7 h-72 rounded-2xl skeleton-shimmer" />

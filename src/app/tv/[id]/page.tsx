@@ -98,7 +98,7 @@ export default async function TVPage(props: { params: Promise<{ id: string }> })
         nextEpisode={tvShow.next_episode_to_air}
       />
 
-      <div className="relative z-10 max-w-350 mx-auto mt-8 px-4 md:px-8 flex flex-col gap-12">
+      <div className="relative z-10 max-w-[1680px] 2xl:max-w-[1960px] min-[2200px]:max-w-[2240px] mx-auto mt-6 md:mt-10 flex flex-col gap-10 2xl:gap-14">
         {tvShow.credits?.cast && tvShow.credits.cast.length > 0 && (
           <CastCarousel
             cast={tvShow.credits.cast.slice(0, 20).map(({ id, name, character, profile_path }) => ({

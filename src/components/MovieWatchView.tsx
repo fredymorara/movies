@@ -65,7 +65,7 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
 
       <div className="relative z-10">
         {/* Theater Mode Top Bar */}
-        <div className="pt-16 sm:pt-24 pb-2.5 sm:pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 max-w-[1680px] mx-auto w-full flex items-center">
+        <div className="pt-16 sm:pt-24 pb-2.5 sm:pb-4 px-3 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 max-w-[1680px] 2xl:max-w-[1960px] min-[2200px]:max-w-[2280px] mx-auto w-full flex items-center">
           <Link
             href={`/movie/${movie.id}`}
             className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
@@ -77,10 +77,10 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
           </Link>
         </div>
 
-        <div className="max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 space-y-8">
-        {/* Cinema Stage: Mobile puts Title & Synopsis first, then edge-to-edge Player, then Servers */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 xl:gap-8 items-start">
-          <div className="order-2 md:order-1 xl:order-none md:col-span-12 xl:col-span-8 xl:row-span-2 -mx-3 sm:mx-0">
+        <div className="max-w-[1680px] 2xl:max-w-[1960px] min-[2200px]:max-w-[2280px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 space-y-8 2xl:space-y-12">
+        {/* Cinema Stage: On-page editorial layout (Title & Synopsis above Servers on all screens) */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 2xl:gap-10 items-start">
+          <div className="order-2 xl:order-none xl:col-span-8 xl:col-start-1 xl:row-start-1 xl:row-span-2 -mx-3 sm:mx-0">
             <VideoPlayer
               mediaType="movie"
               tmdbId={movie.id}
@@ -109,19 +109,10 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
             )}
           </div>
 
-          <div className="order-3 md:order-2 xl:order-none md:col-span-5 xl:col-span-4 xl:row-start-1">
-            <ServerSelector
-              selectedAdapter={selectedAdapter}
-              onSelectAdapter={handleSelectAdapter}
-              streamError={streamError}
-              isPlaying={isPlaying}
-            />
-          </div>
-
-          <section className="order-1 md:order-3 xl:order-none md:col-span-7 xl:col-span-4 xl:row-start-2 pt-1 md:rounded-2xl md:glass-acrylic md:p-6 space-y-4">
+          <section className="order-1 xl:order-none xl:col-span-4 xl:col-start-9 xl:row-start-1 pt-1 xl:border-l xl:border-white/8 xl:pl-7 2xl:pl-10 space-y-4">
               <div className="flex items-start gap-4">
                 {movie.poster_path && (
-                  <div className="w-16 sm:w-20 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
+                  <div className="w-16 sm:w-20 2xl:w-24 shrink-0 rounded-lg overflow-hidden border border-white/10 bg-bg-tertiary aspect-2/3">
                     <img
                       src={getImageUrl(movie.poster_path, 'w342')}
                       alt={movie.title}
@@ -134,7 +125,7 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
                     logoPath={logoPath}
                     title={movie.title}
                     as="h1"
-                    imgClassName="max-h-12 sm:max-h-14 w-auto max-w-[230px] object-contain object-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
+                    imgClassName="max-h-12 sm:max-h-14 2xl:max-h-16 w-auto max-w-[230px] 2xl:max-w-[280px] object-contain object-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
                     textClassName="text-xl sm:text-2xl font-outfit font-bold text-white tracking-tight leading-tight"
                   />
                   {movie.tagline && (
@@ -176,11 +167,20 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
                 <h2 className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
                   Synopsis
                 </h2>
-                <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-line">
+                <p className="text-zinc-300 text-sm 2xl:text-base leading-relaxed whitespace-pre-line">
                   {movie.overview || 'No synopsis available.'}
                 </p>
               </div>
-            </section>
+          </section>
+
+          <div className="order-3 xl:order-none xl:col-span-4 xl:col-start-9 xl:row-start-2 xl:border-l xl:border-white/8 xl:pl-7 2xl:pl-10">
+            <ServerSelector
+              selectedAdapter={selectedAdapter}
+              onSelectAdapter={handleSelectAdapter}
+              streamError={streamError}
+              isPlaying={isPlaying}
+            />
+          </div>
         </div>
 
         <div className="pt-2">
@@ -189,13 +189,13 @@ export function MovieWatchView({ movie, isAvailable, logoPath }: MovieWatchViewP
 
         <div className="pt-4">
           {movie.credits?.cast && movie.credits.cast.length > 0 && (
-            <div className="-mx-3 sm:-mx-6 lg:-mx-10 xl:-mx-12">
+            <div className="-mx-3 sm:-mx-6 lg:-mx-10 xl:-mx-12 2xl:-mx-16">
               <CastCarousel cast={movie.credits.cast} />
             </div>
           )}
 
           {movie.recommendations?.results && movie.recommendations.results.length > 0 && (
-            <div className="mt-12 -mx-3 sm:-mx-6 lg:-mx-10 xl:-mx-12">
+            <div className="mt-12 -mx-3 sm:-mx-6 lg:-mx-10 xl:-mx-12 2xl:-mx-16">
               <ContentRow title="Recommended For You">
                 {movie.recommendations.results.map((item: MediaItem) => (
                   <MediaCard

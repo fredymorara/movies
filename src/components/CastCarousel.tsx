@@ -57,7 +57,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
 
   return (
     <div className="py-8 relative group/carousel [content-visibility:auto] [contain-intrinsic-size:auto_220px]">
-      <div className="flex items-center justify-between mb-4 pl-4 md:pl-8 lg:pl-12 pr-4 md:pr-8 lg:pr-12">
+      <div className="flex items-center justify-between mb-4 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20">
         <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">
           Top Cast
         </h2>
@@ -85,7 +85,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({ cast }) => {
       <div 
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex overflow-x-auto gap-6 md:gap-8 px-4 md:px-8 lg:px-12 pt-2 pb-8 scroll-smooth no-scrollbar snap-x"
+        className="flex overflow-x-auto gap-6 md:gap-8 px-4 sm:px-6 md:px-10 lg:px-12 2xl:px-20 pt-2 pb-8 scroll-smooth no-scrollbar snap-x"
       >
         {topCast.map((person) => (
           <div key={person.id} className="shrink-0 w-25 md:w-30 flex flex-col items-center group snap-start">
